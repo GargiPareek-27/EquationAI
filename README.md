@@ -105,7 +105,7 @@ Details and the attack-by-attack results are in [`docs/HARDENING.md`](./docs/HAR
 | Backend | FastAPI, Python 3.12 — rate-limited (`slowapi`), graceful quota-exhaustion handling |
 | LLM | Google Gemini (`gemini-2.5-flash`) via `google.genai`, temperature 0 |
 | Computation | SymPy in an isolated, resource-limited worker process |
-| Testing | 118 pytest tests (sandbox escapes, comparison logic, repair loop, API contract, eval harness) |
+| Testing | 130+ pytest tests (sandbox escapes, comparison logic, repair loop, API contract, eval harness) |
 | CI | GitHub Actions — backend tests + frontend lint/build on every push |
 | Deployment | Render (backend) + Vercel (frontend) |
 
