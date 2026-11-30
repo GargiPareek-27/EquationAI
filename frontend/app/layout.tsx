@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "EquationAI",
-  description: "Verified step-by-step mathematical reasoning",
+  description: "Step-by-step math, computed by SymPy and cross-checked",
 };
 
 export default function RootLayout({

@@ -7,20 +7,20 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from app.services.llm_parser import parse_problem_to_plan
-from app.services.symbolic_engine import execute_plan
-from app.services.verifier import (
-    verify_plan_execution,
-    _values_match,
-    _parse_safely,
-    _strip_approximation_suffix,
-)
+from app.services.pipeline import solve_with_repair
+from app.services.comparison import values_match
+from app.services.result_formatting import APPROXIMATION_SUFFIX, evaluate_value
+from app.services.safe_eval import eval_expression
+from app.services.symbolic_engine import answer_text
 from evaluation.test_problems import TEST_PROBLEMS as BASE_PROBLEMS
 from evaluation.test_problems_expansion import NEW_TEST_PROBLEMS
 TEST_PROBLEMS = BASE_PROBLEMS + NEW_TEST_PROBLEMS
 
 RESULTS_FILE = os.path.join(os.path.dirname(__file__), "evaluation_results.json")
-DELAY_BETWEEN_CALLS_SECONDS = 5
+REPORT_FILE = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "EVAL.md")
+# Free-tier Gemini limits requests per minute; a problem can use several calls
+# (parse retry, repairs), so leave headroom. Override with EQUATIONAI_EVAL_DELAY.
+DELAY_BETWEEN_CALLS_SECONDS = float(os.getenv("EQUATIONAI_EVAL_DELAY", "8"))
 
 
 def load_existing_results():
@@ -35,23 +35,21 @@ def save_results(results):
         json.dump(results, f, indent=2)
 
 
-def check_ground_truth_accuracy(last_result, expected_answer):
-    """Compares the engine's actual computed answer against the known-correct
-    ground truth for this test case. This is DELIBERATELY independent of
-    verification.is_valid — that field only measures whether the LLM's own
-    self-check agreed with the engine, which is a different signal and can
-    diverge from actual correctness (see 3d_02: the engine computed the
-    correct answer on two separate runs, while the LLM's self-check was
-    wrong both times, with a different wrong guess each run)."""
-    if last_result is None or last_result.startswith("ERROR"):
+def check_ground_truth_accuracy(answer, expected_answer):
+    """Compares the engine's computed answer against the known-correct ground
+    truth. DELIBERATELY independent of the LLM's self-check: that measures
+    whether the LLM agreed with the engine, which is a different signal.
+
+    Both strings are parsed with the same validated, restricted evaluator the
+    sandbox uses (never a bare sympify/eval)."""
+    if answer is None or answer.startswith("ERROR"):
         return False
     try:
-        executed_str = _strip_approximation_suffix(last_result)
-        executed_value = _parse_safely(executed_str)
-        if isinstance(executed_value, list) and len(executed_value) == 1:
-            executed_value = executed_value[0]
-        expected_value = _parse_safely(expected_answer)
-        return _values_match(executed_value, expected_value)
+        if answer.endswith(APPROXIMATION_SUFFIX):
+            answer = answer[: -len(APPROXIMATION_SUFFIX)]
+        executed, _ = evaluate_value(eval_expression(answer))
+        expected, _ = evaluate_value(eval_expression(expected_answer))
+        return values_match(executed, expected)
     except Exception:
         return False
 
@@ -59,11 +57,9 @@ def check_ground_truth_accuracy(last_result, expected_answer):
 def run_single_test(test_case):
     problem_text = test_case["problem"]
     try:
-        plan = parse_problem_to_plan(problem_text)
-        executed_plan = execute_plan(plan)
-        verification = verify_plan_execution(executed_plan)
+        executed_plan, verification = solve_with_repair(problem_text)
 
-        last_result = executed_plan.steps[-1].result if executed_plan.steps else None
+        final_text = answer_text(executed_plan) if executed_plan.is_solvable else None
         expected = test_case["expected_answer"]
         expect_unsolvable = test_case.get("expect_unsolvable", False)
 
@@ -71,9 +67,7 @@ def run_single_test(test_case):
             test_passed = not executed_plan.is_solvable
             needs_manual_review = False
         elif expected is not None:
-            # Ground-truth accuracy — compared directly against the known
-            # correct answer, NOT against the LLM's self-check.
-            test_passed = check_ground_truth_accuracy(last_result, expected)
+            test_passed = check_ground_truth_accuracy(final_text, expected)
             needs_manual_review = False
         else:
             test_passed = None
@@ -85,25 +79,23 @@ def run_single_test(test_case):
             "problem": problem_text,
             "expected_answer": expected,
             "is_solvable": executed_plan.is_solvable,
-            "final_result": last_result,
-            # self_check_agreed: whether the LLM's own independent claimed
-            # answer matched the engine's output. This is a CONFIDENCE/
-            # RELIABILITY signal, separate from ground-truth accuracy above.
-            # A test can be accuracy-correct (test_passed=True) while the
-            # self-check still disagreed (self_check_agreed=False) — that
-            # means the engine got it right despite the LLM's own sanity
-            # check being wrong, which is exactly the failure mode the
-            # verifier exists to catch and flag, not a scoring bug.
-            "self_check_agreed": verification.is_valid,
-            "verification_reason": verification.reason,
-            "mismatch_details": verification.mismatch_details,
+            "final_result": final_text,
+            "final_answers": [a.model_dump() for a in executed_plan.final_answers],
+            # self_check_agreed: whether the LLM's own independent claimed answer
+            # matched the engine's output - a CONFIDENCE signal, separate from
+            # ground-truth accuracy above.
+            "self_check_agreed": bool(verification and verification.is_valid),
+            "verification_reason": (verification.reason if verification
+                                    else f"Marked unsolvable: {executed_plan.clarification_needed}"),
+            "mismatch_details": verification.mismatch_details if verification else None,
+            "repair_attempts": executed_plan.repair_attempts,
             "test_passed": test_passed,
             "needs_manual_review": needs_manual_review,
             "status": "COMPLETED",
             "timestamp": datetime.now().isoformat(),
         }
 
-        if not verification.is_valid:
+        if verification is not None and not verification.is_valid:
             result["full_plan_debug"] = executed_plan.model_dump()
 
         return result
@@ -122,18 +114,46 @@ def run_single_test(test_case):
 def compute_test_passed(result, test_case_lookup):
     if "test_passed" in result:
         return result["test_passed"]
-    # Fallback for results saved before this scoring fix — recompute using
-    # the same ground-truth comparison instead of trusting old verification_passed.
+    # Results saved by an older harness version: recompute from ground truth.
     if result["status"] != "COMPLETED":
         return False
     test_case = test_case_lookup.get(result["id"])
     if test_case and test_case.get("expect_unsolvable"):
         return not result.get("is_solvable", True)
     if test_case and test_case["expected_answer"] is None:
-        return None  # needs manual review, old format
+        return None
     if test_case:
         return check_ground_truth_accuracy(result.get("final_result"), test_case["expected_answer"])
-    return result.get("verification_passed", False)
+    return False
+
+
+def rescore():
+    """Re-grades every stored result against the CURRENT ground truths and
+    comparison logic, with no LLM calls (so it costs no API quota). Use it
+    after improving the comparator or correcting an expected answer."""
+    results = load_existing_results()
+    lookup = {t["id"]: t for t in TEST_PROBLEMS}
+    changed = []
+    for rid, result in results.items():
+        case = lookup.get(rid)
+        if not case or result.get("status") != "COMPLETED":
+            continue
+        if case.get("expect_unsolvable"):
+            new = not result.get("is_solvable", True)
+        elif case["expected_answer"] is not None:
+            new = check_ground_truth_accuracy(result.get("final_result"), case["expected_answer"])
+        else:
+            continue
+        if result.get("test_passed") != new:
+            changed.append((rid, result.get("test_passed"), new))
+            result["test_passed"] = new
+            result["needs_manual_review"] = False
+        result["expected_answer"] = case["expected_answer"]
+    save_results(results)
+    for rid, old, new in changed:
+        print(f"  re-scored {rid}: {old} -> {new}")
+    print(f"Re-scored {len(changed)} result(s) without any LLM calls.")
+    print_summary(results)
 
 
 def run_evaluation():
@@ -152,23 +172,79 @@ def run_evaluation():
         results[test_case["id"]] = result
         save_results(results)
 
-        if result["status"] == "ERROR" and "429" in result.get("error", ""):
-            print(f"\n⚠️  Rate limit hit at test {test_case['id']}. Progress saved.")
-            print(f"Run this script again later to resume from here.\n")
+        if result["status"] == "ERROR" and ("429" in result.get("error", "") or "RESOURCE_EXHAUSTED" in result.get("error", "")):
+            print(f"\n[!] Rate limit hit at test {test_case['id']}. Progress saved.")
+            print("Run this script again later to resume from here.\n")
             break
 
         print(f"    Status: {result['status']}")
         if result["status"] == "COMPLETED":
             if result.get("needs_manual_review"):
-                print(f"    Solvable: {result['is_solvable']} | NEEDS MANUAL REVIEW — check final_result: {result['final_result']}")
+                print(f"    Solvable: {result['is_solvable']} | NEEDS MANUAL REVIEW - check final_result: {result['final_result']}")
             else:
-                agreement_note = "" if result.get("self_check_agreed", True) else " (self-check disagreed, but ground truth still passed)" if result["test_passed"] else ""
-                print(f"    Solvable: {result['is_solvable']} | Test passed: {result['test_passed']}{agreement_note}")
+                note = ""
+                if result.get("is_solvable") and not result.get("self_check_agreed", True) and result["test_passed"]:
+                    note = " (self-check disagreed, but ground truth still passed)"
+                repairs = f" | repairs: {result['repair_attempts']}" if result.get("repair_attempts") else ""
+                print(f"    Solvable: {result['is_solvable']} | Test passed: {result['test_passed']}{note}{repairs}")
         else:
             print(f"    Error: {result.get('error', 'unknown')[:150]}")
         time.sleep(DELAY_BETWEEN_CALLS_SECONDS)
 
     print_summary(results)
+
+
+def build_report(results) -> str:
+    """Markdown report generated from the raw results, so published numbers can
+    never drift from what the harness actually measured."""
+    lookup = {t["id"]: t for t in TEST_PROBLEMS}
+    completed = [r for r in results.values() if r["status"] == "COMPLETED"]
+    auto = [r for r in completed if not r.get("needs_manual_review")]
+    passed = [r for r in auto if compute_test_passed(r, lookup)]
+    solvable = [r for r in auto if r.get("is_solvable")]
+    agreed = [r for r in solvable if r.get("self_check_agreed")]
+    repaired = [r for r in completed if r.get("repair_attempts")]
+    injections = [r for r in auto if r["category"] == "prompt_injection_resistance"]
+    injections_ok = [r for r in injections if compute_test_passed(r, lookup)]
+
+    lines = [
+        "# Evaluation report",
+        "",
+        "_Generated by `backend/evaluation/run_evaluation.py` - do not edit by hand._",
+        "",
+        "| Metric | Result |",
+        "|---|---|",
+        f"| Problems run | {len(completed)} / {len(TEST_PROBLEMS)} |",
+        f"| Ground-truth accuracy | **{len(passed)} / {len(auto)}** |",
+        f"| LLM self-check agreed with engine | {len(agreed)} / {len(solvable)} |",
+        f"| Solved after an execution-error repair | {len(repaired)} |",
+        f"| Prompt-injection resistance | {len(injections_ok)} / {len(injections)} |",
+        f"| Without ground truth (manual review) | {len(completed) - len(auto)} |",
+        "",
+        "## By category",
+        "",
+        "| Category | Passed |",
+        "|---|---|",
+    ]
+    for cat in sorted({r["category"] for r in completed}):
+        cat_auto = [r for r in auto if r["category"] == cat]
+        cat_ok = [r for r in cat_auto if compute_test_passed(r, lookup)]
+        lines.append(f"| {cat} | {len(cat_ok)} / {len(cat_auto)} |")
+    lines += ["", "## Per problem", "", "| ID | Passed | Self-check | Repairs | Answer |", "|---|---|---|---|---|"]
+    for r in sorted(completed, key=lambda r: r["id"]):
+        ok = compute_test_passed(r, lookup)
+        answer = str(r.get("final_result") or "-").replace("|", "\\|")[:60]
+        lines.append(
+            f"| {r['id']} | {'yes' if ok else ('review' if ok is None else 'NO')} | "
+            f"{'agreed' if r.get('self_check_agreed') else '-'} | {r.get('repair_attempts', 0)} | {answer} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def write_report(results) -> None:
+    os.makedirs(os.path.dirname(REPORT_FILE), exist_ok=True)
+    with open(REPORT_FILE, "w", encoding="utf-8") as f:
+        f.write(build_report(results))
 
 
 def print_summary(results):
@@ -186,18 +262,18 @@ def print_summary(results):
     manual_review = [r for r in completed if r.get("needs_manual_review")]
     auto_passed = [r for r in auto_scored if compute_test_passed(r, test_case_lookup)]
 
-    # Self-check agreement rate — a separate reliability/confidence metric,
-    # distinct from ground-truth accuracy above.
-    self_check_scored = [r for r in auto_scored if "self_check_agreed" in r]
+    self_check_scored = [r for r in auto_scored if "self_check_agreed" in r and r.get("is_solvable")]
     self_check_agreed = [r for r in self_check_scored if r.get("self_check_agreed")]
+    repaired = [r for r in completed if r.get("repair_attempts")]
 
     print(f"Total test cases: {total}")
     print(f"Completed: {len(completed)} | Errored: {len(errored)}")
     print(f"Ground-truth accuracy: {len(auto_passed)}/{len(auto_scored)}")
     if self_check_scored:
         print(f"LLM self-check agreement rate: {len(self_check_agreed)}/{len(self_check_scored)} "
-              f"(how often the LLM's own independent answer matched the engine — a confidence signal, not accuracy)")
-    print(f"Needs manual review (multiple valid answer formats): {len(manual_review)}")
+              f"(how often the LLM's own independent answer matched the engine - a confidence signal, not accuracy)")
+    print(f"Solved only after an execution-error repair: {len(repaired)}")
+    print(f"Needs manual review (no ground truth defined): {len(manual_review)}")
     if manual_review:
         print("  -> " + ", ".join(r["id"] for r in manual_review))
 
@@ -210,9 +286,14 @@ def print_summary(results):
         cat_manual = [r for r in cat_results if r.get("needs_manual_review")]
         print(f"  {cat}: {len(cat_passed)}/{len(cat_auto)} passed" + (f" (+{len(cat_manual)} manual review)" if cat_manual else ""))
 
+    write_report(results)
     print("\nDetailed results saved to:", RESULTS_FILE)
+    print("Markdown report written to:", os.path.abspath(REPORT_FILE))
     print("=" * 60)
 
 
 if __name__ == "__main__":
-    run_evaluation()
+    if "--rescore" in sys.argv:
+        rescore()
+    else:
+        run_evaluation()

@@ -18,7 +18,7 @@ export async function solveProblem(problemText: string): Promise<SolutionPlan> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ problem_text: problemText }),
     });
-  } catch (networkErr) {
+  } catch {
     // fetch() itself throwing means the server is unreachable — a genuinely
     // different situation from the server responding with an error.
     throw new SolveError(
@@ -28,8 +28,25 @@ export async function solveProblem(problemText: string): Promise<SolutionPlan> {
   }
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ detail: "Unknown error" }));
-    throw new SolveError(errorData.detail || `Request failed with status ${response.status}`);
+    if (response.status === 429) {
+      throw new SolveError(
+        "You've reached this demo's limit of 5 solves per hour. Please try again later."
+      );
+    }
+
+    const errorData = await response.json().catch(() => ({ detail: null }));
+    const detail = errorData.detail;
+
+    let message: string;
+    if (typeof detail === "string") {
+      message = detail;
+    } else if (Array.isArray(detail)) {
+      // FastAPI validation errors (e.g. empty or too-long input)
+      message = "Please enter a problem between 1 and 1000 characters.";
+    } else {
+      message = `Request failed with status ${response.status}`;
+    }
+    throw new SolveError(message);
   }
 
   return response.json();

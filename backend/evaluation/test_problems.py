@@ -86,8 +86,8 @@ TEST_PROBLEMS = [
         "id": "de_02",
         "category": "differential_equations",
         "problem": "Find the general solution to the differential equation y'' - 5y' + 6y = 0.",
-        "expected_answer": None,
-        "expect_unsolvable": False,
+        # equivalent forms of the general solution are accepted (checked symbolically)
+        "expected_answer": "Eq(y(x), C1*exp(2*x) + C2*exp(3*x))",
     },
     {
         "id": "prob_01",
@@ -111,8 +111,7 @@ TEST_PROBLEMS = [
         "id": "geo_02",
         "category": "coordinate_geometry",
         "problem": "Find the equation of the line passing through (2, 3) and (4, 7), in the form y = mx + c.",
-        "expected_answer": None,
-        "expect_unsolvable": False,
+        "expected_answer": "Eq(y, 2*x - 1)",
     },
     {
         "id": "series_01",
@@ -130,8 +129,8 @@ TEST_PROBLEMS = [
         "id": "calc_hard_03",
         "category": "hard_integration",
         "problem": "Evaluate the integral of 1/(1 + sqrt(x)) dx.",
-        "expected_answer": None,
-        "expect_unsolvable": False,
+        # antiderivative: any constant of integration is accepted (checked symbolically)
+        "expected_answer": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
     },
     {
         "id": "ambiguous_03",

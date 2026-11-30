@@ -4,6 +4,7 @@
 import { useState } from "react";
 import ProblemInput from "@/components/ProblemInput";
 import StepRenderer from "@/components/StepRenderer";
+import FinalAnswer from "@/components/FinalAnswer";
 import ClarificationNeeded from "@/components/ClarificationNeeded";
 import { solveProblem, SolveError } from "@/lib/api-client";
 import { SolutionPlan } from "@/lib/types";
@@ -34,11 +35,13 @@ export default function Home() {
     }
   }
 
+  const lastResult = plan?.steps[plan.steps.length - 1]?.result ?? null;
+
   return (
     <main className="flex flex-col items-center min-h-screen px-6 py-16 gap-8">
       <div className="text-center mb-2">
         <h1 className="font-serif text-4xl text-[#F5F0E4] tracking-tight">EquationAI</h1>
-        <p className="text-[#8B96A8] text-sm mt-2">Verified step-by-step mathematical reasoning</p>
+        <p className="text-[#8B96A8] text-sm mt-2">Step-by-step math, computed by SymPy and cross-checked</p>
       </div>
 
       <ProblemInput onSubmit={handleSubmit} loading={loading} />
@@ -52,9 +55,7 @@ export default function Home() {
         </div>
       )}
 
-      {plan && !plan.is_solvable && (
-        <ClarificationNeeded message={plan.clarification_needed} />
-      )}
+      {plan && !plan.is_solvable && <ClarificationNeeded message={plan.clarification_needed} />}
 
       {plan && plan.is_solvable && (
         <div className="w-full max-w-2xl flex flex-col gap-3">
@@ -69,18 +70,24 @@ export default function Home() {
             </div>
           )}
 
+          {plan.repair_attempts > 0 && !plan.verification_warning && (
+            <div className="px-4 py-2 bg-[#16233A] border border-[#2A3A54] rounded-lg text-xs text-[#8B96A8]">
+              The first attempt hit an error while computing, so the plan was automatically corrected
+              ({plan.repair_attempts} {plan.repair_attempts === 1 ? "retry" : "retries"}).
+            </div>
+          )}
+
           {plan.steps.map((step) => (
             <StepRenderer key={step.step_id} step={step} />
           ))}
-          {plan.final_answer_variable && (
-            <div className="flex items-center gap-2 bg-[#2A2010] border border-[#BA7517] rounded-lg px-4 py-3 mt-1">
-              <svg className="w-4 h-4 text-[#EF9F27]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              <span className="font-serif text-[#FAC775] text-lg">
-                {plan.verification_warning ? "Computed answer" : "Verified answer"}: {plan.steps[plan.steps.length - 1]?.result} {plan.final_answer_units}
-              </span>
-            </div>
+
+          {(plan.final_answers.length > 0 || plan.final_answer_variable) && (
+            <FinalAnswer
+              answers={plan.final_answers}
+              fallback={lastResult}
+              units={plan.final_answer_units}
+              crossChecked={!plan.verification_warning}
+            />
           )}
         </div>
       )}
