@@ -11,6 +11,14 @@ export interface Step {
   operation_type: string;
   depends_on: number[];
   result: string | null;
+  result_latex: string | null;
+}
+
+export interface FinalAnswer {
+  label: string;
+  value: string;
+  value_latex: string | null;
+  units: string | null;
 }
 
 export interface SolutionPlan {
@@ -22,4 +30,6 @@ export interface SolutionPlan {
   final_answer_variable: string | null;
   final_answer_units: string | null;
   verification_warning: string | null;
+  final_answers: FinalAnswer[];
+  repair_attempts: number;
 }

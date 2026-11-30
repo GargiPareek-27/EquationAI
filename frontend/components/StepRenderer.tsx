@@ -31,10 +31,27 @@ export default function StepRenderer({ step }: { step: Step }) {
         {renderMixedContent(step.description_latex)}
       </div>
       {step.result && (
-        <div className={`mt-1.5 text-sm font-mono ${isError ? "text-[#D99]" : "text-[#5C5340]"}`}>
-          → {step.result}
+        <div className={`mt-1.5 text-sm ${isError ? "text-[#D99] font-mono" : "text-[#5C5340]"}`}>
+          →{" "}
+          {!isError && step.result_latex ? (
+            <InlineMath math={step.result_latex} />
+          ) : (
+            <span className="font-mono">{step.result}</span>
+          )}
         </div>
       )}
+      <details className="mt-2">
+        <summary className={`cursor-pointer text-xs ${isError ? "text-[#D99]" : "text-[#8A7F66]"}`}>
+          Show computation
+        </summary>
+        <pre
+          className={`mt-1 overflow-x-auto rounded p-2 text-xs font-mono ${
+            isError ? "bg-[#1F0F0F] text-[#D99]" : "bg-[#EAE3D0] text-[#5C5340]"
+          }`}
+        >
+          {step.sympy_expr}
+        </pre>
+      </details>
     </div>
   );
 }

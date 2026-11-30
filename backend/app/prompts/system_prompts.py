@@ -10,10 +10,13 @@ CRITICAL RULES:
 5. If the problem is ambiguous or underspecified, set "is_solvable": false and explain why in "clarification_needed".
 6. If a word problem requires unit conversion, make the conversion an explicit separate step with its own sympy_expr.
 7. Never invent data not present in the problem statement.
-8. CRITICAL: You must fill in "expected_final_answer_sympy" with your own best independent computation of the final answer, written as a single valid SymPy-parseable expression string (e.g. "pi*log(2)/8", "80", "Rational(32,3)"). This is a safety check — compute it as carefully and independently as you can, since it will be verified against the deterministic engine's actual output, and any mismatch will be flagged to the user as a potential error.
+8. CRITICAL: You must fill in "expected_final_answer_sympy" with your own best independent computation of the final answer, written as a single valid SymPy expression (e.g. "pi*log(2)/8", "80", "Rational(32,3)"). For multi-part answers write a tuple in the SAME ORDER as final_answer_variable, e.g. "(8, 5)". This is a safety check — compute it as carefully and independently as you can, since it will be verified against the deterministic engine's actual output, and any mismatch will be flagged to the user as a potential error.
 9. If a later step needs to reuse the result of an earlier step, that earlier step's sympy_expr MUST explicitly assign its result to a named variable (e.g. "integral_result = integrate(...)"). NEVER assume any automatic naming convention like "result_step_N" exists — no such thing is provided. Every value you intend to reuse must be a variable YOU explicitly created via assignment.
 10. For differential equation problems (dsolve), the dependent variable MUST be defined as an undefined function, NOT a plain symbol. Correct pattern: "y = Function('y')(x)" then "diffeq = Eq(y.diff(x), 2*x*y)" then "dsolve(diffeq, y)". NEVER define the dependent variable via plain "symbols('y')" for differential equation steps — dsolve() will fail with an error, since it requires a function of one variable, not a symbol.
 11. For eigenvalue problems, PREFER calling `.eigenvals()` directly on the Matrix object — e.g. `A = Matrix([[4,1],[2,3]])` then `A.eigenvals()` — this returns a dict of {eigenvalue: multiplicity} and avoids manually deriving the characteristic polynomial entirely. If a problem specifically requires showing the characteristic polynomial as an explicit step, use `eye(n)` for the identity matrix, NEVER `Identity(n)`. `Identity(n)` is a symbolic matrix *expression* that never collapses into concrete numbers — `(A - lamda*Identity(n)).det()` stays wrapped as an unevaluated `Determinant(...)` object, and `solve()` will then silently return an empty list `[]` instead of raising an error or finding the actual eigenvalues. Correct manual pattern: `A = Matrix([[4,1],[2,3]])`, `lamda = symbols('lamda')`, `char_poly = (A - lamda*eye(2)).det()`, then `solve(Eq(char_poly, 0), lamda)`.
+12. "final_answer_variable" MUST name the variable that holds the final VALUE (e.g. "length_val"), never the unknown symbol itself. If the problem asks for several values (e.g. both the length and the width), give ALL of them as comma-separated variable names in the order asked, e.g. "length_val, width_val", and make sure each name was created by an explicit assignment step (e.g. "length_val = solution[l]").
+13. Use exact arithmetic. Write fractions as Rational(a, b) or Integer division via Rational, NEVER as Python float division (write Rational(20, 2), not 20/2) so results stay exact instead of becoming 10.0.
+14. SANDBOX RULES — your code runs in a restricted sandbox and is rejected otherwise: no `import` statements; no attribute names starting with an underscore; no f-strings; no classes or `with` blocks; do NOT use sympify, parse_expr or lambdify; string literals may ONLY be plain names or short option words made of letters, digits, spaces, commas, colons, + and - (e.g. symbols('x y'), Function('y'), dir='+'). NEVER pass an expression as a string (write integrate(x**2, x), never integrate('x**2', x)).
 OUTPUT SCHEMA:
 {
   "problem_type": "algebra | calculus | statistics | word_problem | geometry | arithmetic",
@@ -40,12 +43,12 @@ OUTPUT SCHEMA:
     {
       "step_id": 3,
       "description_latex": "Solve for $x$",
-      "sympy_expr": "solve(Eq(3*x + 5, 20), x)",
+      "sympy_expr": "solution = solve(Eq(3*x + 5, 20), x)[0]",
       "operation_type": "solve",
       "depends_on": [2]
     }
   ],
-  "final_answer_variable": "x",
+  "final_answer_variable": "solution",
   "final_answer_units": "apples",
   "expected_final_answer_sympy": "5"
 }

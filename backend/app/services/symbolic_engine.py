@@ -1,75 +1,115 @@
 # backend/app/services/symbolic_engine.py
-import sympy
-from app.models.schemas import SolutionPlan
-from app.services.sandbox_executor import run_in_sandbox
+"""Executes a plan's steps in an isolated worker process and copies the
+results back onto the plan."""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from app.models.schemas import FinalAnswer, SolutionPlan
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+DEFAULT_TIMEOUT_SECONDS = float(os.getenv("EQUATIONAI_EXEC_TIMEOUT", "20"))
+_IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
-def clean_number(value):
-    """Cleans a single numeric value: integer-valued floats become ints."""
-    if isinstance(value, (sympy.Float, float)):
-        if float(value) == int(float(value)):
-            return sympy.Integer(int(float(value)))
-        return round(float(value), 4)
-    return value
+def _worker_env() -> dict:
+    """Minimal environment for the worker: crucially NO API keys."""
+    env = {"PYTHONIOENCODING": "utf-8"}
+    for key in ("PATH", "SYSTEMROOT", "TMPDIR", "TEMP", "TMP", "LANG"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    return env
 
 
-def clean_result(value):
-    """Recursively cleans numbers inside lists, tuples, and dicts, then stringifies.
-    Also forces evaluation of lazy expressions and falls back to numerical
-    approximation when a closed-form symbolic result can't be found."""
+def parse_final_vars(final_answer_variable: str | None) -> list[str]:
+    """'l, w' -> ['l', 'w']; anything that isn't a plain identifier is dropped."""
+    if not final_answer_variable:
+        return []
+    names = [n.strip() for n in re.split(r"[,\s]+", final_answer_variable) if n.strip()]
+    return [n for n in names if _IDENTIFIER.match(n)]
+
+
+def _run_worker(request: dict, timeout: float) -> tuple[list[dict], str | None]:
+    """Returns (events, abort_reason). abort_reason is set when the process
+    timed out or died before finishing."""
+    cmd = [sys.executable, "-E", "-m", "app.services.sandbox_worker"]
     try:
-        if hasattr(value, "doit"):
-            try:
-                value = value.doit()
-            except Exception:
-                pass
+        proc = subprocess.run(
+            cmd,
+            input=json.dumps(request),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            cwd=str(BACKEND_DIR),
+            env=_worker_env(),
+        )
+        stdout, abort = proc.stdout, None
+        if proc.returncode != 0:
+            abort = "the sandbox process was terminated (likely exceeded its memory or CPU limit)"
+    except subprocess.TimeoutExpired as e:
+        raw = e.stdout or ""
+        stdout = raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw
+        abort = f"timed out after {timeout:g}s"
 
-        if isinstance(value, sympy.Basic) and value.has(sympy.Integral):
-            try:
-                numeric_value = value.evalf()
-                if isinstance(numeric_value, sympy.Basic) and numeric_value.has(sympy.Integral):
-                    raise ValueError("Still unevaluated after evalf()")
-                return f"{clean_result(numeric_value)} (numerically approximated - closed-form not found)"
-            except Exception:
-                return str(value)
-
-        if isinstance(value, (list, tuple)):
-            cleaned = [clean_number(v) for v in value]
-            return str(cleaned)
-        elif isinstance(value, dict):
-            cleaned = {k: clean_number(v) for k, v in value.items()}
-            return str(cleaned)
-        else:
-            return str(clean_number(value))
-    except Exception:
-        return str(value)
-
-
-def execute_plan(plan: SolutionPlan) -> SolutionPlan:
-    namespace = {}
-
-    for step in plan.steps:
-        code = step.sympy_expr.strip()
+    events = []
+    for line in stdout.splitlines():
         try:
-            run_in_sandbox(f"_result = ({code})", namespace)
-            step.result = clean_result(namespace.get("_result"))
-        except SyntaxError:
-            try:
-                keys_before = set(namespace.keys())
-                run_in_sandbox(code, namespace)
-                keys_after = set(namespace.keys())
-                new_keys = keys_after - keys_before
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return events, abort
 
-                if new_keys:
-                    assigned = {k: clean_result(namespace[k]) for k in new_keys}
-                    step.result = str(assigned) if len(assigned) > 1 else list(assigned.values())[0]
-                else:
-                    step.result = "OK"
-            except Exception as e:
-                step.result = f"ERROR: {e}"
-                break
-        except Exception as e:
-            step.result = f"ERROR: {e}"
-            break
 
+def execute_plan(plan: SolutionPlan, timeout: float | None = None) -> SolutionPlan:
+    timeout = DEFAULT_TIMEOUT_SECONDS if timeout is None else timeout
+
+    # reset everything the engine is responsible for
+    for step in plan.steps:
+        step.result = None
+        step.result_latex = None
+    plan.final_answers = []
+    plan.self_check_status = None
+    plan.self_check_detail = None
+
+    request = {
+        "steps": [{"code": s.sympy_expr} for s in plan.steps],
+        "final_vars": parse_final_vars(plan.final_answer_variable),
+        "expected": plan.expected_final_answer_sympy,
+    }
+    events, abort = _run_worker(request, timeout)
+
+    finished = 0
+    for event in events:
+        kind = event.get("type")
+        if kind == "step" and 0 <= event.get("index", -1) < len(plan.steps):
+            step = plan.steps[event["index"]]
+            step.result = event.get("result")
+            step.result_latex = event.get("latex")
+            finished += 1
+        elif kind == "final":
+            plan.final_answers = [
+                FinalAnswer(label=a["name"], value=a["value"], value_latex=a.get("latex"),
+                            units=plan.final_answer_units)
+                for a in event.get("answers", [])
+            ]
+        elif kind == "self_check":
+            plan.self_check_status = event.get("status")
+            plan.self_check_detail = event.get("detail")
+
+    if abort and finished < len(plan.steps) and not any(
+        s.result and s.result.startswith("ERROR") for s in plan.steps
+    ):
+        plan.steps[finished].result = f"ERROR: {abort}"
     return plan
+
+
+def answer_text(plan: SolutionPlan) -> str | None:
+    """The plan's final answer as one expression string (used by the eval harness)."""
+    if plan.final_answers:
+        if len(plan.final_answers) == 1:
+            return plan.final_answers[0].value
+        return "(" + ", ".join(a.value for a in plan.final_answers) + ")"
+    return plan.steps[-1].result if plan.steps else None

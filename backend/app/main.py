@@ -21,9 +21,9 @@ allowed_origins = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin for origin in allowed_origins if origin],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=sorted({origin for origin in allowed_origins if origin}),
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(solve.router, prefix="/api")

@@ -11,6 +11,7 @@ export default function ProblemInput({ onSubmit, loading }: { onSubmit: (text: s
       <textarea
         className="w-full p-4 bg-[#16233A] border border-[#2A3A54] rounded-lg text-[#D8DEE9] text-[15px] placeholder-[#5C6B85] resize-none focus:outline-none focus:border-[#BA7517] transition-colors"
         rows={4}
+        maxLength={1000}
         placeholder="Enter a math problem, e.g. 'Sara has 3 times as many apples as Tom...'"
         value={text}
         onChange={(e) => setText(e.target.value)}

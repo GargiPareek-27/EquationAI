@@ -2,6 +2,7 @@
 from app.models.schemas import SolutionPlan, Step
 from app.services.symbolic_engine import execute_plan
 
+
 def test_simple_linear_equation():
     plan = SolutionPlan(
         problem_type="algebra",
@@ -13,4 +14,3 @@ def test_simple_linear_equation():
     )
     result = execute_plan(plan)
     assert result.steps[1].result == "[5]"
-    

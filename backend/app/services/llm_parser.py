@@ -1,7 +1,8 @@
 # backend/app/services/llm_parser.py
 import json
+import time
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from app.config import settings
 from app.models.schemas import SolutionPlan
 from app.prompts.system_prompts import MATH_PARSER_SYSTEM_PROMPT
@@ -51,14 +52,31 @@ RESPONSE_SCHEMA = {
 }
 
 MODEL_NAME = settings.gemini_model_name
+MAX_ERROR_CHARS = 300
+
+# Gemini answers 503 UNAVAILABLE ("high demand") and 504 DEADLINE_EXCEEDED
+# during demand spikes. These are transient, so retry a couple of times with
+# backoff before giving up. Quota errors (429) are NOT retried: a daily quota
+# will not recover within seconds.
+RETRY_DELAYS_SECONDS = (2.0, 6.0)
+
+
+def _generate_with_retry(**kwargs):
+    for attempt, delay in enumerate((*RETRY_DELAYS_SECONDS, None)):
+        try:
+            return client.models.generate_content(**kwargs)
+        except errors.ServerError:
+            if delay is None:
+                raise
+            time.sleep(delay)
 
 
 def _call_llm(problem_text: str, repair_note: str | None = None) -> str:
     """Makes one Gemini call. If repair_note is set, it's appended to the user
-    content so the model can self-correct a previous malformed response."""
+    content so the model can self-correct a previous failed response."""
     contents = problem_text if repair_note is None else f"{problem_text}\n\n{repair_note}"
 
-    response = client.models.generate_content(
+    response = _generate_with_retry(
         model=MODEL_NAME,
         contents=contents,
         config=types.GenerateContentConfig(
@@ -66,6 +84,7 @@ def _call_llm(problem_text: str, repair_note: str | None = None) -> str:
             response_mime_type="application/json",
             response_schema=RESPONSE_SCHEMA,
             max_output_tokens=8192,
+            temperature=0.0,
         ),
     )
 
@@ -79,21 +98,58 @@ def _call_llm(problem_text: str, repair_note: str | None = None) -> str:
     return response.text.strip()
 
 
-def parse_problem_to_plan(problem_text: str) -> SolutionPlan:
-    """Parses a problem into a SolutionPlan. On a malformed/unparseable first
-    response, retries once with the exact parse error appended, giving the
-    model a chance to self-correct before we give up."""
-    raw_text = _call_llm(problem_text)
+def _sanitize(plan: SolutionPlan) -> SolutionPlan:
+    """The LLM may only describe a plan. Everything the engine is responsible
+    for is cleared so a crafted response can never pre-fill results, answers
+    or verification outcomes."""
+    for step in plan.steps:
+        step.result = None
+        step.result_latex = None
+    plan.final_answers = []
+    plan.self_check_status = None
+    plan.self_check_detail = None
+    plan.verification_warning = None
+    plan.repair_attempts = 0
+    return plan
 
+
+def _plan_from_text(raw_text: str) -> SolutionPlan:
+    return _sanitize(SolutionPlan(**json.loads(raw_text)))
+
+
+def _parse_with_one_retry(problem_text: str, base_note: str | None = None) -> SolutionPlan:
+    raw_text = _call_llm(problem_text, repair_note=base_note)
     try:
-        plan_dict = json.loads(raw_text)
-        return SolutionPlan(**plan_dict)
+        return _plan_from_text(raw_text)
     except Exception as first_error:
-        repair_note = (
-            "SYSTEM: Your previous response could not be parsed as valid JSON "
+        retry_note = (
+            (base_note + "\n\n" if base_note else "")
+            + "SYSTEM: Your previous response could not be parsed as valid JSON "
             f"matching the required schema. Error: {first_error}. "
             "Re-emit ONLY the corrected JSON object, nothing else."
         )
-        raw_text = _call_llm(problem_text, repair_note=repair_note)
-        plan_dict = json.loads(raw_text)  # let this raise if the retry also fails
-        return SolutionPlan(**plan_dict)
+        return _plan_from_text(_call_llm(problem_text, repair_note=retry_note))
+
+
+def parse_problem_to_plan(problem_text: str) -> SolutionPlan:
+    """Parses a problem into a SolutionPlan. On a malformed first response,
+    retries once with the exact parse error appended."""
+    return _parse_with_one_retry(problem_text)
+
+
+def repair_plan(problem_text: str, failed_plan: SolutionPlan, error_message: str) -> SolutionPlan:
+    """Execution-feedback repair: shows the model its own steps, what each one
+    produced, and the error, and asks for a corrected complete plan."""
+    steps_view = [
+        {"step_id": s.step_id, "sympy_expr": s.sympy_expr, "result": s.result}
+        for s in failed_plan.steps
+    ]
+    note = (
+        "SYSTEM: Executing your previous plan failed. Your steps and what each produced:\n"
+        f"{json.dumps(steps_view, indent=1)}\n"
+        f"Error: {error_message[:MAX_ERROR_CHARS]}\n"
+        "Fix the problem and re-emit the COMPLETE corrected JSON plan (all steps, "
+        "final_answer_variable and expected_final_answer_sympy). Obey every rule in the "
+        "instructions, especially the sandbox rules and explicit assignments."
+    )
+    return _parse_with_one_retry(problem_text, base_note=note)
