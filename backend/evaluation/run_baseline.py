@@ -1,0 +1,263 @@
+# backend/evaluation/run_baseline.py
+"""
+Baseline: the SAME model answering the SAME problems directly - no plan, no
+sandbox, no verification - scored by the SAME comparator as the real pipeline.
+
+    python evaluation/run_baseline.py             # resumable; calls Gemini
+    python evaluation/run_baseline.py --rescore   # re-grade stored answers, no API calls
+    python evaluation/run_baseline.py --report    # rebuild docs/BASELINE.md only
+
+Fairness notes (also written into the report):
+  * same model, temperature 0, same retry logic and the same answer notation
+    guide as the pipeline's prompt;
+  * the baseline must also decide "unsolvable" for ambiguous / non-math input;
+  * answers are parsed with the same restricted evaluator and compared with
+    the same comparator, so format handling cannot favour either side.
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from app.services.llm_parser import MODEL_NAME, _generate_with_retry, types
+from evaluation.run_evaluation import (
+    TEST_PROBLEMS,
+    check_ground_truth_accuracy,
+    compute_test_passed,
+    load_existing_results as load_engine_results,
+)
+
+BASELINE_FILE = os.path.join(os.path.dirname(__file__), "baseline_results.json")
+REPORT_FILE = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "BASELINE.md")
+DELAY_SECONDS = float(os.getenv("EQUATIONAI_EVAL_DELAY", "8"))
+
+BASELINE_SYSTEM_PROMPT = """You are a careful mathematician. Solve the problem directly and give ONLY the final answer, with no steps.
+
+Return a JSON object: {"solvable": <true|false>, "answer": "<string>"}
+
+- solvable=false (and answer "") if the problem is ambiguous, underspecified, or not a mathematical question.
+- answer: the final answer as ONE expression in SymPy syntax, e.g. 36, Rational(7, 12), sqrt(3)*pi/12, sqrt(2), exp(3*x), 4 + 7*I.
+- If several values are requested, give a tuple in the order asked, e.g. (4, 9).
+- If an equation has several solutions, give a list, e.g. [pi/4, 3*pi/4].
+- Equations: Eq(y, 3*x + 5). General solutions of differential equations: Eq(y(x), C1*exp(x) + C2*exp(4*x)).
+- Use exact values (not rounded decimals) whenever an exact value exists."""
+
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {"solvable": {"type": "boolean"}, "answer": {"type": "string"}},
+    "required": ["solvable", "answer"],
+}
+
+
+def ask_baseline(problem_text: str) -> dict:
+    started = time.time()
+    response = _generate_with_retry(
+        model=MODEL_NAME,
+        contents=problem_text,
+        config=types.GenerateContentConfig(
+            system_instruction=BASELINE_SYSTEM_PROMPT,
+            response_mime_type="application/json",
+            response_schema=RESPONSE_SCHEMA,
+            max_output_tokens=8192,
+            temperature=0.0,
+        ),
+    )
+    data = json.loads(response.text.strip())
+    return {
+        "solvable": bool(data.get("solvable", True)),
+        "answer": str(data.get("answer", "")),
+        "latency_seconds": round(time.time() - started, 2),
+    }
+
+
+def score(case: dict, solvable: bool, answer: str) -> bool:
+    if case.get("expect_unsolvable"):
+        return not solvable
+    if not solvable:
+        return False
+    return check_ground_truth_accuracy(answer, case["expected_answer"])
+
+
+def run_single(case: dict) -> dict:
+    base = {
+        "id": case["id"],
+        "category": case["category"],
+        "expected_answer": case["expected_answer"],
+        "model": MODEL_NAME,
+        "timestamp": datetime.now().isoformat(),
+    }
+    try:
+        reply = ask_baseline(case["problem"])
+        return {**base, **reply, "status": "COMPLETED",
+                "test_passed": score(case, reply["solvable"], reply["answer"])}
+    except Exception as e:  # noqa: BLE001
+        return {**base, "status": "ERROR", "error": str(e)}
+
+
+def load_baseline() -> dict:
+    if os.path.exists(BASELINE_FILE):
+        with open(BASELINE_FILE, "r") as f:
+            return json.load(f)
+    return {}
+
+
+def save_baseline(results: dict) -> None:
+    with open(BASELINE_FILE, "w") as f:
+        json.dump(results, f, indent=2)
+
+
+def rescore() -> None:
+    results = load_baseline()
+    lookup = {t["id"]: t for t in TEST_PROBLEMS}
+    changed = 0
+    for rid, r in results.items():
+        case = lookup.get(rid)
+        if not case or r.get("status") != "COMPLETED":
+            continue
+        new = score(case, r["solvable"], r["answer"])
+        if r.get("test_passed") != new:
+            print(f"  re-scored {rid}: {r.get('test_passed')} -> {new}")
+            r["test_passed"] = new
+            changed += 1
+        r["expected_answer"] = case["expected_answer"]
+    save_baseline(results)
+    print(f"Re-scored {changed} baseline result(s) without any LLM calls.")
+
+
+# ------------------------------------------------------------------ report
+
+def _status_cell(passed) -> str:
+    return "pass" if passed else "FAIL"
+
+
+def build_comparison_report(engine_results: dict, baseline_results: dict) -> str:
+    lookup = {t["id"]: t for t in TEST_PROBLEMS}
+    rows = []
+    for pid, case in lookup.items():
+        e, b = engine_results.get(pid), baseline_results.get(pid)
+        if not e or not b or e.get("status") != "COMPLETED" or b.get("status") != "COMPLETED":
+            continue
+        rows.append({
+            "id": pid, "category": case["category"], "case": case,
+            "engine": bool(compute_test_passed(e, lookup)), "baseline": bool(b.get("test_passed")),
+            "baseline_answer": "(unsolvable)" if not b.get("solvable", True) else b.get("answer", ""),
+            "expected": case["expected_answer"] if not case.get("expect_unsolvable") else "(unsolvable)",
+            "latency": b.get("latency_seconds"),
+        })
+
+    n = len(rows)
+    both = [r for r in rows if r["engine"] and r["baseline"]]
+    only_engine = [r for r in rows if r["engine"] and not r["baseline"]]
+    only_base = [r for r in rows if r["baseline"] and not r["engine"]]
+    neither = [r for r in rows if not r["engine"] and not r["baseline"]]
+    latencies = [r["latency"] for r in rows if r["latency"] is not None]
+    solvable_rows = [r for r in rows if not r["case"].get("expect_unsolvable")]
+
+    def acc(rs, key):
+        return f"{sum(1 for r in rs if r[key])} / {len(rs)}"
+
+    lines = [
+        "# Baseline comparison",
+        "",
+        "_Generated by `backend/evaluation/run_baseline.py` - do not edit by hand._",
+        "",
+        f"**Model (both sides):** `{MODEL_NAME}` at temperature 0. "
+        f"**Problems compared:** {n} of {len(lookup)}.",
+        "",
+        "| | EquationAI (plan + sandbox + cross-check) | Plain model (direct answer) |",
+        "|---|---|---|",
+        f"| Ground-truth accuracy | **{acc(rows, 'engine')}** | **{acc(rows, 'baseline')}** |",
+        f"| ...on solvable problems | {acc(solvable_rows, 'engine')} | {acc(solvable_rows, 'baseline')} |",
+        f"| Shows its working | every step, with the exact SymPy that ran | no |",
+        f"| Mean latency per problem | not recorded | {sum(latencies) / len(latencies):.1f} s |"
+        if latencies else "| Mean latency per problem | not recorded | not recorded |",
+        "",
+        "## Agreement",
+        "",
+        "| Outcome | Problems |",
+        "|---|---|",
+        f"| Both correct | {len(both)} |",
+        f"| Only EquationAI correct | {len(only_engine)} |",
+        f"| Only the plain model correct | {len(only_base)} |",
+        f"| Both wrong | {len(neither)} |",
+    ]
+
+    def detail_table(title, rs, explain):
+        if not rs:
+            return []
+        out = ["", f"## {title}", "", explain, "", "| ID | Category | Expected | Plain model answered |", "|---|---|---|---|"]
+        for r in rs:
+            exp = str(r["expected"]).replace("|", "\\|")
+            ans = str(r["baseline_answer"]).replace("|", "\\|")
+            out.append(f"| {r['id']} | {r['category']} | `{exp}` | `{ans}` |")
+        return out
+
+    lines += detail_table("Where only EquationAI was right", only_engine,
+                          "The plain model's answer did not match the ground truth.")
+    lines += detail_table("Where only the plain model was right", only_base,
+                          "EquationAI's answer did not match the ground truth.")
+    lines += detail_table("Where both were wrong", neither, "Neither answer matched the ground truth.")
+
+    lines += [
+        "",
+        "## Method and what this does not show",
+        "",
+        "- Same model, same temperature, same retry logic; the plain model is given the same answer-notation guide "
+        "as the pipeline and must also decide when a problem is unsolvable.",
+        "- Both sides are parsed by the same restricted evaluator and compared by the same comparator, so answer-format "
+        "handling cannot favour either side.",
+        "- One run per problem on a suite written by the project author, mostly at textbook level. Where both score "
+        "highly, this measures parity on easy problems; it does not show a gap on hard ones.",
+        "- Accuracy is not the only difference: the pipeline returns inspectable steps, flags disagreement with the "
+        "model's own claim, and runs generated code in an isolated sandbox. A direct answer has none of these.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def write_report() -> None:
+    os.makedirs(os.path.dirname(REPORT_FILE), exist_ok=True)
+    with open(REPORT_FILE, "w", encoding="utf-8") as f:
+        f.write(build_comparison_report(load_engine_results(), load_baseline()))
+    print("Comparison report written to:", os.path.abspath(REPORT_FILE))
+
+
+def run_baseline() -> None:
+    results = load_baseline()
+    done = {k for k, v in results.items() if v.get("status") == "COMPLETED"}
+    remaining = [t for t in TEST_PROBLEMS if t["id"] not in done]
+    print(f"Running {len(remaining)} baseline problem(s) out of {len(TEST_PROBLEMS)} with {MODEL_NAME}...\n")
+
+    for i, case in enumerate(remaining):
+        print(f"[{i + 1}/{len(remaining)}] {case['id']} ({case['category']})...")
+        result = run_single(case)
+        results[case["id"]] = result
+        save_baseline(results)
+
+        err = result.get("error", "")
+        if result["status"] == "ERROR" and ("429" in err or "RESOURCE_EXHAUSTED" in err):
+            print(f"\n[!] Quota hit at {case['id']}. Progress saved - run again later.\n")
+            print(err[:500])
+            break
+        if result["status"] == "COMPLETED":
+            print(f"    passed: {result['test_passed']} | answered: {result['answer'] if result['solvable'] else '(unsolvable)'}")
+        else:
+            print(f"    ERROR: {err[:150]}")
+        time.sleep(DELAY_SECONDS)
+
+    completed = [r for r in results.values() if r.get("status") == "COMPLETED"]
+    passed = [r for r in completed if r.get("test_passed")]
+    print(f"\nBaseline accuracy so far: {len(passed)}/{len(completed)}")
+    write_report()
+
+
+if __name__ == "__main__":
+    if "--rescore" in sys.argv:
+        rescore()
+        write_report()
+    elif "--report" in sys.argv:
+        write_report()
+    else:
+        run_baseline()

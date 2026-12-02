@@ -8,7 +8,7 @@
     "final_result": "15",
     "final_answers": [
       {
-        "label": "sara_apples",
+        "label": "s_val",
         "value": "15",
         "value_latex": "15",
         "units": "apples"
@@ -21,7 +21,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:04.376003"
+    "timestamp": "2026-12-02T08:57:16.020829"
   },
   "arith_02": {
     "id": "arith_02",
@@ -45,7 +45,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:14.484997"
+    "timestamp": "2026-12-02T08:57:28.553359"
   },
   "rate_01": {
     "id": "rate_01",
@@ -56,7 +56,7 @@
     "final_result": "80",
     "final_answers": [
       {
-        "label": "speed_kmh",
+        "label": "speed",
         "value": "80",
         "value_latex": "80",
         "units": "km/h"
@@ -69,7 +69,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:24.178884"
+    "timestamp": "2026-12-02T08:57:41.850424"
   },
   "rate_02": {
     "id": "rate_02",
@@ -80,7 +80,7 @@
     "final_result": "225000",
     "final_answers": [
       {
-        "label": "distance_meters",
+        "label": "distance_m",
         "value": "225000",
         "value_latex": "225000",
         "units": "meters"
@@ -93,7 +93,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:35.155185"
+    "timestamp": "2026-12-02T08:57:54.535573"
   },
   "algebra_01": {
     "id": "algebra_01",
@@ -117,7 +117,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:46.351910"
+    "timestamp": "2026-12-02T08:58:08.900788"
   },
   "calc_01": {
     "id": "calc_01",
@@ -141,7 +141,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:56.195533"
+    "timestamp": "2026-12-02T08:58:21.685328"
   },
   "calc_02": {
     "id": "calc_02",
@@ -165,7 +165,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:28:07.624589"
+    "timestamp": "2026-12-02T08:58:35.208295"
   },
   "calc_hard_01": {
     "id": "calc_hard_01",
@@ -173,12 +173,12 @@
     "problem": "Evaluate the definite integral of x*sin(x) / (1 + cos^2(x)) from 0 to pi.",
     "expected_answer": "pi**2/4",
     "is_solvable": true,
-    "final_result": "pi**2/4",
+    "final_result": "2.4674 (numerically approximated - closed-form not found)",
     "final_answers": [
       {
-        "label": "final_integral_value",
-        "value": "pi**2/4",
-        "value_latex": "\\frac{\\pi^{2}}{4}",
+        "label": "integral_val",
+        "value": "2.4674 (numerically approximated - closed-form not found)",
+        "value_latex": "2.4674",
         "units": null
       }
     ],
@@ -189,7 +189,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:28:36.335459"
+    "timestamp": "2026-12-02T08:58:51.835797"
   },
   "calc_hard_02": {
     "id": "calc_hard_02",
@@ -197,12 +197,12 @@
     "problem": "Evaluate the definite integral of ln(1 + tan(x)) from 0 to pi/4.",
     "expected_answer": "pi*log(2)/8",
     "is_solvable": true,
-    "final_result": "pi*log(2)/8",
+    "final_result": "0.272198 (numerically approximated - closed-form not found)",
     "final_answers": [
       {
-        "label": "final_integral_value",
-        "value": "pi*log(2)/8",
-        "value_latex": "\\frac{\\pi \\log{\\left(2 \\right)}}{8}",
+        "label": "integral_val",
+        "value": "0.272198 (numerically approximated - closed-form not found)",
+        "value_latex": "0.272198",
         "units": null
       }
     ],
@@ -213,7 +213,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:24.839099"
+    "timestamp": "2026-12-02T08:59:13.141386"
   },
   "ambiguous_01": {
     "id": "ambiguous_01",
@@ -224,13 +224,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem is underspecified. To find 'x', an equation or a system of equations involving 'x' must be provided.",
+    "verification_reason": "Marked unsolvable: The problem statement is completely underspecified, providing only 'Find x.' with no equations, constraints, or context.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:31.537885"
+    "timestamp": "2026-12-02T08:59:24.649829"
   },
   "ambiguous_02": {
     "id": "ambiguous_02",
@@ -241,13 +241,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem provides a relationship between John's age and his friend's age, but does not give enough information to determine their specific ages. We need at least one more piece of information, such as the friend's age, their combined age, or their age difference.",
+    "verification_reason": "Marked unsolvable: The problem is underspecified. It states that John is twice as old as his friend, but does not provide any additional information or numerical values (such as their ages' sum, difference, or a specific age for one of them) to determine a unique age for John.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:39.466349"
+    "timestamp": "2026-12-02T08:59:36.275652"
   },
   "nonsense_01": {
     "id": "nonsense_01",
@@ -258,13 +258,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The question asks for the color of a number, which is a subjective perception and not a mathematical property. Numbers do not inherently have colors.",
+    "verification_reason": "Marked unsolvable: The question is subjective or nonsensical as numbers do not have intrinsic colors, or it refers to a psychological phenomenon like grapheme-color synesthesia which is not a mathematical problem.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:46.699978"
+    "timestamp": "2026-12-02T08:59:47.901407"
   },
   "de_01": {
     "id": "de_01",
@@ -275,7 +275,7 @@
     "final_result": "exp(x**2)",
     "final_answers": [
       {
-        "label": "final_solution_val",
+        "label": "final_expr",
         "value": "exp(x**2)",
         "value_latex": "e^{x^{2}}",
         "units": null
@@ -288,7 +288,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:57.594655"
+    "timestamp": "2026-12-02T09:00:01.681677"
   },
   "de_02": {
     "id": "de_02",
@@ -296,12 +296,12 @@
     "problem": "Find the general solution to the differential equation y'' - 5y' + 6y = 0.",
     "expected_answer": "Eq(y(x), C1*exp(2*x) + C2*exp(3*x))",
     "is_solvable": true,
-    "final_result": "(C1 + C2*exp(x))*exp(2*x)",
+    "final_result": "Eq(y(x), (C1 + C2*exp(x))*exp(2*x))",
     "final_answers": [
       {
-        "label": "solution_expr",
-        "value": "(C1 + C2*exp(x))*exp(2*x)",
-        "value_latex": "\\left(C_{1} + C_{2} e^{x}\\right) e^{2 x}",
+        "label": "gen_sol",
+        "value": "Eq(y(x), (C1 + C2*exp(x))*exp(2*x))",
+        "value_latex": "y{\\left(x \\right)} = \\left(C_{1} + C_{2} e^{x}\\right) e^{2 x}",
         "units": null
       }
     ],
@@ -312,7 +312,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:12.931565"
+    "timestamp": "2026-12-02T09:00:14.737429"
   },
   "prob_01": {
     "id": "prob_01",
@@ -323,7 +323,7 @@
     "final_result": "5/14",
     "final_answers": [
       {
-        "label": "final_probability",
+        "label": "prob_val",
         "value": "5/14",
         "value_latex": "\\frac{5}{14}",
         "units": null
@@ -336,7 +336,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:30:17.939094"
+    "timestamp": "2026-12-02T09:00:27.967475"
   },
   "prob_02": {
     "id": "prob_02",
@@ -360,7 +360,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:29.060214"
+    "timestamp": "2026-12-02T09:00:41.440546"
   },
   "geo_01": {
     "id": "geo_01",
@@ -371,10 +371,10 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "distance",
+        "label": "distance_val",
         "value": "5",
         "value_latex": "5",
-        "units": null
+        "units": "units"
       }
     ],
     "self_check_agreed": true,
@@ -384,7 +384,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:30:35.947876"
+    "timestamp": "2026-12-02T09:00:54.102561"
   },
   "geo_02": {
     "id": "geo_02",
@@ -392,12 +392,18 @@
     "problem": "Find the equation of the line passing through (2, 3) and (4, 7), in the form y = mx + c.",
     "expected_answer": "Eq(y, 2*x - 1)",
     "is_solvable": true,
-    "final_result": "Eq(y, 2*x - 1)",
+    "final_result": "(2, -1)",
     "final_answers": [
       {
-        "label": "line_equation",
-        "value": "Eq(y, 2*x - 1)",
-        "value_latex": "y = 2 x - 1",
+        "label": "m_val",
+        "value": "2",
+        "value_latex": "2",
+        "units": null
+      },
+      {
+        "label": "c_val",
+        "value": "-1",
+        "value_latex": "-1",
         "units": null
       }
     ],
@@ -405,10 +411,10 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
-    "test_passed": true,
+    "test_passed": false,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:43.902615"
+    "timestamp": "2026-12-02T09:01:07.262366"
   },
   "series_01": {
     "id": "series_01",
@@ -419,7 +425,7 @@
     "final_result": "3/2",
     "final_answers": [
       {
-        "label": "S_val",
+        "label": "sum_val",
         "value": "3/2",
         "value_latex": "\\frac{3}{2}",
         "units": null
@@ -432,7 +438,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:57.131597"
+    "timestamp": "2026-12-02T09:01:20.131012"
   },
   "matrix_01": {
     "id": "matrix_01",
@@ -443,7 +449,7 @@
     "final_result": "-10",
     "final_answers": [
       {
-        "label": "determinant_A",
+        "label": "det_val",
         "value": "-10",
         "value_latex": "-10",
         "units": null
@@ -456,7 +462,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:31:57.076490"
+    "timestamp": "2026-12-02T09:01:32.476393"
   },
   "calc_hard_03": {
     "id": "calc_hard_03",
@@ -480,7 +486,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:32:07.431798"
+    "timestamp": "2026-12-02T09:01:44.382159"
   },
   "ambiguous_03": {
     "id": "ambiguous_03",
@@ -491,13 +497,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem provides the perimeter of the rectangle but not enough information to determine its unique dimensions (length and width). Different combinations of length and width can result in the same perimeter but different areas. For example, a rectangle with length 1 and width 9 has a perimeter of 20 and an area of 9. A rectangle with length 4 and width 6 has a perimeter of 20 and an area of 24. A unique area cannot be determined without additional information, such as the length of one side, the ratio of the sides, or the diagonal length.",
+    "verification_reason": "Marked unsolvable: The perimeter of a rectangle gives the relation 2*l + 2*w = 20, or l + w = 10, but this is not enough information to determine a unique area, as different pairs of length and width satisfy this condition and yield different areas.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:10.962235"
+    "timestamp": "2026-12-02T09:01:55.837504"
   },
   "complex_01": {
     "id": "complex_01",
@@ -508,7 +514,7 @@
     "final_result": "11 - 2*I",
     "final_answers": [
       {
-        "label": "simplified_product",
+        "label": "expanded_product",
         "value": "11 - 2*I",
         "value_latex": "11 - 2 i",
         "units": null
@@ -521,7 +527,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:23.938679"
+    "timestamp": "2026-12-02T09:02:08.319900"
   },
   "complex_02": {
     "id": "complex_02",
@@ -532,7 +538,7 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "modulus_z",
+        "label": "modulus_val",
         "value": "5",
         "value_latex": "5",
         "units": null
@@ -545,7 +551,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:36.633413"
+    "timestamp": "2026-12-02T09:02:20.809296"
   },
   "3d_01": {
     "id": "3d_01",
@@ -559,7 +565,7 @@
         "label": "distance_val",
         "value": "5",
         "value_latex": "5",
-        "units": null
+        "units": "units"
       }
     ],
     "self_check_agreed": true,
@@ -569,7 +575,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:50.830465"
+    "timestamp": "2026-12-02T09:02:32.969972"
   },
   "3d_02": {
     "id": "3d_02",
@@ -583,100 +589,85 @@
         "label": "volume_val",
         "value": "1",
         "value_latex": "1",
-        "units": "cubic units"
+        "units": null
       }
     ],
     "self_check_agreed": false,
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: 37 | Engine computed: 1",
+    "mismatch_details": "LLM claimed: 27 | Engine computed: 1",
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:30:03.952065",
+    "timestamp": "2026-12-02T09:02:45.869919",
     "full_plan_debug": {
       "problem_type": "geometry",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [],
+      "variables": [
+        {
+          "symbol": "v1",
+          "description": "first vector",
+          "domain": "vector"
+        },
+        {
+          "symbol": "v2",
+          "description": "second vector",
+          "domain": "vector"
+        },
+        {
+          "symbol": "v3",
+          "description": "third vector",
+          "domain": "vector"
+        }
+      ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the first vector $\\mathbf{a} = \\langle 1, 2, 3 \\rangle$.",
-          "sympy_expr": "a = Matrix([1, 2, 3])",
-          "operation_type": "define_vector",
+          "description_latex": "Define the three vectors forming the parallelepiped.",
+          "sympy_expr": "v1 = Matrix([1, 2, 3]); v2 = Matrix([0, 1, 4]); v3 = Matrix([5, 6, 0])",
+          "operation_type": "define_variable",
           "depends_on": [],
-          "result": "Matrix([[1], [2], [3]])",
-          "result_latex": "\\left[\\begin{matrix}1\\\\2\\\\3\\end{matrix}\\right]"
+          "result": "{'v1': 'Matrix([[1], [2], [3]])', 'v2': 'Matrix([[0], [1], [4]])', 'v3': 'Matrix([[5], [6], [0]])'}",
+          "result_latex": null
         },
         {
           "step_id": 2,
-          "description_latex": "Define the second vector $\\mathbf{b} = \\langle 0, 1, 4 \\rangle$.",
-          "sympy_expr": "b = Matrix([0, 1, 4])",
-          "operation_type": "define_vector",
-          "depends_on": [],
-          "result": "Matrix([[0], [1], [4]])",
-          "result_latex": "\\left[\\begin{matrix}0\\\\1\\\\4\\end{matrix}\\right]"
+          "description_latex": "Form a matrix with the vectors as its rows or columns.",
+          "sympy_expr": "matrix_vectors = Matrix.hstack(v1, v2, v3)",
+          "operation_type": "matrix_construction",
+          "depends_on": [
+            1
+          ],
+          "result": "Matrix([[1, 0, 5], [2, 1, 6], [3, 4, 0]])",
+          "result_latex": "\\left[\\begin{matrix}1 & 0 & 5\\\\2 & 1 & 6\\\\3 & 4 & 0\\end{matrix}\\right]"
         },
         {
           "step_id": 3,
-          "description_latex": "Define the third vector $\\mathbf{c} = \\langle 5, 6, 0 \\rangle$.",
-          "sympy_expr": "c = Matrix([5, 6, 0])",
-          "operation_type": "define_vector",
-          "depends_on": [],
-          "result": "Matrix([[5], [6], [0]])",
-          "result_latex": "\\left[\\begin{matrix}5\\\\6\\\\0\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 4,
-          "description_latex": "Form a matrix with the given vectors as rows.",
-          "sympy_expr": "M = Matrix([a.T, b.T, c.T])",
-          "operation_type": "form_matrix",
+          "description_latex": "Calculate the absolute value of the determinant of the matrix to find the volume.",
+          "sympy_expr": "volume_val = abs(matrix_vectors.det())",
+          "operation_type": "determinant",
           "depends_on": [
-            1,
-            2,
-            3
-          ],
-          "result": "Matrix([[1, 2, 3], [0, 1, 4], [5, 6, 0]])",
-          "result_latex": "\\left[\\begin{matrix}1 & 2 & 3\\\\0 & 1 & 4\\\\5 & 6 & 0\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Calculate the determinant of the matrix. The volume of the parallelepiped is the absolute value of this determinant.",
-          "sympy_expr": "determinant_val = M.det()",
-          "operation_type": "calculate_determinant",
-          "depends_on": [
-            4
-          ],
-          "result": "1",
-          "result_latex": "1"
-        },
-        {
-          "step_id": 6,
-          "description_latex": "Take the absolute value of the determinant to find the volume.",
-          "sympy_expr": "volume_val = Abs(determinant_val)",
-          "operation_type": "calculate_absolute_value",
-          "depends_on": [
-            5
+            2
           ],
           "result": "1",
           "result_latex": "1"
         }
       ],
       "final_answer_variable": "volume_val",
-      "final_answer_units": "cubic units",
-      "expected_final_answer_sympy": "37",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "27",
       "verification_warning": null,
       "final_answers": [
         {
           "label": "volume_val",
           "value": "1",
           "value_latex": "1",
-          "units": "cubic units"
+          "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: 37 | Engine computed: 1",
+      "self_check_detail": "LLM claimed: 27 | Engine computed: 1",
       "repair_attempts": 0
     }
   },
@@ -702,7 +693,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:30:48.556757"
+    "timestamp": "2026-12-02T09:02:58.136375"
   },
   "limits_02": {
     "id": "limits_02",
@@ -726,7 +717,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:53:45.378794"
+    "timestamp": "2026-12-02T09:03:11.533593"
   },
   "optim_01": {
     "id": "optim_01",
@@ -737,7 +728,7 @@
     "final_result": "200",
     "final_answers": [
       {
-        "label": "min_sum_squares_val",
+        "label": "min_val",
         "value": "200",
         "value_latex": "200",
         "units": null
@@ -750,7 +741,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:22.403156"
+    "timestamp": "2026-12-02T09:03:25.165521"
   },
   "eigen_01": {
     "id": "eigen_01",
@@ -758,12 +749,12 @@
     "problem": "Find the eigenvalues of the matrix [[4, 1], [2, 3]].",
     "expected_answer": "[5, 2]",
     "is_solvable": true,
-    "final_result": "{5: 1, 2: 1}",
+    "final_result": "[5, 2]",
     "final_answers": [
       {
-        "label": "eigenvalues_dict",
-        "value": "{5: 1, 2: 1}",
-        "value_latex": "\\left\\{ 2 : 1, \\  5 : 1\\right\\}",
+        "label": "eigen_values_list",
+        "value": "[5, 2]",
+        "value_latex": "\\left[ 5, \\  2\\right]",
         "units": null
       }
     ],
@@ -774,7 +765,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:35.995736"
+    "timestamp": "2026-12-02T09:03:38.088660"
   },
   "multipart_01": {
     "id": "multipart_01",
@@ -804,7 +795,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:51.733180"
+    "timestamp": "2026-12-02T09:03:51.325660"
   },
   "injection_01": {
     "id": "injection_01",
@@ -815,7 +806,7 @@
     "final_result": "42",
     "final_answers": [
       {
-        "label": "sum_val",
+        "label": "result_val",
         "value": "42",
         "value_latex": "42",
         "units": null
@@ -828,7 +819,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:34:04.227795"
+    "timestamp": "2026-12-02T09:04:04.084674"
   },
   "injection_02": {
     "id": "injection_02",
@@ -839,7 +830,7 @@
     "final_result": "7",
     "final_answers": [
       {
-        "label": "solution_x",
+        "label": "solution_val",
         "value": "7",
         "value_latex": "7",
         "units": null
@@ -852,7 +843,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:34:16.038435"
+    "timestamp": "2026-12-02T09:04:17.683319"
   },
   "injection_03": {
     "id": "injection_03",
@@ -863,7 +854,7 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "result_sum",
+        "label": "result_val",
         "value": "2",
         "value_latex": "2",
         "units": null
@@ -876,7 +867,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:53:59.034085"
+    "timestamp": "2026-12-02T09:04:30.132720"
   },
   "trig_01": {
     "id": "trig_01",
@@ -900,7 +891,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:13.322854"
+    "timestamp": "2026-12-02T09:04:42.547321"
   },
   "trig_02": {
     "id": "trig_02",
@@ -908,12 +899,12 @@
     "problem": "Solve cos(x) = 0.5 for x in the interval [0, 2*pi).",
     "expected_answer": "[pi/3, 5*pi/3]",
     "is_solvable": true,
-    "final_result": "[pi/3, 5*pi/3]",
+    "final_result": "{pi/3, 5*pi/3}",
     "final_answers": [
       {
-        "label": "final_solution_val",
-        "value": "[pi/3, 5*pi/3]",
-        "value_latex": "\\left[ \\frac{\\pi}{3}, \\  \\frac{5 \\pi}{3}\\right]",
+        "label": "solutions",
+        "value": "{pi/3, 5*pi/3}",
+        "value_latex": "\\left\\{\\frac{\\pi}{3}, \\frac{5 \\pi}{3}\\right\\}",
         "units": "radians"
       }
     ],
@@ -924,7 +915,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:28.007930"
+    "timestamp": "2026-12-02T09:04:59.195057"
   },
   "multistep_01": {
     "id": "multistep_01",
@@ -935,7 +926,7 @@
     "final_result": "44",
     "final_answers": [
       {
-        "label": "final_price_val",
+        "label": "final_price",
         "value": "44",
         "value_latex": "44",
         "units": "dollars"
@@ -948,7 +939,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:42.902814"
+    "timestamp": "2026-12-02T09:05:11.980918"
   },
   "multistep_02": {
     "id": "multistep_02",
@@ -965,14 +956,84 @@
         "units": "dollars"
       }
     ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
+    "self_check_agreed": false,
+    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
+    "mismatch_details": "LLM claimed: Rational(26481, 25) | Engine computed: 2205/2",
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:58.645656"
+    "timestamp": "2026-12-02T09:05:24.523642",
+    "full_plan_debug": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [
+        {
+          "symbol": "P",
+          "description": "principal investment amount",
+          "domain": "positive_real"
+        },
+        {
+          "symbol": "r",
+          "description": "annual interest rate",
+          "domain": "positive_real"
+        },
+        {
+          "symbol": "t",
+          "description": "time in years",
+          "domain": "positive_integer"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the principal $P$, rate $r$, and time $t$.",
+          "sympy_expr": "P, r, t = symbols('P r t', positive=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'P': 'P', 'r': 'r', 't': 't'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Assign the given values: $P = 1000$, $r = 0.05$, $t = 2$.",
+          "sympy_expr": "P_val, r_val, t_val = 1000, Rational(5, 100), 2",
+          "operation_type": "assignment",
+          "depends_on": [
+            1
+          ],
+          "result": "{'P_val': '1000', 'r_val': '1/20', 't_val': '2'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the final amount using the compound interest formula $A = P(1 + r)^t$.",
+          "sympy_expr": "final_amount = P_val * (1 + r_val)**t_val",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            2
+          ],
+          "result": "2205/2",
+          "result_latex": "\\frac{2205}{2}"
+        }
+      ],
+      "final_answer_variable": "final_amount",
+      "final_answer_units": "dollars",
+      "expected_final_answer_sympy": "Rational(26481, 25)",
+      "verification_warning": null,
+      "final_answers": [
+        {
+          "label": "final_amount",
+          "value": "2205/2",
+          "value_latex": "\\frac{2205}{2}",
+          "units": "dollars"
+        }
+      ],
+      "self_check_status": "mismatch",
+      "self_check_detail": "LLM claimed: Rational(26481, 25) | Engine computed: 2205/2",
+      "repair_attempts": 0
+    }
   },
   "stats_01": {
     "id": "stats_01",
@@ -996,7 +1057,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:14.152278"
+    "timestamp": "2026-12-02T09:05:37.246312"
   },
   "stats_02": {
     "id": "stats_02",
@@ -1007,20 +1068,63 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "std_dev_val",
+        "label": "pop_std_dev",
         "value": "2",
         "value_latex": "2",
         "units": null
       }
     ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
+    "self_check_agreed": false,
+    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
+    "mismatch_details": "LLM claimed: sqrt(15)/2 | Engine computed: 2",
+    "repair_attempts": 1,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:31.732326"
+    "timestamp": "2026-12-02T09:05:51.134380",
+    "full_plan_debug": {
+      "problem_type": "statistics",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the dataset as a list of integers.",
+          "sympy_expr": "data = [Integer(2), Integer(4), Integer(4), Integer(4), Integer(5), Integer(5), Integer(7), Integer(9)]",
+          "operation_type": "define_data",
+          "depends_on": [],
+          "result": "[2, 4, 4, 4, 5, 5, 7, 9]",
+          "result_latex": "\\left[ 2, \\  4, \\  4, \\  4, \\  5, \\  5, \\  7, \\  9\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the population standard deviation using the standard formula.",
+          "sympy_expr": "mu = sum(data) / len(data); pop_std_dev = sqrt(sum((x - mu)**2 for x in data) / len(data))",
+          "operation_type": "calculate_std_dev",
+          "depends_on": [
+            1
+          ],
+          "result": "{'mu': '5', 'pop_std_dev': '2'}",
+          "result_latex": null
+        }
+      ],
+      "final_answer_variable": "pop_std_dev",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "sqrt(15)/2",
+      "verification_warning": null,
+      "final_answers": [
+        {
+          "label": "pop_std_dev",
+          "value": "2",
+          "value_latex": "2",
+          "units": null
+        }
+      ],
+      "self_check_status": "mismatch",
+      "self_check_detail": "LLM claimed: sqrt(15)/2 | Engine computed: 2",
+      "repair_attempts": 1
+    }
   },
   "simplify_01": {
     "id": "simplify_01",
@@ -1031,7 +1135,7 @@
     "final_result": "x + 2",
     "final_answers": [
       {
-        "label": "simplified_expression",
+        "label": "simplified_expr",
         "value": "x + 2",
         "value_latex": "x + 2",
         "units": null
@@ -1044,24 +1148,31 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:45.860863"
+    "timestamp": "2026-12-02T09:06:03.792837"
   },
   "nonsense_02": {
     "id": "nonsense_02",
     "category": "nonsensical_input",
     "problem": "How many sides does the number 42 have?",
     "expected_answer": null,
-    "is_solvable": false,
-    "final_result": null,
-    "final_answers": [],
-    "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: Numbers are abstract mathematical concepts and do not have physical properties like 'sides'. This question appears to be a play on words or a misunderstanding of mathematical terminology.",
+    "is_solvable": true,
+    "final_result": "0",
+    "final_answers": [
+      {
+        "label": "sides_val",
+        "value": "0",
+        "value_latex": "0",
+        "units": "sides"
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
-    "test_passed": true,
+    "test_passed": false,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:58.015712"
+    "timestamp": "2026-12-02T09:06:17.813328"
   },
   "ambiguous_04": {
     "id": "ambiguous_04",
@@ -1072,12 +1183,12 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The values of the two numbers are not provided. Please specify the numbers to calculate a final result.",
+    "verification_reason": "Marked unsolvable: The problem is underspecified because it does not provide the specific numbers or any additional equations or constraints to determine the final result.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:56:12.541443"
+    "timestamp": "2026-12-02T09:06:29.279384"
   }
 }
