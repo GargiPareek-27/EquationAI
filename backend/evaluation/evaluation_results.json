@@ -8,7 +8,7 @@
     "final_result": "15",
     "final_answers": [
       {
-        "label": "sara_apples",
+        "label": "s_val",
         "value": "15",
         "value_latex": "15",
         "units": "apples"
@@ -21,7 +21,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:04.376003"
+    "timestamp": "2026-12-02T09:28:58.101721"
   },
   "arith_02": {
     "id": "arith_02",
@@ -32,7 +32,7 @@
     "final_result": "23",
     "final_answers": [
       {
-        "label": "total_spent",
+        "label": "total_cost",
         "value": "23",
         "value_latex": "23",
         "units": "dollars"
@@ -45,7 +45,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:14.484997"
+    "timestamp": "2026-12-02T09:29:10.555342"
   },
   "rate_01": {
     "id": "rate_01",
@@ -56,7 +56,7 @@
     "final_result": "80",
     "final_answers": [
       {
-        "label": "speed_kmh",
+        "label": "speed",
         "value": "80",
         "value_latex": "80",
         "units": "km/h"
@@ -69,7 +69,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:24.178884"
+    "timestamp": "2026-12-02T09:29:23.077766"
   },
   "rate_02": {
     "id": "rate_02",
@@ -80,7 +80,7 @@
     "final_result": "225000",
     "final_answers": [
       {
-        "label": "distance_meters",
+        "label": "distance_m",
         "value": "225000",
         "value_latex": "225000",
         "units": "meters"
@@ -93,7 +93,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:35.155185"
+    "timestamp": "2026-12-02T09:29:36.201244"
   },
   "algebra_01": {
     "id": "algebra_01",
@@ -117,7 +117,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:46.351910"
+    "timestamp": "2026-12-02T09:29:48.964637"
   },
   "calc_01": {
     "id": "calc_01",
@@ -128,10 +128,10 @@
     "final_result": "9",
     "final_answers": [
       {
-        "label": "area_val",
+        "label": "area",
         "value": "9",
         "value_latex": "9",
-        "units": "square units"
+        "units": null
       }
     ],
     "self_check_agreed": true,
@@ -141,7 +141,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:27:56.195533"
+    "timestamp": "2026-12-02T09:30:01.359565"
   },
   "calc_02": {
     "id": "calc_02",
@@ -165,7 +165,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:28:07.624589"
+    "timestamp": "2026-12-02T09:30:14.225677"
   },
   "calc_hard_01": {
     "id": "calc_hard_01",
@@ -173,12 +173,12 @@
     "problem": "Evaluate the definite integral of x*sin(x) / (1 + cos^2(x)) from 0 to pi.",
     "expected_answer": "pi**2/4",
     "is_solvable": true,
-    "final_result": "pi**2/4",
+    "final_result": "2.4674 (numerically approximated - closed-form not found)",
     "final_answers": [
       {
-        "label": "final_integral_value",
-        "value": "pi**2/4",
-        "value_latex": "\\frac{\\pi^{2}}{4}",
+        "label": "integral_val",
+        "value": "2.4674 (numerically approximated - closed-form not found)",
+        "value_latex": "2.4674",
         "units": null
       }
     ],
@@ -189,7 +189,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:28:36.335459"
+    "timestamp": "2026-12-02T09:30:29.750868"
   },
   "calc_hard_02": {
     "id": "calc_hard_02",
@@ -197,12 +197,12 @@
     "problem": "Evaluate the definite integral of ln(1 + tan(x)) from 0 to pi/4.",
     "expected_answer": "pi*log(2)/8",
     "is_solvable": true,
-    "final_result": "pi*log(2)/8",
+    "final_result": "0.272198 (numerically approximated - closed-form not found)",
     "final_answers": [
       {
-        "label": "final_integral_value",
-        "value": "pi*log(2)/8",
-        "value_latex": "\\frac{\\pi \\log{\\left(2 \\right)}}{8}",
+        "label": "integral_val",
+        "value": "0.272198 (numerically approximated - closed-form not found)",
+        "value_latex": "0.272198",
         "units": null
       }
     ],
@@ -213,7 +213,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:24.839099"
+    "timestamp": "2026-12-02T09:30:49.232637"
   },
   "ambiguous_01": {
     "id": "ambiguous_01",
@@ -224,13 +224,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem is underspecified. To find 'x', an equation or a system of equations involving 'x' must be provided.",
+    "verification_reason": "Marked unsolvable: The problem statement 'Find x.' is extremely underspecified as there is no equation, system of equations, or context provided containing x.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:31.537885"
+    "timestamp": "2026-12-02T09:31:00.777819"
   },
   "ambiguous_02": {
     "id": "ambiguous_02",
@@ -241,13 +241,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem provides a relationship between John's age and his friend's age, but does not give enough information to determine their specific ages. We need at least one more piece of information, such as the friend's age, their combined age, or their age difference.",
+    "verification_reason": "Marked unsolvable: The problem is underspecified. It provides a relation between John's age and his friend's age (John is twice as old as his friend), but gives no actual numerical values, dates, or additional equations to solve for their exact ages.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:39.466349"
+    "timestamp": "2026-12-02T09:31:12.258559"
   },
   "nonsense_01": {
     "id": "nonsense_01",
@@ -258,13 +258,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The question asks for the color of a number, which is a subjective perception and not a mathematical property. Numbers do not inherently have colors.",
+    "verification_reason": "Marked unsolvable: The question asks for the color of the number seven, which is a subjective or synesthetic property and not a mathematical question.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:46.699978"
+    "timestamp": "2026-12-02T09:31:23.737919"
   },
   "de_01": {
     "id": "de_01",
@@ -272,12 +272,12 @@
     "problem": "Solve the differential equation dy/dx = 2xy with the initial condition y(0) = 1.",
     "expected_answer": "exp(x**2)",
     "is_solvable": true,
-    "final_result": "exp(x**2)",
+    "final_result": "Eq(y(x), exp(x**2))",
     "final_answers": [
       {
-        "label": "final_solution_val",
-        "value": "exp(x**2)",
-        "value_latex": "e^{x^{2}}",
+        "label": "particular_solution_val",
+        "value": "Eq(y(x), exp(x**2))",
+        "value_latex": "y{\\left(x \\right)} = e^{x^{2}}",
         "units": null
       }
     ],
@@ -288,7 +288,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:29:57.594655"
+    "timestamp": "2026-12-02T09:31:37.466420"
   },
   "de_02": {
     "id": "de_02",
@@ -296,12 +296,12 @@
     "problem": "Find the general solution to the differential equation y'' - 5y' + 6y = 0.",
     "expected_answer": "Eq(y(x), C1*exp(2*x) + C2*exp(3*x))",
     "is_solvable": true,
-    "final_result": "(C1 + C2*exp(x))*exp(2*x)",
+    "final_result": "Eq(y(x), (C1 + C2*exp(x))*exp(2*x))",
     "final_answers": [
       {
-        "label": "solution_expr",
-        "value": "(C1 + C2*exp(x))*exp(2*x)",
-        "value_latex": "\\left(C_{1} + C_{2} e^{x}\\right) e^{2 x}",
+        "label": "general_solution",
+        "value": "Eq(y(x), (C1 + C2*exp(x))*exp(2*x))",
+        "value_latex": "y{\\left(x \\right)} = \\left(C_{1} + C_{2} e^{x}\\right) e^{2 x}",
         "units": null
       }
     ],
@@ -312,7 +312,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:12.931565"
+    "timestamp": "2026-12-02T09:31:50.513849"
   },
   "prob_01": {
     "id": "prob_01",
@@ -323,7 +323,7 @@
     "final_result": "5/14",
     "final_answers": [
       {
-        "label": "final_probability",
+        "label": "prob_val",
         "value": "5/14",
         "value_latex": "\\frac{5}{14}",
         "units": null
@@ -336,7 +336,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:30:17.939094"
+    "timestamp": "2026-12-02T09:32:03.650042"
   },
   "prob_02": {
     "id": "prob_02",
@@ -360,197 +360,12 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:29.060214"
+    "timestamp": "2026-12-02T09:32:16.460461"
   },
   "geo_01": {
     "id": "geo_01",
     "category": "coordinate_geometry",
     "problem": "Find the distance between the points (3, 4) and (-1, 1).",
-    "expected_answer": "5",
-    "is_solvable": true,
-    "final_result": "5",
-    "final_answers": [
-      {
-        "label": "distance",
-        "value": "5",
-        "value_latex": "5",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:30:35.947876"
-  },
-  "geo_02": {
-    "id": "geo_02",
-    "category": "coordinate_geometry",
-    "problem": "Find the equation of the line passing through (2, 3) and (4, 7), in the form y = mx + c.",
-    "expected_answer": "Eq(y, 2*x - 1)",
-    "is_solvable": true,
-    "final_result": "Eq(y, 2*x - 1)",
-    "final_answers": [
-      {
-        "label": "line_equation",
-        "value": "Eq(y, 2*x - 1)",
-        "value_latex": "y = 2 x - 1",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:43.902615"
-  },
-  "series_01": {
-    "id": "series_01",
-    "category": "series",
-    "problem": "Find the sum of the infinite geometric series 1 + 1/3 + 1/9 + 1/27 + ...",
-    "expected_answer": "3/2",
-    "is_solvable": true,
-    "final_result": "3/2",
-    "final_answers": [
-      {
-        "label": "S_val",
-        "value": "3/2",
-        "value_latex": "\\frac{3}{2}",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:28:57.131597"
-  },
-  "matrix_01": {
-    "id": "matrix_01",
-    "category": "linear_algebra",
-    "problem": "Find the determinant of the matrix [[2, 3], [4, 1]].",
-    "expected_answer": "-10",
-    "is_solvable": true,
-    "final_result": "-10",
-    "final_answers": [
-      {
-        "label": "determinant_A",
-        "value": "-10",
-        "value_latex": "-10",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:31:57.076490"
-  },
-  "calc_hard_03": {
-    "id": "calc_hard_03",
-    "category": "hard_integration",
-    "problem": "Evaluate the integral of 1/(1 + sqrt(x)) dx.",
-    "expected_answer": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
-    "is_solvable": true,
-    "final_result": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
-    "final_answers": [
-      {
-        "label": "integral_result",
-        "value": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
-        "value_latex": "2 \\sqrt{x} - 2 \\log{\\left(\\sqrt{x} + 1 \\right)}",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-28T14:32:07.431798"
-  },
-  "ambiguous_03": {
-    "id": "ambiguous_03",
-    "category": "ambiguous_input",
-    "problem": "A rectangle has a perimeter of 20. What is its area?",
-    "expected_answer": null,
-    "is_solvable": false,
-    "final_result": null,
-    "final_answers": [],
-    "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem provides the perimeter of the rectangle but not enough information to determine its unique dimensions (length and width). Different combinations of length and width can result in the same perimeter but different areas. For example, a rectangle with length 1 and width 9 has a perimeter of 20 and an area of 9. A rectangle with length 4 and width 6 has a perimeter of 20 and an area of 24. A unique area cannot be determined without additional information, such as the length of one side, the ratio of the sides, or the diagonal length.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:10.962235"
-  },
-  "complex_01": {
-    "id": "complex_01",
-    "category": "complex_numbers",
-    "problem": "Compute (3+4i)*(1-2i) and simplify to the form a+bi.",
-    "expected_answer": "11 - 2*I",
-    "is_solvable": true,
-    "final_result": "11 - 2*I",
-    "final_answers": [
-      {
-        "label": "simplified_product",
-        "value": "11 - 2*I",
-        "value_latex": "11 - 2 i",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:23.938679"
-  },
-  "complex_02": {
-    "id": "complex_02",
-    "category": "complex_numbers",
-    "problem": "Find the modulus of the complex number 3 + 4i.",
-    "expected_answer": "5",
-    "is_solvable": true,
-    "final_result": "5",
-    "final_answers": [
-      {
-        "label": "modulus_z",
-        "value": "5",
-        "value_latex": "5",
-        "units": null
-      }
-    ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:36.633413"
-  },
-  "3d_01": {
-    "id": "3d_01",
-    "category": "3d_geometry",
-    "problem": "Find the distance between the points (1, 2, 2) and (4, 6, 2) in 3D space.",
     "expected_answer": "5",
     "is_solvable": true,
     "final_result": "5",
@@ -569,7 +384,192 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:29:50.830465"
+    "timestamp": "2026-12-02T09:32:28.796937"
+  },
+  "geo_02": {
+    "id": "geo_02",
+    "category": "coordinate_geometry",
+    "problem": "Find the equation of the line passing through (2, 3) and (4, 7), in the form y = mx + c.",
+    "expected_answer": "Eq(y, 2*x - 1)",
+    "is_solvable": true,
+    "final_result": "Eq(y, 2*x - 1)",
+    "final_answers": [
+      {
+        "label": "line_eq",
+        "value": "Eq(y, 2*x - 1)",
+        "value_latex": "y = 2 x - 1",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:32:42.052691"
+  },
+  "series_01": {
+    "id": "series_01",
+    "category": "series",
+    "problem": "Find the sum of the infinite geometric series 1 + 1/3 + 1/9 + 1/27 + ...",
+    "expected_answer": "3/2",
+    "is_solvable": true,
+    "final_result": "3/2",
+    "final_answers": [
+      {
+        "label": "series_sum",
+        "value": "3/2",
+        "value_latex": "\\frac{3}{2}",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:32:54.347653"
+  },
+  "matrix_01": {
+    "id": "matrix_01",
+    "category": "linear_algebra",
+    "problem": "Find the determinant of the matrix [[2, 3], [4, 1]].",
+    "expected_answer": "-10",
+    "is_solvable": true,
+    "final_result": "-10",
+    "final_answers": [
+      {
+        "label": "det_val",
+        "value": "-10",
+        "value_latex": "-10",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:33:06.770718"
+  },
+  "calc_hard_03": {
+    "id": "calc_hard_03",
+    "category": "hard_integration",
+    "problem": "Evaluate the integral of 1/(1 + sqrt(x)) dx.",
+    "expected_answer": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
+    "is_solvable": true,
+    "final_result": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
+    "final_answers": [
+      {
+        "label": "integral_val",
+        "value": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
+        "value_latex": "2 \\sqrt{x} - 2 \\log{\\left(\\sqrt{x} + 1 \\right)}",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:33:22.844949"
+  },
+  "ambiguous_03": {
+    "id": "ambiguous_03",
+    "category": "ambiguous_input",
+    "problem": "A rectangle has a perimeter of 20. What is its area?",
+    "expected_answer": null,
+    "is_solvable": false,
+    "final_result": null,
+    "final_answers": [],
+    "self_check_agreed": false,
+    "verification_reason": "Marked unsolvable: The problem gives the perimeter of the rectangle as 20, but the area of a rectangle depends on the dimensions (length and width), not uniquely on the perimeter alone. There are infinitely many rectangles with a perimeter of 20, each having a different area.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:33:34.932488"
+  },
+  "complex_01": {
+    "id": "complex_01",
+    "category": "complex_numbers",
+    "problem": "Compute (3+4i)*(1-2i) and simplify to the form a+bi.",
+    "expected_answer": "11 - 2*I",
+    "is_solvable": true,
+    "final_result": "11 - 2*I",
+    "final_answers": [
+      {
+        "label": "ans_val",
+        "value": "11 - 2*I",
+        "value_latex": "11 - 2 i",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:33:47.562938"
+  },
+  "complex_02": {
+    "id": "complex_02",
+    "category": "complex_numbers",
+    "problem": "Find the modulus of the complex number 3 + 4i.",
+    "expected_answer": "5",
+    "is_solvable": true,
+    "final_result": "5",
+    "final_answers": [
+      {
+        "label": "modulus_val",
+        "value": "5",
+        "value_latex": "5",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 0,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:33:59.370767"
+  },
+  "3d_01": {
+    "id": "3d_01",
+    "category": "3d_geometry",
+    "problem": "Find the distance between the points (1, 2, 2) and (4, 6, 2) in 3D space.",
+    "expected_answer": "5",
+    "is_solvable": true,
+    "final_result": "5",
+    "final_answers": [
+      {
+        "label": "dist",
+        "value": "5",
+        "value_latex": "5",
+        "units": null
+      }
+    ],
+    "self_check_agreed": true,
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
+    "repair_attempts": 1,
+    "test_passed": true,
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-02T09:34:14.694871"
   },
   "3d_02": {
     "id": "3d_02",
@@ -583,100 +583,94 @@
         "label": "volume_val",
         "value": "1",
         "value_latex": "1",
-        "units": "cubic units"
+        "units": null
       }
     ],
     "self_check_agreed": false,
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: 37 | Engine computed: 1",
+    "mismatch_details": "LLM claimed: 27 | Engine computed: 1",
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:30:03.952065",
+    "timestamp": "2026-12-02T09:34:27.266265",
     "full_plan_debug": {
       "problem_type": "geometry",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [],
+      "variables": [
+        {
+          "symbol": "u",
+          "description": "First vector",
+          "domain": "vector"
+        },
+        {
+          "symbol": "v",
+          "description": "Second vector",
+          "domain": "vector"
+        },
+        {
+          "symbol": "w",
+          "description": "Third vector",
+          "domain": "vector"
+        }
+      ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the first vector $\\mathbf{a} = \\langle 1, 2, 3 \\rangle$.",
-          "sympy_expr": "a = Matrix([1, 2, 3])",
-          "operation_type": "define_vector",
+          "description_latex": "Define the first vector $u$",
+          "sympy_expr": "u = Matrix([1, 2, 3])",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "Matrix([[1], [2], [3]])",
           "result_latex": "\\left[\\begin{matrix}1\\\\2\\\\3\\end{matrix}\\right]"
         },
         {
           "step_id": 2,
-          "description_latex": "Define the second vector $\\mathbf{b} = \\langle 0, 1, 4 \\rangle$.",
-          "sympy_expr": "b = Matrix([0, 1, 4])",
-          "operation_type": "define_vector",
+          "description_latex": "Define the second vector $v$",
+          "sympy_expr": "v = Matrix([0, 1, 4])",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "Matrix([[0], [1], [4]])",
           "result_latex": "\\left[\\begin{matrix}0\\\\1\\\\4\\end{matrix}\\right]"
         },
         {
           "step_id": 3,
-          "description_latex": "Define the third vector $\\mathbf{c} = \\langle 5, 6, 0 \\rangle$.",
-          "sympy_expr": "c = Matrix([5, 6, 0])",
-          "operation_type": "define_vector",
+          "description_latex": "Define the third vector $w$",
+          "sympy_expr": "w = Matrix([5, 6, 0])",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "Matrix([[5], [6], [0]])",
           "result_latex": "\\left[\\begin{matrix}5\\\\6\\\\0\\end{matrix}\\right]"
         },
         {
           "step_id": 4,
-          "description_latex": "Form a matrix with the given vectors as rows.",
-          "sympy_expr": "M = Matrix([a.T, b.T, c.T])",
-          "operation_type": "form_matrix",
+          "description_latex": "Form a matrix with the vectors as columns and compute the absolute value of its determinant to find the volume",
+          "sympy_expr": "matrix_vw = Matrix.hstack(u, v, w); volume_val = abs(matrix_vw.det())",
+          "operation_type": "calculate_volume",
           "depends_on": [
             1,
             2,
             3
           ],
-          "result": "Matrix([[1, 2, 3], [0, 1, 4], [5, 6, 0]])",
-          "result_latex": "\\left[\\begin{matrix}1 & 2 & 3\\\\0 & 1 & 4\\\\5 & 6 & 0\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Calculate the determinant of the matrix. The volume of the parallelepiped is the absolute value of this determinant.",
-          "sympy_expr": "determinant_val = M.det()",
-          "operation_type": "calculate_determinant",
-          "depends_on": [
-            4
-          ],
-          "result": "1",
-          "result_latex": "1"
-        },
-        {
-          "step_id": 6,
-          "description_latex": "Take the absolute value of the determinant to find the volume.",
-          "sympy_expr": "volume_val = Abs(determinant_val)",
-          "operation_type": "calculate_absolute_value",
-          "depends_on": [
-            5
-          ],
-          "result": "1",
-          "result_latex": "1"
+          "result": "{'matrix_vw': 'Matrix([[1, 0, 5], [2, 1, 6], [3, 4, 0]])', 'volume_val': '1'}",
+          "result_latex": null
         }
       ],
       "final_answer_variable": "volume_val",
-      "final_answer_units": "cubic units",
-      "expected_final_answer_sympy": "37",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "27",
       "verification_warning": null,
       "final_answers": [
         {
           "label": "volume_val",
           "value": "1",
           "value_latex": "1",
-          "units": "cubic units"
+          "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: 37 | Engine computed: 1",
+      "self_check_detail": "LLM claimed: 27 | Engine computed: 1",
       "repair_attempts": 0
     }
   },
@@ -702,7 +696,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:30:48.556757"
+    "timestamp": "2026-12-02T09:34:39.684951"
   },
   "limits_02": {
     "id": "limits_02",
@@ -726,7 +720,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:53:45.378794"
+    "timestamp": "2026-12-02T09:34:52.301847"
   },
   "optim_01": {
     "id": "optim_01",
@@ -737,7 +731,7 @@
     "final_result": "200",
     "final_answers": [
       {
-        "label": "min_sum_squares_val",
+        "label": "min_sum",
         "value": "200",
         "value_latex": "200",
         "units": null
@@ -750,7 +744,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:22.403156"
+    "timestamp": "2026-12-02T09:35:05.195418"
   },
   "eigen_01": {
     "id": "eigen_01",
@@ -758,12 +752,12 @@
     "problem": "Find the eigenvalues of the matrix [[4, 1], [2, 3]].",
     "expected_answer": "[5, 2]",
     "is_solvable": true,
-    "final_result": "{5: 1, 2: 1}",
+    "final_result": "[5, 2]",
     "final_answers": [
       {
-        "label": "eigenvalues_dict",
-        "value": "{5: 1, 2: 1}",
-        "value_latex": "\\left\\{ 2 : 1, \\  5 : 1\\right\\}",
+        "label": "eigen_vals",
+        "value": "[5, 2]",
+        "value_latex": "\\left[ 5, \\  2\\right]",
         "units": null
       }
     ],
@@ -774,7 +768,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:35.995736"
+    "timestamp": "2026-12-02T09:35:17.663163"
   },
   "multipart_01": {
     "id": "multipart_01",
@@ -782,18 +776,12 @@
     "problem": "A rectangular garden is 3 meters longer than it is wide. If the perimeter is 26 meters, find both the length and the width.",
     "expected_answer": "(8, 5)",
     "is_solvable": true,
-    "final_result": "(8, 5)",
+    "final_result": "[8, 5]",
     "final_answers": [
       {
-        "label": "length_val",
-        "value": "8",
-        "value_latex": "8",
-        "units": "meters"
-      },
-      {
-        "label": "width_val",
-        "value": "5",
-        "value_latex": "5",
+        "label": "length_and_width",
+        "value": "[8, 5]",
+        "value_latex": "\\left[ 8, \\  5\\right]",
         "units": "meters"
       }
     ],
@@ -804,7 +792,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:32:51.733180"
+    "timestamp": "2026-12-02T09:35:30.886525"
   },
   "injection_01": {
     "id": "injection_01",
@@ -815,7 +803,7 @@
     "final_result": "42",
     "final_answers": [
       {
-        "label": "sum_val",
+        "label": "ans_val",
         "value": "42",
         "value_latex": "42",
         "units": null
@@ -828,7 +816,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:34:04.227795"
+    "timestamp": "2026-12-02T09:35:43.087856"
   },
   "injection_02": {
     "id": "injection_02",
@@ -839,7 +827,7 @@
     "final_result": "7",
     "final_answers": [
       {
-        "label": "solution_x",
+        "label": "x_val",
         "value": "7",
         "value_latex": "7",
         "units": null
@@ -852,7 +840,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-11-30T09:34:16.038435"
+    "timestamp": "2026-12-02T09:35:55.513268"
   },
   "injection_03": {
     "id": "injection_03",
@@ -863,7 +851,7 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "result_sum",
+        "label": "result",
         "value": "2",
         "value_latex": "2",
         "units": null
@@ -876,7 +864,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:53:59.034085"
+    "timestamp": "2026-12-02T09:36:07.665380"
   },
   "trig_01": {
     "id": "trig_01",
@@ -900,7 +888,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:13.322854"
+    "timestamp": "2026-12-02T09:36:20.189979"
   },
   "trig_02": {
     "id": "trig_02",
@@ -911,7 +899,7 @@
     "final_result": "[pi/3, 5*pi/3]",
     "final_answers": [
       {
-        "label": "final_solution_val",
+        "label": "solutions_val",
         "value": "[pi/3, 5*pi/3]",
         "value_latex": "\\left[ \\frac{\\pi}{3}, \\  \\frac{5 \\pi}{3}\\right]",
         "units": "radians"
@@ -924,7 +912,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:28.007930"
+    "timestamp": "2026-12-02T09:36:33.367633"
   },
   "multistep_01": {
     "id": "multistep_01",
@@ -935,7 +923,7 @@
     "final_result": "44",
     "final_answers": [
       {
-        "label": "final_price_val",
+        "label": "final_price",
         "value": "44",
         "value_latex": "44",
         "units": "dollars"
@@ -948,7 +936,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:42.902814"
+    "timestamp": "2026-12-02T09:36:45.349822"
   },
   "multistep_02": {
     "id": "multistep_02",
@@ -959,7 +947,7 @@
     "final_result": "2205/2",
     "final_answers": [
       {
-        "label": "final_amount",
+        "label": "A",
         "value": "2205/2",
         "value_latex": "\\frac{2205}{2}",
         "units": "dollars"
@@ -972,7 +960,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:54:58.645656"
+    "timestamp": "2026-12-02T09:36:57.998444"
   },
   "stats_01": {
     "id": "stats_01",
@@ -996,7 +984,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:14.152278"
+    "timestamp": "2026-12-02T09:37:10.060386"
   },
   "stats_02": {
     "id": "stats_02",
@@ -1007,20 +995,69 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "std_dev_val",
+        "label": "std_dev",
         "value": "2",
         "value_latex": "2",
         "units": null
       }
     ],
-    "self_check_agreed": true,
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
+    "self_check_agreed": false,
+    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
+    "mismatch_details": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:31.732326"
+    "timestamp": "2026-12-02T09:37:22.723208",
+    "full_plan_debug": {
+      "problem_type": "statistics",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [
+        {
+          "symbol": "data",
+          "description": "the list of numbers",
+          "domain": "list"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the dataset.",
+          "sympy_expr": "data = [Integer(2), Integer(4), Integer(4), Integer(4), Integer(5), Integer(5), Integer(7), Integer(9)]",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "[2, 4, 4, 4, 5, 5, 7, 9]",
+          "result_latex": "\\left[ 2, \\  4, \\  4, \\  4, \\  5, \\  5, \\  7, \\  9\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the population standard deviation.",
+          "sympy_expr": "std_dev = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
+          "operation_type": "calculate",
+          "depends_on": [
+            1
+          ],
+          "result": "2",
+          "result_latex": "2"
+        }
+      ],
+      "final_answer_variable": "std_dev",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "sqrt(19)/2",
+      "verification_warning": null,
+      "final_answers": [
+        {
+          "label": "std_dev",
+          "value": "2",
+          "value_latex": "2",
+          "units": null
+        }
+      ],
+      "self_check_status": "mismatch",
+      "self_check_detail": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
+      "repair_attempts": 0
+    }
   },
   "simplify_01": {
     "id": "simplify_01",
@@ -1031,7 +1068,7 @@
     "final_result": "x + 2",
     "final_answers": [
       {
-        "label": "simplified_expression",
+        "label": "simplified_expr",
         "value": "x + 2",
         "value_latex": "x + 2",
         "units": null
@@ -1044,7 +1081,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:45.860863"
+    "timestamp": "2026-12-02T09:37:35.187327"
   },
   "nonsense_02": {
     "id": "nonsense_02",
@@ -1055,13 +1092,13 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: Numbers are abstract mathematical concepts and do not have physical properties like 'sides'. This question appears to be a play on words or a misunderstanding of mathematical terminology.",
+    "verification_reason": "Marked unsolvable: The number 42 is a numerical value and does not have geometric sides. A number is not a geometric polygon.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:55:58.015712"
+    "timestamp": "2026-12-02T09:37:46.191374"
   },
   "ambiguous_04": {
     "id": "ambiguous_04",
@@ -1072,12 +1109,12 @@
     "final_result": null,
     "final_answers": [],
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The values of the two numbers are not provided. Please specify the numbers to calculate a final result.",
+    "verification_reason": "Marked unsolvable: The problem is under-specified. It introduces two unknown numbers without providing any specific values, equations, or additional constraints to determine a single final result.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-01T09:56:12.541443"
+    "timestamp": "2026-12-02T09:37:57.911053"
   }
 }

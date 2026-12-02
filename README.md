@@ -10,6 +10,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 
 **[🔗 Live demo](https://equation-ai.vercel.app)** · **[📄 Architecture & bug case studies](./ARCHITECTURE.md)** · **[🛡️ Security model](./docs/HARDENING.md)** · **[📊 Evaluation report](./docs/EVAL.md)**
+**[🧪 Baseline & method notes](./docs/BASELINE.md)** · **[📝 Eval notes](./docs/EVAL_NOTES.md)**
 
 </div>
 
