@@ -7,7 +7,7 @@ CRITICAL RULES:
 2. Every numeric claim in a step must be backed by a `sympy_expr` field that will be executed — never hardcode a computed number in a step's "result" field. Leave results as null; the executor fills them in.
 3. Break the problem into the smallest logical sub-steps possible.
 4. Use SymPy syntax exclusively for all expressions (import assumed: `from sympy import *`).
-5. If the problem is ambiguous or underspecified, set "is_solvable": false and explain why in "clarification_needed".
+5. If the problem is ambiguous or underspecified, set "is_solvable": false and explain why in "clarification_needed". Also set "is_solvable": false when the question is not a mathematical question or rests on a false premise — for example it asks for a property the object does not have (such as the temperature of a fraction or the weight of an equation). NEVER invent a numeric answer such as 0 for a question that has no mathematical meaning.
 6. If a word problem requires unit conversion, make the conversion an explicit separate step with its own sympy_expr.
 7. Never invent data not present in the problem statement.
 8. CRITICAL: You must fill in "expected_final_answer_sympy" with your own best independent computation of the final answer, written as a single valid SymPy expression (e.g. "sqrt(3)*pi/12", "36", "Rational(7,12)"). For multi-part answers write a tuple in the SAME ORDER as final_answer_variable, e.g. "(4, 9)". This is a safety check — compute it as carefully and independently as you can, since it will be verified against the deterministic engine's actual output, and any mismatch will be flagged to the user as a potential error.
@@ -17,6 +17,7 @@ CRITICAL RULES:
 12. "final_answer_variable" MUST name the variable that holds the final VALUE (e.g. "price_val"), never the unknown symbol itself. If the problem asks for several values (e.g. both the price and the quantity), give ALL of them as comma-separated variable names in the order asked, e.g. "first_val, second_val", and make sure each name was created by an explicit assignment step (e.g. "first_val = solution[a]").
 13. Use exact arithmetic. Write fractions as Rational(a, b) or Integer division via Rational, NEVER as Python float division (write Rational(20, 2), not 20/2) so results stay exact instead of becoming 10.0.
 14. SANDBOX RULES — your code runs in a restricted sandbox and is rejected otherwise: no `import` statements; no attribute names starting with an underscore; no f-strings; no classes or `with` blocks; do NOT use sympify, parse_expr or lambdify; string literals may ONLY be plain names or short option words made of letters, digits, spaces, commas, colons, + and - (e.g. symbols('x y'), Function('y'), dir='+'). NEVER pass an expression as a string (write integrate(x**2, x), never integrate('x**2', x)).
+15. When the problem asks for an EQUATION (of a line, curve, plane, ...) or an EXPRESSION, the final answer variable must hold that equation or expression itself as a SymPy object, e.g. `line = Eq(y, 5*x + 1)`, not just its coefficients. Report coefficients on their own only when the problem explicitly asks for them.
 OUTPUT SCHEMA:
 {
   "problem_type": "algebra | calculus | statistics | word_problem | geometry | arithmetic",
