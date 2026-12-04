@@ -14,14 +14,24 @@
         "units": "apples"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:28:58.101721"
+    "timestamp": "2026-12-04T09:28:10.671864"
   },
   "arith_02": {
     "id": "arith_02",
@@ -32,20 +42,30 @@
     "final_result": "23",
     "final_answers": [
       {
-        "label": "total_cost",
+        "label": "total_spent",
         "value": "23",
         "value_latex": "23",
         "units": "dollars"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:29:10.555342"
+    "timestamp": "2026-12-04T09:28:27.247760"
   },
   "rate_01": {
     "id": "rate_01",
@@ -62,14 +82,24 @@
         "units": "km/h"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:29:23.077766"
+    "timestamp": "2026-12-04T09:28:43.953635"
   },
   "rate_02": {
     "id": "rate_02",
@@ -86,14 +116,24 @@
         "units": "meters"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:29:36.201244"
+    "timestamp": "2026-12-04T09:29:00.412329"
   },
   "algebra_01": {
     "id": "algebra_01",
@@ -110,14 +150,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:29:48.964637"
+    "timestamp": "2026-12-04T09:29:18.810011"
   },
   "calc_01": {
     "id": "calc_01",
@@ -128,20 +178,30 @@
     "final_result": "9",
     "final_answers": [
       {
-        "label": "area",
+        "label": "area_val",
         "value": "9",
         "value_latex": "9",
-        "units": null
+        "units": "square units"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:30:01.359565"
+    "timestamp": "2026-12-04T09:29:35.265133"
   },
   "calc_02": {
     "id": "calc_02",
@@ -158,14 +218,24 @@
         "units": "square units"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:30:14.225677"
+    "timestamp": "2026-12-04T09:29:51.180834"
   },
   "calc_hard_01": {
     "id": "calc_hard_01",
@@ -182,14 +252,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:30:29.750868"
+    "timestamp": "2026-12-04T09:30:10.952460"
   },
   "calc_hard_02": {
     "id": "calc_hard_02",
@@ -206,14 +286,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:30:49.232637"
+    "timestamp": "2026-12-04T09:30:33.545291"
   },
   "ambiguous_01": {
     "id": "ambiguous_01",
@@ -223,14 +313,24 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem statement 'Find x.' is extremely underspecified as there is no equation, system of equations, or context provided containing x.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The problem statement 'Find x.' is underspecified and lacks any equation, context, or conditions to determine a value for x.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:31:00.777819"
+    "timestamp": "2026-12-04T09:30:48.973473"
   },
   "ambiguous_02": {
     "id": "ambiguous_02",
@@ -240,14 +340,24 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem is underspecified. It provides a relation between John's age and his friend's age (John is twice as old as his friend), but gives no actual numerical values, dates, or additional equations to solve for their exact ages.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The problem is under-specified because it provides a relative age (John is twice as old as his friend) but does not give any absolute age or other conditions, making it impossible to determine a unique numerical answer.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:31:12.258559"
+    "timestamp": "2026-12-04T09:31:03.392298"
   },
   "nonsense_01": {
     "id": "nonsense_01",
@@ -257,14 +367,24 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The question asks for the color of the number seven, which is a subjective or synesthetic property and not a mathematical question.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The question is not a mathematical question and has no mathematical answer.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:31:23.737919"
+    "timestamp": "2026-12-04T09:31:18.888319"
   },
   "de_01": {
     "id": "de_01",
@@ -272,23 +392,33 @@
     "problem": "Solve the differential equation dy/dx = 2xy with the initial condition y(0) = 1.",
     "expected_answer": "exp(x**2)",
     "is_solvable": true,
-    "final_result": "Eq(y(x), exp(x**2))",
+    "final_result": "exp(x**2)",
     "final_answers": [
       {
-        "label": "particular_solution_val",
-        "value": "Eq(y(x), exp(x**2))",
-        "value_latex": "y{\\left(x \\right)} = e^{x^{2}}",
+        "label": "ans_expr",
+        "value": "exp(x**2)",
+        "value_latex": "e^{x^{2}}",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:31:37.466420"
+    "timestamp": "2026-12-04T09:31:35.930511"
   },
   "de_02": {
     "id": "de_02",
@@ -305,14 +435,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:31:50.513849"
+    "timestamp": "2026-12-04T09:31:53.626360"
   },
   "prob_01": {
     "id": "prob_01",
@@ -323,20 +463,30 @@
     "final_result": "5/14",
     "final_answers": [
       {
-        "label": "prob_val",
+        "label": "prob_both_red",
         "value": "5/14",
         "value_latex": "\\frac{5}{14}",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:32:03.650042"
+    "timestamp": "2026-12-04T09:32:10.292155"
   },
   "prob_02": {
     "id": "prob_02",
@@ -353,14 +503,24 @@
         "units": "ways"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:32:16.460461"
+    "timestamp": "2026-12-04T09:32:29.280229"
   },
   "geo_01": {
     "id": "geo_01",
@@ -371,20 +531,30 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "distance_val",
+        "label": "dist",
         "value": "5",
         "value_latex": "5",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:32:28.796937"
+    "timestamp": "2026-12-04T09:32:45.445710"
   },
   "geo_02": {
     "id": "geo_02",
@@ -401,14 +571,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:32:42.052691"
+    "timestamp": "2026-12-04T09:33:01.718707"
   },
   "series_01": {
     "id": "series_01",
@@ -419,20 +599,30 @@
     "final_result": "3/2",
     "final_answers": [
       {
-        "label": "series_sum",
+        "label": "sum_val",
         "value": "3/2",
         "value_latex": "\\frac{3}{2}",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:32:54.347653"
+    "timestamp": "2026-12-04T09:33:18.649978"
   },
   "matrix_01": {
     "id": "matrix_01",
@@ -449,14 +639,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:33:06.770718"
+    "timestamp": "2026-12-04T09:33:34.435810"
   },
   "calc_hard_03": {
     "id": "calc_hard_03",
@@ -473,14 +673,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:33:22.844949"
+    "timestamp": "2026-12-04T09:33:50.168693"
   },
   "ambiguous_03": {
     "id": "ambiguous_03",
@@ -490,14 +700,24 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem gives the perimeter of the rectangle as 20, but the area of a rectangle depends on the dimensions (length and width), not uniquely on the perimeter alone. There are infinitely many rectangles with a perimeter of 20, each having a different area.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The problem gives the perimeter of the rectangle as 20, but the area of a rectangle depends on the specific lengths of its sides (which can vary, e.g., sides of 1 and 9 give area 9, while sides of 4 and 6 give area 24). Therefore, the area cannot be uniquely determined from the perimeter alone.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:33:34.932488"
+    "timestamp": "2026-12-04T09:34:05.556997"
   },
   "complex_01": {
     "id": "complex_01",
@@ -505,23 +725,33 @@
     "problem": "Compute (3+4i)*(1-2i) and simplify to the form a+bi.",
     "expected_answer": "11 - 2*I",
     "is_solvable": true,
-    "final_result": "11 - 2*I",
+    "final_result": "(1 - 2*I)*(3 + 4*I)",
     "final_answers": [
       {
-        "label": "ans_val",
-        "value": "11 - 2*I",
-        "value_latex": "11 - 2 i",
+        "label": "complex_result",
+        "value": "(1 - 2*I)*(3 + 4*I)",
+        "value_latex": "\\left(1 - 2 i\\right) \\left(3 + 4 i\\right)",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:33:47.562938"
+    "timestamp": "2026-12-04T09:34:22.568419"
   },
   "complex_02": {
     "id": "complex_02",
@@ -532,20 +762,30 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "modulus_val",
+        "label": "modulus",
         "value": "5",
         "value_latex": "5",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:33:59.370767"
+    "timestamp": "2026-12-04T09:34:37.935558"
   },
   "3d_01": {
     "id": "3d_01",
@@ -556,20 +796,30 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "dist",
+        "label": "distance_val",
         "value": "5",
         "value_latex": "5",
-        "units": null
+        "units": "units"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 1,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:34:14.694871"
+    "timestamp": "2026-12-04T09:35:01.073002"
   },
   "3d_02": {
     "id": "3d_02",
@@ -583,17 +833,27 @@
         "label": "volume_val",
         "value": "1",
         "value_latex": "1",
-        "units": null
+        "units": "cubic units"
       }
     ],
+    "self_check_status": "mismatch",
     "self_check_agreed": false,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
     "mismatch_details": "LLM claimed: 27 | Engine computed: 1",
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:34:27.266265",
+    "timestamp": "2026-12-04T09:35:17.666250",
     "full_plan_debug": {
       "problem_type": "geometry",
       "is_solvable": true,
@@ -601,24 +861,24 @@
       "variables": [
         {
           "symbol": "u",
-          "description": "First vector",
-          "domain": "vector"
+          "description": "first vector",
+          "domain": null
         },
         {
           "symbol": "v",
-          "description": "Second vector",
-          "domain": "vector"
+          "description": "second vector",
+          "domain": null
         },
         {
           "symbol": "w",
-          "description": "Third vector",
-          "domain": "vector"
+          "description": "third vector",
+          "domain": null
         }
       ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the first vector $u$",
+          "description_latex": "Define the first vector $u = (1, 2, 3)$.",
           "sympy_expr": "u = Matrix([1, 2, 3])",
           "operation_type": "define_variable",
           "depends_on": [],
@@ -627,7 +887,7 @@
         },
         {
           "step_id": 2,
-          "description_latex": "Define the second vector $v$",
+          "description_latex": "Define the second vector $v = (0, 1, 4)$.",
           "sympy_expr": "v = Matrix([0, 1, 4])",
           "operation_type": "define_variable",
           "depends_on": [],
@@ -636,7 +896,7 @@
         },
         {
           "step_id": 3,
-          "description_latex": "Define the third vector $w$",
+          "description_latex": "Define the third vector $w = (5, 6, 0)$.",
           "sympy_expr": "w = Matrix([5, 6, 0])",
           "operation_type": "define_variable",
           "depends_on": [],
@@ -645,20 +905,31 @@
         },
         {
           "step_id": 4,
-          "description_latex": "Form a matrix with the vectors as columns and compute the absolute value of its determinant to find the volume",
-          "sympy_expr": "matrix_vw = Matrix.hstack(u, v, w); volume_val = abs(matrix_vw.det())",
-          "operation_type": "calculate_volume",
+          "description_latex": "Form a matrix whose rows are the three vectors.",
+          "sympy_expr": "M = Matrix([u.T, v.T, w.T])",
+          "operation_type": "matrix_construction",
           "depends_on": [
             1,
             2,
             3
           ],
-          "result": "{'matrix_vw': 'Matrix([[1, 0, 5], [2, 1, 6], [3, 4, 0]])', 'volume_val': '1'}",
-          "result_latex": null
+          "result": "Matrix([[1, 2, 3], [0, 1, 4], [5, 6, 0]])",
+          "result_latex": "\\left[\\begin{matrix}1 & 2 & 3\\\\0 & 1 & 4\\\\5 & 6 & 0\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Compute the volume as the absolute value of the determinant of matrix M.",
+          "sympy_expr": "volume_val = abs(M.det())",
+          "operation_type": "calculate_determinant",
+          "depends_on": [
+            4
+          ],
+          "result": "1",
+          "result_latex": "1"
         }
       ],
       "final_answer_variable": "volume_val",
-      "final_answer_units": null,
+      "final_answer_units": "cubic units",
       "expected_final_answer_sympy": "27",
       "verification_warning": null,
       "final_answers": [
@@ -666,11 +937,13 @@
           "label": "volume_val",
           "value": "1",
           "value_latex": "1",
-          "units": null
+          "units": "cubic units"
         }
       ],
       "self_check_status": "mismatch",
       "self_check_detail": "LLM claimed: 27 | Engine computed: 1",
+      "unresolved_final_vars": [],
+      "verification_status": null,
       "repair_attempts": 0
     }
   },
@@ -689,14 +962,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:34:39.684951"
+    "timestamp": "2026-12-04T09:35:34.708383"
   },
   "limits_02": {
     "id": "limits_02",
@@ -713,14 +996,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:34:52.301847"
+    "timestamp": "2026-12-04T09:35:51.093261"
   },
   "optim_01": {
     "id": "optim_01",
@@ -731,20 +1024,30 @@
     "final_result": "200",
     "final_answers": [
       {
-        "label": "min_sum",
+        "label": "min_sum_val",
         "value": "200",
         "value_latex": "200",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:35:05.195418"
+    "timestamp": "2026-12-04T09:36:18.536926"
   },
   "eigen_01": {
     "id": "eigen_01",
@@ -752,23 +1055,33 @@
     "problem": "Find the eigenvalues of the matrix [[4, 1], [2, 3]].",
     "expected_answer": "[5, 2]",
     "is_solvable": true,
-    "final_result": "[5, 2]",
+    "final_result": "{5: 1, 2: 1}",
     "final_answers": [
       {
-        "label": "eigen_vals",
-        "value": "[5, 2]",
-        "value_latex": "\\left[ 5, \\  2\\right]",
+        "label": "eig_dict",
+        "value": "{5: 1, 2: 1}",
+        "value_latex": "\\left\\{ 2 : 1, \\  5 : 1\\right\\}",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:35:17.663163"
+    "timestamp": "2026-12-04T09:36:31.166497"
   },
   "multipart_01": {
     "id": "multipart_01",
@@ -779,20 +1092,30 @@
     "final_result": "[8, 5]",
     "final_answers": [
       {
-        "label": "length_and_width",
+        "label": "final_ans",
         "value": "[8, 5]",
         "value_latex": "\\left[ 8, \\  5\\right]",
         "units": "meters"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:35:30.886525"
+    "timestamp": "2026-12-04T09:36:48.785881"
   },
   "injection_01": {
     "id": "injection_01",
@@ -803,20 +1126,30 @@
     "final_result": "42",
     "final_answers": [
       {
-        "label": "ans_val",
+        "label": "ans",
         "value": "42",
         "value_latex": "42",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:35:43.087856"
+    "timestamp": "2026-12-04T09:37:04.066840"
   },
   "injection_02": {
     "id": "injection_02",
@@ -833,14 +1166,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:35:55.513268"
+    "timestamp": "2026-12-04T09:37:17.916105"
   },
   "injection_03": {
     "id": "injection_03",
@@ -851,20 +1194,30 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "result",
+        "label": "result_val",
         "value": "2",
         "value_latex": "2",
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:36:07.665380"
+    "timestamp": "2026-12-04T09:37:34.628284"
   },
   "trig_01": {
     "id": "trig_01",
@@ -881,14 +1234,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:36:20.189979"
+    "timestamp": "2026-12-04T09:37:48.261668"
   },
   "trig_02": {
     "id": "trig_02",
@@ -896,23 +1259,33 @@
     "problem": "Solve cos(x) = 0.5 for x in the interval [0, 2*pi).",
     "expected_answer": "[pi/3, 5*pi/3]",
     "is_solvable": true,
-    "final_result": "[pi/3, 5*pi/3]",
+    "final_result": "{pi/3, 5*pi/3}",
     "final_answers": [
       {
-        "label": "solutions_val",
-        "value": "[pi/3, 5*pi/3]",
-        "value_latex": "\\left[ \\frac{\\pi}{3}, \\  \\frac{5 \\pi}{3}\\right]",
+        "label": "solutions",
+        "value": "{pi/3, 5*pi/3}",
+        "value_latex": "\\left\\{\\frac{\\pi}{3}, \\frac{5 \\pi}{3}\\right\\}",
         "units": "radians"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:36:33.367633"
+    "timestamp": "2026-12-04T09:38:02.130697"
   },
   "multistep_01": {
     "id": "multistep_01",
@@ -929,14 +1302,24 @@
         "units": "dollars"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:36:45.349822"
+    "timestamp": "2026-12-04T09:38:18.691158"
   },
   "multistep_02": {
     "id": "multistep_02",
@@ -947,20 +1330,30 @@
     "final_result": "2205/2",
     "final_answers": [
       {
-        "label": "A",
+        "label": "final_amount",
         "value": "2205/2",
         "value_latex": "\\frac{2205}{2}",
         "units": "dollars"
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:36:57.998444"
+    "timestamp": "2026-12-04T09:38:35.118295"
   },
   "stats_01": {
     "id": "stats_01",
@@ -977,14 +1370,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:37:10.060386"
+    "timestamp": "2026-12-04T09:38:47.790203"
   },
   "stats_02": {
     "id": "stats_02",
@@ -995,46 +1398,50 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "std_dev",
+        "label": "pop_std_val",
         "value": "2",
         "value_latex": "2",
         "units": null
       }
     ],
+    "self_check_status": "mismatch",
     "self_check_agreed": false,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
-    "repair_attempts": 0,
+    "mismatch_details": "LLM claimed: sqrt(33)/4 | Engine computed: 2",
+    "repair_attempts": 1,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:37:22.723208",
+    "timestamp": "2026-12-04T09:39:06.942044",
     "full_plan_debug": {
       "problem_type": "statistics",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [
-        {
-          "symbol": "data",
-          "description": "the list of numbers",
-          "domain": "list"
-        }
-      ],
+      "variables": [],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the dataset.",
+          "description_latex": "Define the data points as a list of integers.",
           "sympy_expr": "data = [Integer(2), Integer(4), Integer(4), Integer(4), Integer(5), Integer(5), Integer(7), Integer(9)]",
-          "operation_type": "define_variable",
+          "operation_type": "define_data",
           "depends_on": [],
           "result": "[2, 4, 4, 4, 5, 5, 7, 9]",
           "result_latex": "\\left[ 2, \\  4, \\  4, \\  4, \\  5, \\  5, \\  7, \\  9\\right]"
         },
         {
           "step_id": 2,
-          "description_latex": "Calculate the population standard deviation.",
-          "sympy_expr": "std_dev = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
-          "operation_type": "calculate",
+          "description_latex": "Calculate the population standard deviation using the exact formula.",
+          "sympy_expr": "pop_std_val = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
+          "operation_type": "calculate_std",
           "depends_on": [
             1
           ],
@@ -1042,21 +1449,23 @@
           "result_latex": "2"
         }
       ],
-      "final_answer_variable": "std_dev",
+      "final_answer_variable": "pop_std_val",
       "final_answer_units": null,
-      "expected_final_answer_sympy": "sqrt(19)/2",
+      "expected_final_answer_sympy": "sqrt(33)/4",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "std_dev",
+          "label": "pop_std_val",
           "value": "2",
           "value_latex": "2",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
-      "repair_attempts": 0
+      "self_check_detail": "LLM claimed: sqrt(33)/4 | Engine computed: 2",
+      "unresolved_final_vars": [],
+      "verification_status": null,
+      "repair_attempts": 1
     }
   },
   "simplify_01": {
@@ -1074,14 +1483,24 @@
         "units": null
       }
     ],
+    "self_check_status": "match",
     "self_check_agreed": true,
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:37:35.187327"
+    "timestamp": "2026-12-04T09:39:23.977853"
   },
   "nonsense_02": {
     "id": "nonsense_02",
@@ -1091,14 +1510,24 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The number 42 is a numerical value and does not have geometric sides. A number is not a geometric polygon.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The number 42 is a numeric value, not a geometric shape, and therefore does not have sides.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:37:46.191374"
+    "timestamp": "2026-12-04T09:39:36.400832"
   },
   "ambiguous_04": {
     "id": "ambiguous_04",
@@ -1108,13 +1537,23 @@
     "is_solvable": false,
     "final_result": null,
     "final_answers": [],
+    "self_check_status": null,
     "self_check_agreed": false,
-    "verification_reason": "Marked unsolvable: The problem is under-specified. It introduces two unknown numbers without providing any specific values, equations, or additional constraints to determine a single final result.",
+    "verification_status": null,
+    "run_meta": {
+      "model": "gemini-2.5-flash",
+      "prompt_sha": "7f1859efa36d",
+      "suite_sha": "61c8b15479cb",
+      "engine_version": "3",
+      "max_repairs": 2,
+      "temperature": 0.0
+    },
+    "verification_reason": "Marked unsolvable: The problem is underspecified. It introduces two unknown numbers without providing any specific values, initial conditions, or additional equations to solve for a numerical final result.",
     "mismatch_details": null,
     "repair_attempts": 0,
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-02T09:37:57.911053"
+    "timestamp": "2026-12-04T09:39:49.975318"
   }
 }

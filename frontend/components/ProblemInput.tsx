@@ -8,7 +8,12 @@ export default function ProblemInput({ onSubmit, loading }: { onSubmit: (text: s
 
   return (
     <div className="w-full max-w-2xl">
+      <label htmlFor="problem-input" className="sr-only">
+        Math problem
+      </label>
       <textarea
+        id="problem-input"
+        aria-describedby="problem-input-hint"
         className="w-full p-4 bg-[#16233A] border border-[#2A3A54] rounded-lg text-[#D8DEE9] text-[15px] placeholder-[#5C6B85] resize-none focus:outline-none focus:border-[#BA7517] transition-colors"
         rows={4}
         maxLength={1000}
@@ -16,6 +21,9 @@ export default function ProblemInput({ onSubmit, loading }: { onSubmit: (text: s
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
+      <p id="problem-input-hint" className="mt-1 text-right text-xs text-[#5C6B85]">
+        {text.length}/1000
+      </p>
       <button
         onClick={() => onSubmit(text)}
         disabled={loading || !text.trim()}

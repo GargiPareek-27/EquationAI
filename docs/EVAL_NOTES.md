@@ -69,6 +69,17 @@ The final run scored **43 / 43**, with both v1 misses fixed. Two things stop me 
   A single run is a sample, so the defensible statement is "about 42 to 43 of 43".
 - **The prompt was tuned on this suite.** Rule 3 above was written after seeing the v1 failures on these
   same 43 problems. The v2 score therefore verifies those two fixes; it does not measure generalisation.
+  
+  ### Run 3: after an external code review
+
+An external review found five correctness gaps, all confirmed and fixed: incomplete multi-part
+answers were accepted, an answer with no claim to compare was labelled "cross-checked", a tuple could
+match a list in the wrong order, `depends_on` was never enforced, and stored results did not record the
+prompt, model or suite that produced them. The stricter engine was re-run on all 43 problems: 43 / 43,
+two problems needed a repair (`3d_01`, `stats_02`), and every solvable problem had a claim to compare.
+
+Across the three runs of the v2 prompt (one interrupted at 29 of 43) the only miss was `rate_02` in the
+interrupted run, so the noise estimate stays at about one problem.
 
 ## 5. What the comparison shows
 

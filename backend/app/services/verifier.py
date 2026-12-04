@@ -44,6 +44,15 @@ def verify_plan_execution(plan: SolutionPlan) -> VerificationResult:
             hard_failure=True,
         )
 
+    if plan.unresolved_final_vars:
+        missing = ", ".join(plan.unresolved_final_vars)
+        return VerificationResult(
+            False,
+            f"The declared final answer variable(s) {missing} did not exist after execution, so the answer is "
+            "incomplete. Assign each requested value to a variable with exactly that name.",
+            hard_failure=True,
+        )
+
     last_step = plan.steps[-1]
     if last_step.result is None:
         return VerificationResult(False, f"Step {last_step.step_id} produced no result.", hard_failure=True)
@@ -63,4 +72,18 @@ def verify_plan_execution(plan: SolutionPlan) -> VerificationResult:
             hard_failure=False,
         )
 
-    return VerificationResult(True, "All steps executed successfully and final answer matches LLM's independent claim.")
+    if plan.self_check_status == "match":
+        return VerificationResult(True, "All steps executed successfully and final answer matches LLM's independent claim.")
+    return VerificationResult(True, "All steps executed successfully; no independent claim was available to compare.")
+
+
+def confidence_status(plan: SolutionPlan, verification: "VerificationResult | None") -> str | None:
+    """What the UI may say about an answer:
+    cross_checked      - the model's independent claim was compared and matched
+    computed_unchecked - computed fine, but there was no claim to compare against
+    warning            - the claim disagreed with (or could not be compared to) the computation"""
+    if verification is None or (verification.hard_failure and not verification.is_valid):
+        return None
+    if not verification.is_valid:
+        return "warning"
+    return "cross_checked" if plan.self_check_status == "match" else "computed_unchecked"
