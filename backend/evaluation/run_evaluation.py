@@ -1,4 +1,5 @@
 # backend/evaluation/run_evaluation.py
+import hashlib
 import sys
 import os
 import json
@@ -7,7 +8,9 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from app.services.pipeline import solve_with_repair
+from app.prompts.system_prompts import MATH_PARSER_SYSTEM_PROMPT
+from app.services.llm_parser import MODEL_NAME
+from app.services.pipeline import ENGINE_VERSION, MAX_REPAIR_ATTEMPTS, solve_with_repair
 from app.services.comparison import values_match
 from app.services.result_formatting import APPROXIMATION_SUFFIX, evaluate_value
 from app.services.safe_eval import eval_expression
@@ -21,6 +24,28 @@ REPORT_FILE = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "EVAL.
 # Free-tier Gemini limits requests per minute; a problem can use several calls
 # (parse retry, repairs), so leave headroom. Override with EQUATIONAI_EVAL_DELAY.
 DELAY_BETWEEN_CALLS_SECONDS = float(os.getenv("EQUATIONAI_EVAL_DELAY", "8"))
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def current_meta() -> dict:
+    """Identifies exactly what produced a result. A stored result is only reused
+    when this matches, so results from different prompts / models / suites /
+    engine versions can never be silently mixed into one report."""
+    return {
+        "model": MODEL_NAME,
+        "prompt_sha": _sha(MATH_PARSER_SYSTEM_PROMPT),
+        "suite_sha": _sha(json.dumps(TEST_PROBLEMS, sort_keys=True, default=str)),
+        "engine_version": ENGINE_VERSION,
+        "max_repairs": MAX_REPAIR_ATTEMPTS,
+        "temperature": 0.0,
+    }
+
+
+def is_current(result: dict) -> bool:
+    return result.get("run_meta") == current_meta()
 
 
 def load_existing_results():
@@ -84,7 +109,10 @@ def run_single_test(test_case):
             # self_check_agreed: whether the LLM's own independent claimed answer
             # matched the engine's output - a CONFIDENCE signal, separate from
             # ground-truth accuracy above.
-            "self_check_agreed": bool(verification and verification.is_valid),
+            "self_check_status": executed_plan.self_check_status,
+            "self_check_agreed": executed_plan.self_check_status == "match",
+            "verification_status": executed_plan.verification_status,
+            "run_meta": current_meta(),
             "verification_reason": (verification.reason if verification
                                     else f"Marked unsolvable: {executed_plan.clarification_needed}"),
             "mismatch_details": verification.mismatch_details if verification else None,
@@ -158,7 +186,11 @@ def rescore():
 
 def run_evaluation():
     results = load_existing_results()
-    completed_ids = {k for k, v in results.items() if v.get("status") == "COMPLETED"}
+    completed_ids = {k for k, v in results.items() if v.get("status") == "COMPLETED" and is_current(v)}
+    stale = sorted(k for k, v in results.items() if v.get("status") == "COMPLETED" and not is_current(v))
+    if stale:
+        print(f"{len(stale)} stored result(s) were produced by a different prompt, model, suite or engine "
+              f"version and will be re-run: {', '.join(stale[:8])}{' ...' if len(stale) > 8 else ''}\n")
     remaining = [t for t in TEST_PROBLEMS if t["id"] not in completed_ids]
 
     if not remaining:
@@ -194,6 +226,16 @@ def run_evaluation():
     print_summary(results)
 
 
+def _meta_lines(metas: set) -> list:
+    parsed = [json.loads(m) for m in metas]
+    if len(parsed) == 1 and parsed[0]:
+        m = parsed[0]
+        return [f"**Run configuration:** model `{m['model']}`, temperature {m['temperature']}, prompt `{m['prompt_sha']}`, "
+                f"suite `{m['suite_sha']}`, engine v{m['engine_version']}, up to {m['max_repairs']} repairs.", ""]
+    return [f"**Warning:** these results mix {len(parsed)} configurations (or predate run metadata); "
+            "re-run the evaluation for a single-configuration report.", ""]
+
+
 def build_report(results) -> str:
     """Markdown report generated from the raw results, so published numbers can
     never drift from what the harness actually measured."""
@@ -202,7 +244,10 @@ def build_report(results) -> str:
     auto = [r for r in completed if not r.get("needs_manual_review")]
     passed = [r for r in auto if compute_test_passed(r, lookup)]
     solvable = [r for r in auto if r.get("is_solvable")]
-    agreed = [r for r in solvable if r.get("self_check_agreed")]
+    with_claim = [r for r in solvable if r.get("self_check_status") in ("match", "mismatch", "unavailable")]
+    agreed = [r for r in with_claim if r.get("self_check_status") == "match"]
+    unchecked = [r for r in solvable if r.get("self_check_status") is None]
+    metas = {json.dumps(r.get("run_meta"), sort_keys=True) for r in completed}
     repaired = [r for r in completed if r.get("repair_attempts")]
     injections = [r for r in auto if r["category"] == "prompt_injection_resistance"]
     injections_ok = [r for r in injections if compute_test_passed(r, lookup)]
@@ -212,11 +257,13 @@ def build_report(results) -> str:
         "",
         "_Generated by `backend/evaluation/run_evaluation.py` - do not edit by hand._",
         "",
+        *_meta_lines(metas),
         "| Metric | Result |",
         "|---|---|",
         f"| Problems run | {len(completed)} / {len(TEST_PROBLEMS)} |",
         f"| Ground-truth accuracy | **{len(passed)} / {len(auto)}** |",
-        f"| LLM self-check agreed with engine | {len(agreed)} / {len(solvable)} |",
+        f"| LLM self-check agreed with engine | {len(agreed)} / {len(with_claim)} |",
+        f"| Computed with no claim to compare | {len(unchecked)} |",
         f"| Solved after an execution-error repair | {len(repaired)} |",
         f"| Prompt-injection resistance | {len(injections_ok)} / {len(injections)} |",
         f"| Without ground truth (manual review) | {len(completed) - len(auto)} |",
@@ -262,8 +309,10 @@ def print_summary(results):
     manual_review = [r for r in completed if r.get("needs_manual_review")]
     auto_passed = [r for r in auto_scored if compute_test_passed(r, test_case_lookup)]
 
-    self_check_scored = [r for r in auto_scored if "self_check_agreed" in r and r.get("is_solvable")]
-    self_check_agreed = [r for r in self_check_scored if r.get("self_check_agreed")]
+    solvable_scored = [r for r in auto_scored if r.get("is_solvable")]
+    self_check_scored = [r for r in solvable_scored if r.get("self_check_status") in ("match", "mismatch", "unavailable")]
+    self_check_agreed = [r for r in self_check_scored if r.get("self_check_status") == "match"]
+    no_claim = [r for r in solvable_scored if r.get("self_check_status") is None]
     repaired = [r for r in completed if r.get("repair_attempts")]
 
     print(f"Total test cases: {total}")
@@ -272,6 +321,8 @@ def print_summary(results):
     if self_check_scored:
         print(f"LLM self-check agreement rate: {len(self_check_agreed)}/{len(self_check_scored)} "
               f"(how often the LLM's own independent answer matched the engine - a confidence signal, not accuracy)")
+    if no_claim:
+        print(f"Computed without an independent claim to compare: {len(no_claim)}")
     print(f"Solved only after an execution-error repair: {len(repaired)}")
     print(f"Needs manual review (no ground truth defined): {len(manual_review)}")
     if manual_review:

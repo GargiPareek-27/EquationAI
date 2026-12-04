@@ -27,6 +27,10 @@ def _as_list(x) -> list:
     return list(x)
 
 
+def _compare_ordered(a: list, b: list) -> bool:
+    return len(a) == len(b) and all(values_match(x, y) for x, y in zip(a, b))
+
+
 def _is_seq(x) -> bool:
     return _is_ordered(x) or _is_unordered_seq(x)
 
@@ -104,12 +108,24 @@ def values_match(executed, expected) -> bool:
     if _is_dict(expected):
         expected = _dict_to_seq(expected)
 
+    if isinstance(executed, sympy.MatrixBase) and isinstance(expected, sympy.MatrixBase):
+        # a 2x1 column and a 1x2 row are different answers even though they hold the same numbers
+        return executed.shape == expected.shape and _compare_ordered(list(executed), list(expected))
+
     if _is_seq(executed) and _is_seq(expected):
         ea, eb = _as_list(executed), _as_list(expected)
         if len(ea) != len(eb):
             return False
-        if _is_ordered(executed) and _is_ordered(expected):
-            return all(values_match(x, y) for x, y in zip(ea, eb))
+        # Order matters as soon as EITHER side is an ordered collection (tuple / Matrix) and the other
+        # is a tuple or a list: (8, 5) must not match [5, 8]. Only list-vs-list and anything involving
+        # a set is compared order-insensitively (e.g. several roots of an equation).
+        either_ordered = _is_ordered(executed) or _is_ordered(expected)
+        other_is_sequence = (
+            (_is_ordered(executed) and isinstance(expected, (tuple, list, sympy.Tuple, sympy.MatrixBase)))
+            or (_is_ordered(expected) and isinstance(executed, (tuple, list, sympy.Tuple, sympy.MatrixBase)))
+        )
+        if either_ordered and other_is_sequence:
+            return _compare_ordered(ea, eb)
         remaining = list(eb)
         for item in ea:
             idx = next((i for i, cand in enumerate(remaining) if values_match(item, cand)), None)

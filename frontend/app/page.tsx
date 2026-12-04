@@ -70,6 +70,13 @@ export default function Home() {
             </div>
           )}
 
+          {plan.verification_status === "computed_unchecked" && (
+            <div className="px-4 py-2 bg-[#16233A] border border-[#2A3A54] rounded-lg text-xs text-[#8B96A8]">
+              Every step was computed by SymPy, but no independent answer was available to compare against,
+              so this result is not cross-checked.
+            </div>
+          )}
+
           {plan.repair_attempts > 0 && !plan.verification_warning && (
             <div className="px-4 py-2 bg-[#16233A] border border-[#2A3A54] rounded-lg text-xs text-[#8B96A8]">
               The first attempt hit an error while computing, so the plan was automatically corrected
@@ -86,7 +93,7 @@ export default function Home() {
               answers={plan.final_answers}
               fallback={lastResult}
               units={plan.final_answer_units}
-              crossChecked={!plan.verification_warning}
+              status={plan.verification_status}
             />
           )}
         </div>

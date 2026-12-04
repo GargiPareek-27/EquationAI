@@ -21,6 +21,8 @@ export interface FinalAnswer {
   units: string | null;
 }
 
+export type VerificationStatus = "cross_checked" | "computed_unchecked" | "warning";
+
 export interface SolutionPlan {
   problem_type: string;
   is_solvable: boolean;
@@ -31,5 +33,6 @@ export interface SolutionPlan {
   final_answer_units: string | null;
   verification_warning: string | null;
   final_answers: FinalAnswer[];
+  verification_status: VerificationStatus | null;
   repair_attempts: number;
 }

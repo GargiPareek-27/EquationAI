@@ -14,6 +14,7 @@ Fairness notes (also written into the report):
   * answers are parsed with the same restricted evaluator and compared with
     the same comparator, so format handling cannot favour either side.
 """
+import hashlib
 import json
 import os
 import sys
@@ -52,6 +53,21 @@ RESPONSE_SCHEMA = {
 }
 
 
+def baseline_meta() -> dict:
+    sha = lambda t: hashlib.sha256(t.encode("utf-8")).hexdigest()[:12]  # noqa: E731
+    return {"model": MODEL_NAME, "prompt_sha": sha(BASELINE_SYSTEM_PROMPT),
+            "suite_sha": sha(json.dumps(TEST_PROBLEMS, sort_keys=True, default=str)), "temperature": 0.0}
+
+
+def _usable(result: dict) -> bool:
+    """Completed, and produced by the current configuration. Results saved before
+    run metadata existed are accepted (the baseline prompt and suite have not changed)."""
+    if result.get("status") != "COMPLETED":
+        return False
+    meta = result.get("run_meta")
+    return meta is None or meta == baseline_meta()
+
+
 def ask_baseline(problem_text: str) -> dict:
     started = time.time()
     response = _generate_with_retry(
@@ -87,6 +103,7 @@ def run_single(case: dict) -> dict:
         "category": case["category"],
         "expected_answer": case["expected_answer"],
         "model": MODEL_NAME,
+        "run_meta": baseline_meta(),
         "timestamp": datetime.now().isoformat(),
     }
     try:
@@ -226,7 +243,7 @@ def write_report() -> None:
 
 def run_baseline() -> None:
     results = load_baseline()
-    done = {k for k, v in results.items() if v.get("status") == "COMPLETED"}
+    done = {k for k, v in results.items() if _usable(v)}
     remaining = [t for t in TEST_PROBLEMS if t["id"] not in done]
     print(f"Running {len(remaining)} baseline problem(s) out of {len(TEST_PROBLEMS)} with {MODEL_NAME}...\n")
 

@@ -2,10 +2,15 @@
 """plan (LLM) -> execute (sandbox) -> verify -> repair loop."""
 from app.models.schemas import SolutionPlan
 from app.services.llm_parser import parse_problem_to_plan, repair_plan
+from app.services.plan_validation import validate_plan_structure
 from app.services.symbolic_engine import execute_plan
 from app.services.verifier import VerificationResult, verify_plan_execution
 
 MAX_REPAIR_ATTEMPTS = 2
+
+# Bump whenever pipeline BEHAVIOUR changes, so stored evaluation results from an
+# older engine are recognised as stale instead of being silently mixed in.
+ENGINE_VERSION = "3"
 
 
 def solve_with_repair(problem_text: str) -> tuple[SolutionPlan, VerificationResult | None]:
@@ -22,9 +27,17 @@ def solve_with_repair(problem_text: str) -> tuple[SolutionPlan, VerificationResu
 
     attempts = 0
     while True:
-        executed = execute_plan(plan)
+        structure_problems = validate_plan_structure(plan)
+        if structure_problems:
+            # malformed plan: do not execute it, hand the problems to the repair loop
+            executed = plan
+            verification = VerificationResult(
+                False, "Invalid plan structure: " + "; ".join(structure_problems), hard_failure=True
+            )
+        else:
+            executed = execute_plan(plan)
+            verification = verify_plan_execution(executed)
         executed.repair_attempts = attempts
-        verification = verify_plan_execution(executed)
 
         if verification.is_valid or not verification.hard_failure or attempts >= MAX_REPAIR_ATTEMPTS:
             return executed, verification

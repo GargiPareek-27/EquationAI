@@ -73,6 +73,8 @@ def execute_plan(plan: SolutionPlan, timeout: float | None = None) -> SolutionPl
     plan.final_answers = []
     plan.self_check_status = None
     plan.self_check_detail = None
+    plan.unresolved_final_vars = []
+    plan.verification_status = None
 
     request = {
         "steps": [{"code": s.sympy_expr} for s in plan.steps],
@@ -90,6 +92,7 @@ def execute_plan(plan: SolutionPlan, timeout: float | None = None) -> SolutionPl
             step.result_latex = event.get("latex")
             finished += 1
         elif kind == "final":
+            plan.unresolved_final_vars = list(event.get("missing", []))
             plan.final_answers = [
                 FinalAnswer(label=a["name"], value=a["value"], value_latex=a.get("latex"),
                             units=plan.final_answer_units)

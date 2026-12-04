@@ -3,7 +3,7 @@
 
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { FinalAnswer as FinalAnswerType } from "@/lib/types";
+import { FinalAnswer as FinalAnswerType, VerificationStatus } from "@/lib/types";
 
 function Value({ answer }: { answer: FinalAnswerType }) {
   return answer.value_latex ? <InlineMath math={answer.value_latex} /> : <span className="font-mono">{answer.value}</span>;
@@ -13,14 +13,20 @@ export default function FinalAnswer({
   answers,
   fallback,
   units,
-  crossChecked,
+  status,
 }: {
   answers: FinalAnswerType[];
   fallback: string | null;
   units: string | null;
-  crossChecked: boolean;
+  status: VerificationStatus | null;
 }) {
-  const heading = crossChecked ? "Computed & cross-checked answer" : "Computed answer";
+  // Only a real, matching claim earns "cross-checked"; anything else says what actually happened.
+  const heading =
+    status === "cross_checked"
+      ? "Computed & cross-checked answer"
+      : status === "computed_unchecked"
+        ? "Computed answer (not cross-checked)"
+        : "Computed answer";
 
   return (
     <div className="bg-[#2A2010] border border-[#BA7517] rounded-lg px-4 py-3 mt-1">

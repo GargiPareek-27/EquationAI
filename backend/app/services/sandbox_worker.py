@@ -132,14 +132,20 @@ def main() -> None:
         return
 
     # ---- final answers -------------------------------------------------
-    answers = []
+    answers, missing = [], []
     for name in request.get("final_vars", []):
         value = _resolve_final_value(name, namespace, user_names)
-        if value is not None:
+        if value is None:
+            missing.append(name)
+        else:
             answers.append({"name": name, "value": clean_result(value), "latex": to_latex(value),
                             "_obj": value})
+    if answers or missing:
+        emit({"type": "final", "missing": missing,
+              "answers": [{k: v for k, v in a.items() if k != "_obj"} for a in answers]})
+    if missing:
+        return  # an incomplete answer is never compared or presented as a result
     if answers:
-        emit({"type": "final", "answers": [{k: v for k, v in a.items() if k != "_obj"} for a in answers]})
         executed_value = answers[0]["_obj"] if len(answers) == 1 else tuple(a["_obj"] for a in answers)
     else:
         executed_value = last_value

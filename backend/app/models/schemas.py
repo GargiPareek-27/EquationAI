@@ -41,6 +41,8 @@ class SolutionPlan(BaseModel):
     final_answers: List[FinalAnswer] = []
     self_check_status: Optional[str] = None  # "match" | "mismatch" | "unavailable" | None (no claim made)
     self_check_detail: Optional[str] = None
+    unresolved_final_vars: List[str] = []  # declared final-answer variables that did not exist after execution
+    verification_status: Optional[str] = None  # "cross_checked" | "computed_unchecked" | "warning"
     repair_attempts: int = 0
 
 

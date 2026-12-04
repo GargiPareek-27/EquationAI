@@ -70,7 +70,7 @@ A smaller one: the LLM used `Identity(n)` (a symbolic matrix expression) instead
 - **LLM:** Google Gemini (`gemini-2.5-flash`) via `google.genai`, temperature 0
 - **Computation:** SymPy in an isolated, resource-limited worker process
 - **Evaluation:** resumable harness, 43 problems / 24 categories, generated Markdown report
-- **Tests:** 130+ pytest tests — sandbox escapes, comparison logic, repair loop, API contract, harness
+- **Tests:** 200+ pytest tests — sandbox escapes, comparison logic, repair loop, API contract, harness
 
 ## 8. Roadmap
 

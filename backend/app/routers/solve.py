@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, Request
 from google.genai.errors import ClientError, ServerError
 from app.models.schemas import ProblemRequest, SolutionPlan
 from app.services.pipeline import solve_with_repair
+from app.services.verifier import confidence_status
 from app.rate_limiter import limiter
 
 router = APIRouter()
@@ -36,6 +37,8 @@ def solve_problem(request: Request, payload: ProblemRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=422, detail=f"LLM parsing failed: {e}")
+
+    plan.verification_status = confidence_status(plan, verification)
 
     if verification is None or verification.is_valid:
         return plan

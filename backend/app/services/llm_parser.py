@@ -109,6 +109,8 @@ def _sanitize(plan: SolutionPlan) -> SolutionPlan:
     plan.self_check_status = None
     plan.self_check_detail = None
     plan.verification_warning = None
+    plan.unresolved_final_vars = []
+    plan.verification_status = None
     plan.repair_attempts = 0
     return plan
 
