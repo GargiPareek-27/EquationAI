@@ -112,6 +112,7 @@ def _sanitize(plan: SolutionPlan) -> SolutionPlan:
     plan.unresolved_final_vars = []
     plan.verification_status = None
     plan.repair_attempts = 0
+    plan.repair_reasons = []
     return plan
 
 

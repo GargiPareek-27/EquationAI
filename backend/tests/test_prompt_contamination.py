@@ -7,7 +7,11 @@ import pytest
 
 from app.prompts.system_prompts import MATH_PARSER_SYSTEM_PROMPT
 from evaluation.run_baseline import BASELINE_SYSTEM_PROMPT
-from evaluation.run_evaluation import TEST_PROBLEMS
+from evaluation.run_evaluation import SUITES
+from evaluation.test_problems_stress import STRESS_TEST_PROBLEMS
+
+# every suite counts: a prompt must not contain the answer to ANY of them
+TEST_PROBLEMS = SUITES["dev"]["problems"] + STRESS_TEST_PROBLEMS
 
 PROMPTS = {"pipeline": MATH_PARSER_SYSTEM_PROMPT, "baseline": BASELINE_SYSTEM_PROMPT}
 
@@ -31,6 +35,13 @@ def test_no_test_answer_appears_in_a_prompt(name):
     leaks = [(pid, ans) for pid, ans in _distinctive_answers()
              if re.search(r"(?<![\w.])" + re.escape(ans) + r"(?![\w.])", prompt)]
     assert not leaks, f"{name} prompt contains ground-truth answers: {leaks}"
+
+
+@pytest.mark.parametrize("name", PROMPTS)
+def test_no_stress_problem_statement_is_quoted_in_a_prompt(name):
+    prompt = _normalize(PROMPTS[name]).lower()
+    quoted = [p["id"] for p in STRESS_TEST_PROBLEMS if _normalize(p["problem"]).lower()[:40] in prompt]
+    assert not quoted, quoted
 
 
 @pytest.mark.parametrize("name", PROMPTS)
