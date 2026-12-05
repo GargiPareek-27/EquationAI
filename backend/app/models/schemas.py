@@ -44,6 +44,7 @@ class SolutionPlan(BaseModel):
     unresolved_final_vars: List[str] = []  # declared final-answer variables that did not exist after execution
     verification_status: Optional[str] = None  # "cross_checked" | "computed_unchecked" | "warning"
     repair_attempts: int = 0
+    repair_reasons: List[str] = []  # what triggered each repair, for diagnosis
 
 
 class ProblemRequest(BaseModel):

@@ -26,6 +26,7 @@ def solve_with_repair(problem_text: str) -> tuple[SolutionPlan, VerificationResu
         return plan, None
 
     attempts = 0
+    reasons: list[str] = []
     while True:
         structure_problems = validate_plan_structure(plan)
         if structure_problems:
@@ -38,11 +39,13 @@ def solve_with_repair(problem_text: str) -> tuple[SolutionPlan, VerificationResu
             executed = execute_plan(plan)
             verification = verify_plan_execution(executed)
         executed.repair_attempts = attempts
+        executed.repair_reasons = list(reasons)
 
         if verification.is_valid or not verification.hard_failure or attempts >= MAX_REPAIR_ATTEMPTS:
             return executed, verification
 
         attempts += 1
+        reasons.append(verification.reason[:300])
         try:
             plan = repair_plan(problem_text, executed, verification.reason)
         except (ValueError, KeyError, TypeError):

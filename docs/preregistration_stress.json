@@ -1,0 +1,27 @@
+{
+  "suite": "stress",
+  "registered": {
+    "engine": {
+      "registered_at": "2026-12-05T04:30:26+00:00",
+      "meta": {
+        "model": "gemini-2.5-flash",
+        "prompt_sha": "7f1859efa36d",
+        "suite_sha": "283f082fb2b0",
+        "engine_version": "3",
+        "max_repairs": 2,
+        "temperature": 0.0,
+        "suite": "stress"
+      }
+    },
+    "baseline": {
+      "registered_at": "2026-12-05T04:30:30+00:00",
+      "meta": {
+        "model": "gemini-2.5-flash",
+        "prompt_sha": "5b2db9a4af13",
+        "suite_sha": "283f082fb2b0",
+        "temperature": 0.0,
+        "suite": "stress"
+      }
+    }
+  }
+}
