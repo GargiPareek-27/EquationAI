@@ -88,14 +88,62 @@ adds is not accuracy on easy problems: every step is inspectable (with the exact
 with the model's own claim is surfaced, execution failures are repaired from real feedback, and generated code
 runs in an isolated sandbox. A direct answer offers none of these, and in `stats_02` it was wrong without any signal.
 
-## 6. Limits of this evidence
+## 6. Held-out stress test (prompt frozen, configuration preregistered)
+
+The 43-problem development suite above was used to tune the prompt, so it cannot measure generalisation.
+A second suite of 40 problems across 22 categories (harder, multi-step and multi-part) was supplied as a fixed
+set and run only after the configuration was recorded and committed (`docs/preregistration_stress.json`).
+Both reports state that the run matches that record. The protocol is in [`STRESS_PROTOCOL.md`](./STRESS_PROTOCOL.md).
+
+Every answer key was re-derived from first principles with SymPy in CI
+(`backend/tests/test_stress_ground_truth.py`). The key as supplied agreed with those derivations on all 40
+problems; three keys used `^` for powers, which is XOR in Python and would have made those problems
+unscoreable, so only their syntax was normalised. No prompt or engine change was made after seeing results.
+
+| | EquationAI | Plain model, same problems |
+|---|---|---|
+| Ground-truth accuracy | 40 / 40 (95% interval 91 to 100%) | 29 / 40 (95% interval 57 to 84%) |
+| Problems only this system got right | 11 | 0 |
+
+All 11 discordant problems favour EquationAI (exact two-sided sign test p of about 0.001, which treats the
+problems as independent). The plain model's 11 errors are real arithmetic mistakes, not formatting: for example
+its complex roots multiplied to `6 + 2i` instead of `5 + 5i`, its "antiderivative" differentiated to
+`(x^2 - 1)e^x`, and its variances were `18/5` and `18/25` where the true values are `28/5` and `49/25`.
+It failed where exact computation matters (statistics, combinatorics, 3D geometry, multi-step algebra) and
+passed the simpler problems. The grader was lenient toward the plain model in one place: on
+`stress_multistep_01` it answered with an unevaluated expression and still passed.
+
+### What the self-check showed
+
+The model's own independent claim agreed with the engine on 30 of 40 problems. In all 10 disagreements the
+engine's answer was correct and the claim was wrong (for example 231 where the true count is 215, and 17/3 for
+a volume that is 3). That makes the claim about as unreliable as a direct answer (wrong on 25% of problems,
+against 27.5% for the plain model), so the "lower-confidence" banner appeared on a correct answer one time
+in four. The check works as a conservative flag, but it is a weak error detector, and this run gives no
+measurement of how well it catches a wrong *computed* answer because the engine produced none.
+
+### The repair loop on a real error
+
+One problem needed a repair: `stress_complex_02` failed at step 2 with `invalid input: 2 - 3*I` (the model had
+wrapped a complex number in `Rational(...)`), and the loop corrected the plan from the actual error text.
+
+### Limits of this result
+
+- One run per problem. Run-to-run noise on this system has been observed at about one problem, which is far
+  smaller than the 11-problem gap, but the exact figures are a sample.
+- 40 problems, supplied by the project owner rather than drawn from an external benchmark.
+- One model (`gemini-2.5-flash`) and a direct-answer baseline with the model's default reasoning.
+- One engine answer (`stress_complex_01`) was correct but displayed as an unsimplified radical expression
+  instead of `1 + 2i, 3 - i`; presentation of results is a separate, post-hoc improvement.
+
+## 7. Limits of this evidence
 
 - The suite has 43 problems written by the project author, mostly at textbook level.
 - One model (`gemini-2.5-flash`), one run per problem in the reported numbers.
 - The self-check is not independent of the plan (same model, same call), as `nonsense_02` showed.
 - The plain-model baseline is a direct-answer baseline with the model's default reasoning, not a tool-using one.
 
-## 7. Next
+## 8. Next
 
 A held-out set (GSM8K and MATH problems the prompt has never seen, prompt frozen before running) and repeated
 runs to report a range instead of a point. Those are the measurements that can separate the two systems.
