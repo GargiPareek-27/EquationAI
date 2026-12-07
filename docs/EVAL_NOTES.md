@@ -1,8 +1,9 @@
 # Evaluation notes
 
 How the evaluation was run, what went wrong along the way, and what the numbers do and do not show.
-The generated reports hold the current numbers: [`EVAL.md`](./EVAL.md) (EquationAI) and
-[`BASELINE.md`](./BASELINE.md) (plain model, same problems). This page is the narrative behind them.
+The generated reports hold the current numbers: [`EVAL.md`](./EVAL.md) and [`BASELINE.md`](./BASELINE.md)
+for the development suite, and [`EVAL_STRESS.md`](./EVAL_STRESS.md) and [`BASELINE_STRESS.md`](./BASELINE_STRESS.md)
+for the held-out stress test. This page is the narrative behind them.
 
 ## 1. A contamination I found in my own evaluation
 
@@ -67,10 +68,10 @@ The final run scored **43 / 43**, with both v1 misses fixed. Two things stop me 
   `rate_02` wrong; the full run passed it. The number of problems needing a repair also differed between
   the two (`3d_01` in one, `3d_02` in the other). Temperature 0 does not make the model deterministic.
   A single run is a sample, so the defensible statement is "about 42 to 43 of 43".
-- **The prompt was tuned on this suite.** Rule 3 above was written after seeing the v1 failures on these
-  same 43 problems. The v2 score therefore verifies those two fixes; it does not measure generalisation.
-  
-  ### Run 3: after an external code review
+- **The prompt was tuned on this suite.** The two rules above were written after seeing the v1 failures on
+  these same 43 problems. The v2 score therefore verifies those two fixes; it does not measure generalisation.
+
+### Run 3: after an external code review
 
 An external review found five correctness gaps, all confirmed and fixed: incomplete multi-part
 answers were accepted, an answer with no claim to compare was labelled "cross-checked", a tuple could
@@ -81,12 +82,13 @@ two problems needed a repair (`3d_01`, `stats_02`), and every solvable problem h
 Across the three runs of the v2 prompt (one interrupted at 29 of 43) the only miss was `rate_02` in the
 interrupted run, so the noise estimate stays at about one problem.
 
-## 5. What the comparison shows
+## 5. What the development-suite comparison shows
 
-On this suite the two systems are at parity on accuracy and fail on different problems. What EquationAI
-adds is not accuracy on easy problems: every step is inspectable (with the exact code that ran), disagreement
-with the model's own claim is surfaced, execution failures are repaired from real feedback, and generated code
-runs in an isolated sandbox. A direct answer offers none of these, and in `stats_02` it was wrong without any signal.
+On the development suite the two systems are at parity on accuracy and fail on different problems. What
+EquationAI adds there is not accuracy on easy problems: every step is inspectable (with the exact code that
+ran), disagreement with the model's own claim is surfaced, execution failures are repaired from real feedback,
+and generated code runs in an isolated sandbox. A direct answer offers none of these, and in `stats_02` it was
+wrong without any signal. The held-out stress test in the next section is where the two systems separate.
 
 ## 6. Held-out stress test (prompt frozen, configuration preregistered)
 
@@ -136,14 +138,17 @@ wrapped a complex number in `Rational(...)`), and the loop corrected the plan fr
 - One engine answer (`stress_complex_01`) was correct but displayed as an unsimplified radical expression
   instead of `1 + 2i, 3 - i`; presentation of results is a separate, post-hoc improvement.
 
-## 7. Limits of this evidence
+## 7. Limits across both suites
 
-- The suite has 43 problems written by the project author, mostly at textbook level.
-- One model (`gemini-2.5-flash`), one run per problem in the reported numbers.
-- The self-check is not independent of the plan (same model, same call), as `nonsense_02` showed.
+- The development suite has 43 problems written by the project author, mostly at textbook level, and the
+  prompt was tuned against it. The stress suite has 40 harder problems and was not tuned against.
+- One model (`gemini-2.5-flash`), and one run per problem in the reported numbers.
+- The self-check is not independent of the plan (same model, same call). `nonsense_02` showed it cannot catch a
+  mis-framed question, and on the stress suite the model's claim was wrong on 10 of 40 problems.
 - The plain-model baseline is a direct-answer baseline with the model's default reasoning, not a tool-using one.
 
 ## 8. Next
 
-A held-out set (GSM8K and MATH problems the prompt has never seen, prompt frozen before running) and repeated
-runs to report a range instead of a point. Those are the measurements that can separate the two systems.
+Repeated runs, to report a range per problem instead of a point; self-consistency voting, to replace the weak
+single-claim check with agreement between independently executed plans; and an external benchmark (for example
+GSM8K or MATH problems the prompt has never seen) to validate the results on data the project author did not write.
