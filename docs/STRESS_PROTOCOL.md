@@ -8,6 +8,7 @@ the 43-problem development suite (which the prompt was tuned against).
 | Problems | 43 | 40 (22 categories, harder, multi-step and multi-part) |
 | Prompt tuned on it | yes | **no** |
 | Results | `docs/EVAL.md`, `docs/BASELINE.md` | `docs/EVAL_STRESS.md`, `docs/BASELINE_STRESS.md` |
+| Repeated runs | `docs/CONSISTENCY.md` | `docs/CONSISTENCY_STRESS.md` |
 | Preregistration | n/a | `docs/preregistration_stress.json` |
 
 ## What makes it a fair test
@@ -43,6 +44,23 @@ git add ..\docs ..\backend\evaluation
 git commit -m "Stress-test results"
 ```
 
+## Repeated runs
+
+One run is a sample: temperature 0 does not make the model deterministic (an identical configuration once
+passed and once missed the same problem). To measure that noise, repeat the run with the **same** configuration:
+
+```powershell
+python evaluation\run_evaluation.py --suite stress --runs 3     # keeps run 1, adds runs 2 and 3
+python evaluation\run_baseline.py   --suite stress --runs 3
+python evaluation\runs.py           --suite stress              # writes docs/CONSISTENCY_STRESS.md
+```
+
+Run 1 is always the normal results file (the preregistered run) and is never overwritten; runs 2 and 3 are
+stored under `backend/evaluation/runs/`. The commands are resumable, and a quota error stops the chain so you
+can continue the next day. The consistency report gives each system's score per run with its mean and range, lists
+the problems that were not solved every time, and warns if the runs were produced by different configurations.
+No confidence interval is computed from pooled runs, because repeats of the same problems are not independent samples.
+
 ## How to read the result
 
 - A lower score than on the development suite is expected and is the point: it measures what the prompt
@@ -51,4 +69,5 @@ git commit -m "Stress-test results"
   described as held-out. Start a new, separately reported study instead.
 - Failures should be analysed and reported, not fixed in the prompt and re-run. Fixing and re-running turns
   the stress test into a second development suite.
-- The 40 problems were written by the project author. This is a controlled stress test, not an external benchmark.
+- The 40 problems were supplied as a fixed set before any measured run (see `EVAL_NOTES.md` for their provenance).
+  This is a controlled stress test, not an external benchmark.

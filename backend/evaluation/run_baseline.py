@@ -24,7 +24,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from app.services.llm_parser import MODEL_NAME, _generate_with_retry, types
-from evaluation import prereg, run_evaluation as _engine_eval
+from evaluation import prereg, runs, run_evaluation as _engine_eval
 from evaluation.run_evaluation import (
     SUITES,
     TEST_PROBLEMS,
@@ -266,12 +266,14 @@ def write_report() -> None:
     print("Comparison report written to:", os.path.abspath(REPORT_FILE))
 
 
-def run_baseline() -> None:
+def run_baseline(write_report_file: bool = True) -> bool:
+    """Runs every unfinished baseline problem. Returns False if it stopped early on a quota error."""
     results = load_baseline()
     done = {k for k, v in results.items() if _usable(v)}
     remaining = [t for t in TEST_PROBLEMS if t["id"] not in done]
     print(f"Running {len(remaining)} baseline problem(s) out of {len(TEST_PROBLEMS)} with {MODEL_NAME}...\n")
 
+    hit_quota = False
     for i, case in enumerate(remaining):
         print(f"[{i + 1}/{len(remaining)}] {case['id']} ({case['category']})...")
         result = run_single(case)
@@ -282,6 +284,7 @@ def run_baseline() -> None:
         if result["status"] == "ERROR" and ("429" in err or "RESOURCE_EXHAUSTED" in err):
             print(f"\n[!] Quota hit at {case['id']}. Progress saved - run again later.\n")
             print(err[:500])
+            hit_quota = True
             break
         if result["status"] == "COMPLETED":
             print(f"    passed: {result['test_passed']} | answered: {result['answer'] if result['solvable'] else '(unsolvable)'}")
@@ -292,7 +295,33 @@ def run_baseline() -> None:
     completed = [r for r in results.values() if r.get("status") == "COMPLETED"]
     passed = [r for r in completed if r.get("test_passed")]
     print(f"\nBaseline accuracy so far: {len(passed)}/{len(completed)}")
-    write_report()
+    if write_report_file:
+        write_report()
+    return not hit_quota
+
+
+def run_extra(k: int) -> bool:
+    """Run number k (2, 3, ...) of the current suite, stored apart from the main baseline results and report."""
+    global BASELINE_FILE
+    main_file = BASELINE_FILE
+    BASELINE_FILE = runs.run_path(SUITE_NAME, "baseline", k, main_file)
+    try:
+        print(f"\n{'=' * 60}\nEXTRA BASELINE RUN {k} (results: {os.path.basename(BASELINE_FILE)})\n{'=' * 60}")
+        return run_baseline(write_report_file=False)
+    finally:
+        BASELINE_FILE = main_file
+
+
+def run_all(total_runs: int) -> None:
+    """Run 1 (the main results file), then extra runs up to `total_runs`; stops at the first quota error."""
+    finished = run_baseline()
+    for k in range(2, total_runs + 1):
+        if not finished:
+            print("Stopping early (quota). Re-run the same command later to continue.")
+            return
+        finished = run_extra(k)
+    if total_runs > 1:
+        print("\nWhen all runs are done: python evaluation/runs.py --suite " + SUITE_NAME)
 
 
 if __name__ == "__main__":
@@ -301,6 +330,7 @@ if __name__ == "__main__":
     parser.add_argument("--suite", default="dev", choices=list(SUITES))
     parser.add_argument("--rescore", action="store_true", help="re-grade stored answers, no API calls")
     parser.add_argument("--report", action="store_true", help="rebuild the comparison report only")
+    parser.add_argument("--runs", type=int, default=1, help="total runs to have (run 1 is the main results file)")
     parser.add_argument("--preregister", action="store_true", help="record the frozen configuration and exit")
     args = parser.parse_args()
     configure_suite(args.suite)
@@ -313,4 +343,4 @@ if __name__ == "__main__":
     elif args.report:
         write_report()
     else:
-        run_baseline()
+        run_all(args.runs)
