@@ -18,7 +18,7 @@ from app.services.symbolic_engine import answer_text
 from evaluation.test_problems import TEST_PROBLEMS as BASE_PROBLEMS
 from evaluation.test_problems_expansion import NEW_TEST_PROBLEMS
 from evaluation.test_problems_stress import STRESS_TEST_PROBLEMS
-from evaluation import prereg
+from evaluation import prereg, runs
 
 _HERE = os.path.dirname(__file__)
 _DOCS = os.path.join(_HERE, "..", "..", "docs")
@@ -217,7 +217,8 @@ def rescore():
     print_summary(results)
 
 
-def run_evaluation():
+def run_evaluation(write_report_file: bool = True) -> bool:
+    """Runs every unfinished problem of the current suite. Returns False if it stopped early on a quota error."""
     results = load_existing_results()
     completed_ids = {k for k, v in results.items() if v.get("status") == "COMPLETED" and is_current(v)}
     stale = sorted(k for k, v in results.items() if v.get("status") == "COMPLETED" and not is_current(v))
@@ -231,6 +232,7 @@ def run_evaluation():
     else:
         print(f"Running {len(remaining)} remaining/errored test case(s) out of {len(TEST_PROBLEMS)} total...\n")
 
+    hit_quota = False
     for i, test_case in enumerate(remaining):
         print(f"[{i+1}/{len(remaining)}] Running: {test_case['id']} ({test_case['category']})...")
         result = run_single_test(test_case)
@@ -240,6 +242,7 @@ def run_evaluation():
         if result["status"] == "ERROR" and ("429" in result.get("error", "") or "RESOURCE_EXHAUSTED" in result.get("error", "")):
             print(f"\n[!] Rate limit hit at test {test_case['id']}. Progress saved.")
             print("Run this script again later to resume from here.\n")
+            hit_quota = True
             break
 
         print(f"    Status: {result['status']}")
@@ -256,7 +259,20 @@ def run_evaluation():
             print(f"    Error: {result.get('error', 'unknown')[:150]}")
         time.sleep(DELAY_BETWEEN_CALLS_SECONDS)
 
-    print_summary(results)
+    print_summary(results, write=write_report_file)
+    return not hit_quota
+
+
+def run_extra(k: int) -> bool:
+    """Run number k (2, 3, ...) of the current suite, stored apart from the main results and report."""
+    global RESULTS_FILE
+    main_file = RESULTS_FILE
+    RESULTS_FILE = runs.run_path(SUITE_NAME, "engine", k, main_file)
+    try:
+        print(f"\n{'=' * 60}\nEXTRA RUN {k} (results: {os.path.basename(RESULTS_FILE)})\n{'=' * 60}")
+        return run_evaluation(write_report_file=False)
+    finally:
+        RESULTS_FILE = main_file
 
 
 def _meta_lines(metas: set) -> list:
@@ -334,7 +350,7 @@ def write_report(results) -> None:
         f.write(build_report(results))
 
 
-def print_summary(results):
+def print_summary(results, write: bool = True):
     test_case_lookup = {t["id"]: t for t in TEST_PROBLEMS}
 
     print("\n" + "=" * 60)
@@ -377,9 +393,10 @@ def print_summary(results):
         cat_manual = [r for r in cat_results if r.get("needs_manual_review")]
         print(f"  {cat}: {len(cat_passed)}/{len(cat_auto)} passed" + (f" (+{len(cat_manual)} manual review)" if cat_manual else ""))
 
-    write_report(results)
+    if write:
+        write_report(results)
+        print("Markdown report written to:", os.path.abspath(REPORT_FILE))
     print("\nDetailed results saved to:", RESULTS_FILE)
-    print("Markdown report written to:", os.path.abspath(REPORT_FILE))
     print("=" * 60)
 
 
@@ -389,11 +406,24 @@ def preregister_engine() -> None:
     print("Commit this file BEFORE the first measured run, and do not change the prompt or engine afterwards.")
 
 
+def run_all(total_runs: int) -> None:
+    """Run 1 (the main results file), then extra runs up to `total_runs`; stops at the first quota error."""
+    finished = run_evaluation()
+    for k in range(2, total_runs + 1):
+        if not finished:
+            print("Stopping early (quota). Re-run the same command later to continue.")
+            return
+        finished = run_extra(k)
+    if total_runs > 1:
+        print("\nWhen all runs are done: python evaluation/runs.py --suite " + SUITE_NAME)
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Run the EquationAI evaluation.")
     parser.add_argument("--suite", default="dev", choices=list(SUITES))
     parser.add_argument("--rescore", action="store_true", help="re-grade stored results, no API calls")
+    parser.add_argument("--runs", type=int, default=1, help="total runs to have (run 1 is the main results file)")
     parser.add_argument("--preregister", action="store_true", help="record the frozen configuration and exit")
     args = parser.parse_args()
     configure_suite(args.suite)
@@ -402,4 +432,4 @@ if __name__ == "__main__":
     elif args.rescore:
         rescore()
     else:
-        run_evaluation()
+        run_all(args.runs)
