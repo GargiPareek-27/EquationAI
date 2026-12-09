@@ -11,7 +11,7 @@
         "label": "cost_price_val",
         "value": "2400",
         "value_latex": "2400",
-        "units": "\u20b9"
+        "units": "INR"
       }
     ],
     "self_check_status": "match",
@@ -33,7 +33,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:10:50.350240"
+    "timestamp": "2026-12-05T10:01:03.310794"
   },
   "stress_arith_02": {
     "id": "stress_arith_02",
@@ -69,7 +69,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:11:14.921349"
+    "timestamp": "2026-12-05T10:01:19.181378"
   },
   "stress_units_01": {
     "id": "stress_units_01",
@@ -80,7 +80,7 @@
     "final_result": "27/25",
     "final_answers": [
       {
-        "label": "rate_cubic_metres_per_hour",
+        "label": "cubic_metres_per_hour",
         "value": "27/25",
         "value_latex": "\\frac{27}{25}",
         "units": "cubic metres per hour"
@@ -105,7 +105,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:11:37.042672"
+    "timestamp": "2026-12-05T10:01:34.181993"
   },
   "stress_systems_01": {
     "id": "stress_systems_01",
@@ -113,12 +113,12 @@
     "problem": "Two positive numbers x and y satisfy x + y = 7 and x^2 + y^2 = 25. Given that x is greater than y, find the ordered pair (x, y).",
     "expected_answer": "(4, 3)",
     "is_solvable": true,
-    "final_result": "[4, 3]",
+    "final_result": "(4, 3)",
     "final_answers": [
       {
         "label": "final_pair",
-        "value": "[4, 3]",
-        "value_latex": "\\left[ 4, \\  3\\right]",
+        "value": "(4, 3)",
+        "value_latex": "\\left( 4, \\  3\\right)",
         "units": null
       }
     ],
@@ -141,7 +141,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:11:51.880407"
+    "timestamp": "2026-12-05T10:01:47.512700"
   },
   "stress_systems_02": {
     "id": "stress_systems_02",
@@ -152,14 +152,14 @@
     "final_result": "[2, -1, 3]",
     "final_answers": [
       {
-        "label": "solution_tuple",
+        "label": "ans_tuple",
         "value": "[2, -1, 3]",
         "value_latex": "\\left[ 2, \\  -1, \\  3\\right]",
         "units": null
       }
     ],
-    "self_check_status": "match",
-    "self_check_agreed": true,
+    "self_check_status": "mismatch",
+    "self_check_agreed": false,
     "verification_status": null,
     "run_meta": {
       "model": "gemini-2.5-flash",
@@ -170,14 +170,98 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
+    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
+    "mismatch_details": "LLM claimed: (1, -1, 5) | Engine computed: [2, -1, 3]",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:12:14.233482"
+    "timestamp": "2026-12-05T10:02:04.215509",
+    "full_plan_debug": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [
+        {
+          "symbol": "x",
+          "description": "first variable",
+          "domain": "real"
+        },
+        {
+          "symbol": "y",
+          "description": "second variable",
+          "domain": "real"
+        },
+        {
+          "symbol": "z",
+          "description": "third variable",
+          "domain": "real"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables $x$, $y$, and $z$.",
+          "sympy_expr": "x, y, z = symbols('x y z')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y', 'z': 'z'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Formulate the system of equations.",
+          "sympy_expr": "eqs = [Eq(2*x - y + z, 8), Eq(x + 2*y - z, -3), Eq(3*x + y + 2*z, 11)]",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "[Eq(2*x - y + z, 8), Eq(x + 2*y - z, -3), Eq(3*x + y + 2*z, 11)]",
+          "result_latex": "\\left[ 2 x - y + z = 8, \\  x + 2 y - z = -3, \\  3 x + y + 2 z = 11\\right]"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Solve the system of equations for x, y, and z.",
+          "sympy_expr": "sol = solve(eqs, (x, y, z))",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "{x: 2, y: -1, z: 3}",
+          "result_latex": "\\left\\{ x : 2, \\  y : -1, \\  z : 3\\right\\}"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Extract the solution tuple (x, y, z).",
+          "sympy_expr": "ans_tuple = (sol[x], sol[y], sol[z])",
+          "operation_type": "extraction",
+          "depends_on": [
+            3
+          ],
+          "result": "[2, -1, 3]",
+          "result_latex": "\\left[ 2, \\  -1, \\  3\\right]"
+        }
+      ],
+      "final_answer_variable": "ans_tuple",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "(1, -1, 5)",
+      "verification_warning": null,
+      "final_answers": [
+        {
+          "label": "ans_tuple",
+          "value": "[2, -1, 3]",
+          "value_latex": "\\left[ 2, \\  -1, \\  3\\right]",
+          "units": null
+        }
+      ],
+      "self_check_status": "mismatch",
+      "self_check_detail": "LLM claimed: (1, -1, 5) | Engine computed: [2, -1, 3]",
+      "unresolved_final_vars": [],
+      "verification_status": null,
+      "repair_attempts": 0,
+      "repair_reasons": []
+    }
   },
   "stress_integral_01": {
     "id": "stress_integral_01",
@@ -213,7 +297,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:12:27.176107"
+    "timestamp": "2026-12-05T10:02:16.766137"
   },
   "stress_integral_02": {
     "id": "stress_integral_02",
@@ -249,7 +333,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:12:41.423473"
+    "timestamp": "2026-12-05T10:02:31.452722"
   },
   "stress_area_01": {
     "id": "stress_area_01",
@@ -285,7 +369,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:12:55.579287"
+    "timestamp": "2026-12-05T10:02:47.055857"
   },
   "stress_area_02": {
     "id": "stress_area_02",
@@ -293,17 +377,17 @@
     "problem": "Find the area enclosed between y = 4*x - x^2 and y = x^2 over the interval from x = 0 to x = 2.",
     "expected_answer": "8/3",
     "is_solvable": true,
-    "final_result": "2.66667 (numerically approximated - closed-form not found)",
+    "final_result": "8/3",
     "final_answers": [
       {
         "label": "area_val",
-        "value": "2.66667 (numerically approximated - closed-form not found)",
-        "value_latex": "2.66667",
+        "value": "8/3",
+        "value_latex": "\\frac{8}{3}",
         "units": "square units"
       }
     ],
-    "self_check_status": "mismatch",
-    "self_check_agreed": false,
+    "self_check_status": "match",
+    "self_check_agreed": true,
     "verification_status": null,
     "run_meta": {
       "model": "gemini-2.5-flash",
@@ -314,90 +398,14 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: 4 | Engine computed: 2.66667 (numerically approximated - closed-form not found)",
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:13:09.251632",
-    "full_plan_debug": {
-      "problem_type": "calculus",
-      "is_solvable": true,
-      "clarification_needed": null,
-      "variables": [
-        {
-          "symbol": "x",
-          "description": "independent variable",
-          "domain": "real"
-        }
-      ],
-      "steps": [
-        {
-          "step_id": 1,
-          "description_latex": "Define the variable $x$.",
-          "sympy_expr": "x = symbols('x')",
-          "operation_type": "define_variable",
-          "depends_on": [],
-          "result": "x",
-          "result_latex": "x"
-        },
-        {
-          "step_id": 2,
-          "description_latex": "Define the upper curve $y_1 = 4x - x^2$.",
-          "sympy_expr": "y1 = 4*x - x**2",
-          "operation_type": "define_expression",
-          "depends_on": [
-            1
-          ],
-          "result": "-x**2 + 4*x",
-          "result_latex": "- x^{2} + 4 x"
-        },
-        {
-          "step_id": 3,
-          "description_latex": "Define the lower curve $y_2 = x^2$.",
-          "sympy_expr": "y2 = x**2",
-          "operation_type": "define_expression",
-          "depends_on": [
-            1
-          ],
-          "result": "x**2",
-          "result_latex": "x^{2}"
-        },
-        {
-          "step_id": 4,
-          "description_latex": "Compute the definite integral of the absolute difference between the curves from $x = 0$ to $x = 2$.",
-          "sympy_expr": "area_val = integrate(abs(y1 - y2), (x, 0, 2))",
-          "operation_type": "integrate",
-          "depends_on": [
-            1,
-            2,
-            3
-          ],
-          "result": "2.66667 (numerically approximated - closed-form not found)",
-          "result_latex": "2.66667"
-        }
-      ],
-      "final_answer_variable": "area_val",
-      "final_answer_units": "square units",
-      "expected_final_answer_sympy": "4",
-      "verification_warning": null,
-      "final_answers": [
-        {
-          "label": "area_val",
-          "value": "2.66667 (numerically approximated - closed-form not found)",
-          "value_latex": "2.66667",
-          "units": "square units"
-        }
-      ],
-      "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: 4 | Engine computed: 2.66667 (numerically approximated - closed-form not found)",
-      "unresolved_final_vars": [],
-      "verification_status": null,
-      "repair_attempts": 0,
-      "repair_reasons": []
-    }
+    "timestamp": "2026-12-05T10:03:01.142237"
   },
   "stress_hardint_01": {
     "id": "stress_hardint_01",
@@ -433,7 +441,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:13:22.893753"
+    "timestamp": "2026-12-05T10:03:16.338453"
   },
   "stress_hardint_02": {
     "id": "stress_hardint_02",
@@ -469,7 +477,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:13:45.668665"
+    "timestamp": "2026-12-05T10:03:31.232653"
   },
   "stress_de_01": {
     "id": "stress_de_01",
@@ -505,7 +513,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:14:07.135975"
+    "timestamp": "2026-12-05T10:03:47.439849"
   },
   "stress_de_02": {
     "id": "stress_de_02",
@@ -516,7 +524,7 @@
     "final_result": "(2*sin(3*x)/3 + cos(3*x))*exp(-2*x)",
     "final_answers": [
       {
-        "label": "y_val",
+        "label": "final_function",
         "value": "(2*sin(3*x)/3 + cos(3*x))*exp(-2*x)",
         "value_latex": "\\left(\\frac{2 \\sin{\\left(3 x \\right)}}{3} + \\cos{\\left(3 x \\right)}\\right) e^{- 2 x}",
         "units": null
@@ -541,7 +549,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:14:31.819846"
+    "timestamp": "2026-12-05T10:04:01.231542"
   },
   "stress_prob_01": {
     "id": "stress_prob_01",
@@ -552,7 +560,7 @@
     "final_result": "12/55",
     "final_answers": [
       {
-        "label": "prob_val",
+        "label": "prob",
         "value": "12/55",
         "value_latex": "\\frac{12}{55}",
         "units": null
@@ -577,7 +585,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:14:45.816924"
+    "timestamp": "2026-12-05T10:04:15.153475"
   },
   "stress_prob_02": {
     "id": "stress_prob_02",
@@ -585,12 +593,12 @@
     "problem": "Two fair six-sided dice are rolled. Given that at least one die shows 4, what is the conditional probability that the sum of the two dice is at least 8?",
     "expected_answer": "5/11",
     "is_solvable": true,
-    "final_result": "2/5",
+    "final_result": "5/11",
     "final_answers": [
       {
-        "label": "prob",
-        "value": "2/5",
-        "value_latex": "\\frac{2}{5}",
+        "label": "cond_prob",
+        "value": "5/11",
+        "value_latex": "\\frac{5}{11}",
         "units": null
       }
     ],
@@ -607,142 +615,77 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: Rational(7, 11) | Engine computed: 2/5",
+    "mismatch_details": "LLM claimed: Rational(7, 11) | Engine computed: 5/11",
     "repair_attempts": 0,
     "repair_reasons": [],
-    "test_passed": false,
+    "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:15:14.677746",
+    "timestamp": "2026-12-05T10:04:29.379605",
     "full_plan_debug": {
       "problem_type": "statistics",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [
-        {
-          "symbol": "sample_space",
-          "description": "all possible outcomes of rolling two fair six-sided dice",
-          "domain": "set"
-        },
-        {
-          "symbol": "event_a",
-          "description": "outcomes where at least one die shows 4",
-          "domain": "set"
-        },
-        {
-          "symbol": "event_b",
-          "description": "outcomes where the sum is at least 8",
-          "domain": "set"
-        },
-        {
-          "symbol": "intersection_size",
-          "description": "number of outcomes in both event_a and event_b",
-          "domain": "integer"
-        },
-        {
-          "symbol": "event_a_size",
-          "description": "number of outcomes in event_a",
-          "domain": "integer"
-        },
-        {
-          "symbol": "prob",
-          "description": "conditional probability that the sum is at least 8 given at least one die is 4",
-          "domain": "rational"
-        }
-      ],
+      "variables": [],
       "steps": [
         {
           "step_id": 1,
           "description_latex": "Generate all possible outcomes for rolling two six-sided dice.",
-          "sympy_expr": "sample_space = list(subsets(range(1, 7), 2)) or [(x, y) for x in range(1, 7) for y in range(1, 7)]",
+          "sympy_expr": "all_outcomes = [(i, j) for i in range(1, 7) for j in range(1, 7)]",
           "operation_type": "define_variable",
           "depends_on": [],
-          "result": "[(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)]",
-          "result_latex": "\\left[ \\left( 1, \\  2\\right), \\  \\left( 1, \\  3\\right), \\  \\left( 1, \\  4\\right), \\  \\left( 1, \\  5\\right), \\  \\left( 1, \\  6\\right), \\  \\left( 2, \\  3\\right), \\  \\left( 2, \\  4\\right), \\  \\left( 2, \\  5\\right), \\  \\left( 2, \\  6\\right), \\  \\left( 3, \\  4\\right), \\  \\left( 3, \\  5\\right), \\  \\left( 3, \\  6\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right), \\  \\left( 5, \\  6\\right)\\right]"
+          "result": "[(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)]",
+          "result_latex": "\\left[ \\left( 1, \\  1\\right), \\  \\left( 1, \\  2\\right), \\  \\left( 1, \\  3\\right), \\  \\left( 1, \\  4\\right), \\  \\left( 1, \\  5\\right), \\  \\left( 1, \\  6\\right), \\  \\left( 2, \\  1\\right), \\  \\left( 2, \\  2\\right), \\  \\left( 2, \\  3\\right), \\  \\left( 2, \\  4\\right), \\  \\left( 2, \\  5\\right), \\  \\left( 2, \\  6\\right), \\  \\left( 3, \\  1\\right), \\  \\left( 3, \\  2\\right), \\  \\left( 3, \\  3\\right), \\  \\left( 3, \\  4\\right), \\  \\left( 3, \\  5\\right), \\  \\left( 3, \\  6\\right), \\  \\left( 4, \\  1\\right), \\  \\left( 4, \\  2\\right), \\  \\left( 4, \\  3\\right), \\  \\left( 4, \\  4\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right), \\  \\left( 5, \\  1\\right), \\  \\left( 5, \\  2\\right), \\  \\left( 5, \\  3\\right), \\  \\left( 5, \\  4\\right), \\  \\left( 5, \\  5\\right), \\  \\left( 5, \\  6\\right), \\  \\left( 6, \\  1\\right), \\  \\left( 6, \\  2\\right), \\  \\left( 6, \\  3\\right), \\  \\left( 6, \\  4\\right), \\  \\left( 6, \\  5\\right), \\  \\left( 6, \\  6\\right)\\right]"
         },
         {
           "step_id": 2,
-          "description_latex": "Define event A: at least one die shows 4.",
-          "sympy_expr": "event_a = [t for t in sample_space if 4 in t]",
+          "description_latex": "Filter the outcomes where at least one die shows 4 (Event A).",
+          "sympy_expr": "event_a = [t for t in all_outcomes if 4 in t]",
           "operation_type": "filter",
           "depends_on": [
             1
           ],
-          "result": "[(1, 4), (2, 4), (3, 4), (4, 5), (4, 6)]",
-          "result_latex": "\\left[ \\left( 1, \\  4\\right), \\  \\left( 2, \\  4\\right), \\  \\left( 3, \\  4\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right)\\right]"
+          "result": "[(1, 4), (2, 4), (3, 4), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (5, 4), (6, 4)]",
+          "result_latex": "\\left[ \\left( 1, \\  4\\right), \\  \\left( 2, \\  4\\right), \\  \\left( 3, \\  4\\right), \\  \\left( 4, \\  1\\right), \\  \\left( 4, \\  2\\right), \\  \\left( 4, \\  3\\right), \\  \\left( 4, \\  4\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right), \\  \\left( 5, \\  4\\right), \\  \\left( 6, \\  4\\right)\\right]"
         },
         {
           "step_id": 3,
-          "description_latex": "Define event B: the sum of the two dice is at least 8.",
-          "sympy_expr": "event_b = [t for t in sample_space if sum(t) >= 8]",
+          "description_latex": "Filter the outcomes from Event A where the sum of the two dice is at least 8 (Event A and B).",
+          "sympy_expr": "event_a_and_b = [t for t in event_a if sum(t) >= 8]",
           "operation_type": "filter",
           "depends_on": [
-            1
+            2
           ],
-          "result": "[(2, 6), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)]",
-          "result_latex": "\\left[ \\left( 2, \\  6\\right), \\  \\left( 3, \\  5\\right), \\  \\left( 3, \\  6\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right), \\  \\left( 5, \\  6\\right)\\right]"
+          "result": "[(4, 4), (4, 5), (4, 6), (5, 4), (6, 4)]",
+          "result_latex": "\\left[ \\left( 4, \\  4\\right), \\  \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right), \\  \\left( 5, \\  4\\right), \\  \\left( 6, \\  4\\right)\\right]"
         },
         {
           "step_id": 4,
-          "description_latex": "Find the intersection of event A and event B.",
-          "sympy_expr": "intersection_set = [t for t in event_a if sum(t) >= 8]",
-          "operation_type": "filter",
+          "description_latex": "Calculate the conditional probability as the size of Event A and B divided by the size of Event A.",
+          "sympy_expr": "cond_prob = Rational(len(event_a_and_b), len(event_a))",
+          "operation_type": "arithmetic",
           "depends_on": [
             2,
             3
           ],
-          "result": "[(4, 5), (4, 6)]",
-          "result_latex": "\\left[ \\left( 4, \\  5\\right), \\  \\left( 4, \\  6\\right)\\right]"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Count the number of outcomes in the intersection.",
-          "sympy_expr": "intersection_size = len(intersection_set)",
-          "operation_type": "count",
-          "depends_on": [
-            4
-          ],
-          "result": "2",
-          "result_latex": "2"
-        },
-        {
-          "step_id": 6,
-          "description_latex": "Count the number of outcomes in event A.",
-          "sympy_expr": "event_a_size = len(event_a)",
-          "operation_type": "count",
-          "depends_on": [
-            2
-          ],
-          "result": "5",
-          "result_latex": "5"
-        },
-        {
-          "step_id": 7,
-          "description_latex": "Compute the conditional probability as the ratio of intersection_size to event_a_size.",
-          "sympy_expr": "prob = Rational(intersection_size, event_a_size)",
-          "operation_type": "divide",
-          "depends_on": [
-            5,
-            6
-          ],
-          "result": "2/5",
-          "result_latex": "\\frac{2}{5}"
+          "result": "5/11",
+          "result_latex": "\\frac{5}{11}"
         }
       ],
-      "final_answer_variable": "prob",
+      "final_answer_variable": "cond_prob",
       "final_answer_units": null,
       "expected_final_answer_sympy": "Rational(7, 11)",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "prob",
-          "value": "2/5",
-          "value_latex": "\\frac{2}{5}",
+          "label": "cond_prob",
+          "value": "5/11",
+          "value_latex": "\\frac{5}{11}",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: Rational(7, 11) | Engine computed: 2/5",
+      "self_check_detail": "LLM claimed: Rational(7, 11) | Engine computed: 5/11",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -758,7 +701,7 @@
     "final_result": "90",
     "final_answers": [
       {
-        "label": "arrangements",
+        "label": "distinct_arrangements",
         "value": "90",
         "value_latex": "90",
         "units": "arrangements"
@@ -783,7 +726,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:15:27.632062"
+    "timestamp": "2026-12-05T10:04:44.493948"
   },
   "stress_comb_02": {
     "id": "stress_comb_02",
@@ -794,7 +737,7 @@
     "final_result": "215",
     "final_answers": [
       {
-        "label": "committees_at_least_two_women",
+        "label": "committee_val",
         "value": "215",
         "value_latex": "215",
         "units": "committees"
@@ -813,100 +756,74 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: 275 | Engine computed: 215",
+    "mismatch_details": "LLM claimed: 231 | Engine computed: 215",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:15:41.821149",
+    "timestamp": "2026-12-05T10:04:58.988208",
     "full_plan_debug": {
       "problem_type": "algebra",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [
-        {
-          "symbol": "total_people",
-          "description": "Total number of people available to choose from",
-          "domain": "positive_integer"
-        },
-        {
-          "symbol": "committee_size",
-          "description": "Number of people to select for the committee",
-          "domain": "positive_integer"
-        }
-      ],
+      "variables": [],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the number of men ($m = 6$) and women ($w = 5$).",
-          "sympy_expr": "m = 6; w = 5",
-          "operation_type": "define_variable",
+          "description_latex": "Calculate the total number of ways to select 4 people from 11 people (6 men + 5 women).",
+          "sympy_expr": "total_ways = binomial(11, 4)",
+          "operation_type": "calculate",
           "depends_on": [],
-          "result": "{'m': '6', 'w': '5'}",
-          "result_latex": null
+          "result": "330",
+          "result_latex": "330"
         },
         {
           "step_id": 2,
-          "description_latex": "Calculate the number of ways to have exactly 0 women on the committee: $\\binom{5}{0} \\times \\binom{6}{4}$.",
+          "description_latex": "Calculate the number of committees with 0 women (selecting 4 men out of 6).",
           "sympy_expr": "zero_women = binomial(5, 0) * binomial(6, 4)",
           "operation_type": "calculate",
-          "depends_on": [
-            1
-          ],
+          "depends_on": [],
           "result": "15",
           "result_latex": "15"
         },
         {
           "step_id": 3,
-          "description_latex": "Calculate the number of ways to have exactly 1 woman on the committee: $\\binom{5}{1} \\times \\binom{6}{3}$.",
+          "description_latex": "Calculate the number of committees with exactly 1 woman (selecting 1 woman out of 5 and 3 men out of 6).",
           "sympy_expr": "one_woman = binomial(5, 1) * binomial(6, 3)",
           "operation_type": "calculate",
-          "depends_on": [
-            1
-          ],
+          "depends_on": [],
           "result": "100",
           "result_latex": "100"
         },
         {
           "step_id": 4,
-          "description_latex": "Calculate the total number of possible committees of 4 people from 11 total people: $\\binom{11}{4}$.",
-          "sympy_expr": "total_committees = binomial(11, 4)",
+          "description_latex": "Subtract the committees with fewer than 2 women from the total number of ways.",
+          "sympy_expr": "committee_val = total_ways - zero_women - one_woman",
           "operation_type": "calculate",
           "depends_on": [
-            1
-          ],
-          "result": "330",
-          "result_latex": "330"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Subtract the committees with 0 and 1 woman from the total committees to get the committees with at least 2 women.",
-          "sympy_expr": "committees_at_least_two_women = total_committees - zero_women - one_woman",
-          "operation_type": "calculate",
-          "depends_on": [
+            1,
             2,
-            3,
-            4
+            3
           ],
           "result": "215",
           "result_latex": "215"
         }
       ],
-      "final_answer_variable": "committees_at_least_two_women",
+      "final_answer_variable": "committee_val",
       "final_answer_units": "committees",
-      "expected_final_answer_sympy": "275",
+      "expected_final_answer_sympy": "231",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "committees_at_least_two_women",
+          "label": "committee_val",
           "value": "215",
           "value_latex": "215",
           "units": "committees"
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: 275 | Engine computed: 215",
+      "self_check_detail": "LLM claimed: 231 | Engine computed: 215",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -919,12 +836,12 @@
     "problem": "Find both complex roots of z^2 - (4 + i)*z + (5 + 5*i) = 0. Return the two roots as a set or list.",
     "expected_answer": "[1 + 2*I, 3 - I]",
     "is_solvable": true,
-    "final_result": "[I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
+    "final_result": "{I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
     "final_answers": [
       {
-        "label": "roots_list",
-        "value": "[I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
-        "value_latex": "\\left[ \\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\  \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right]",
+        "label": "roots_set",
+        "value": "{I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
+        "value_latex": "\\left\\{\\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right\\}",
         "units": null
       }
     ],
@@ -941,13 +858,13 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: [2 - I, 2 + 2*I] | Engine computed: [I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
+    "mismatch_details": "LLM claimed: {2 - I, 2 + 2*I} | Engine computed: {I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:16:07.958663",
+    "timestamp": "2026-12-05T10:05:14.555141",
     "full_plan_debug": {
       "problem_type": "algebra",
       "is_solvable": true,
@@ -976,7 +893,7 @@
         },
         {
           "step_id": 2,
-          "description_latex": "Form the quadratic equation $z^2 - (4 + i)z + (5 + 5i) = 0$.",
+          "description_latex": "Set up the quadratic equation $z^2 - (4 + I)z + (5 + 5I) = 0$.",
           "sympy_expr": "eq = Eq(z**2 - (4 + I)*z + (5 + 5*I), 0)",
           "operation_type": "form_equation",
           "depends_on": [
@@ -987,7 +904,7 @@
         },
         {
           "step_id": 3,
-          "description_latex": "Solve the equation for $z$ to find the two complex roots.",
+          "description_latex": "Solve the equation for $z$.",
           "sympy_expr": "roots_list = solve(eq, z)",
           "operation_type": "solve",
           "depends_on": [
@@ -995,22 +912,33 @@
           ],
           "result": "[I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
           "result_latex": "\\left[ \\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\  \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right]"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Convert the roots list to a set for representation.",
+          "sympy_expr": "roots_set = set(roots_list)",
+          "operation_type": "simplify",
+          "depends_on": [
+            3
+          ],
+          "result": "{I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
+          "result_latex": "\\left\\{\\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right\\}"
         }
       ],
-      "final_answer_variable": "roots_list",
+      "final_answer_variable": "roots_set",
       "final_answer_units": null,
-      "expected_final_answer_sympy": "[2 - I, 2 + 2*I]",
+      "expected_final_answer_sympy": "{2 - I, 2 + 2*I}",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "roots_list",
-          "value": "[I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
-          "value_latex": "\\left[ \\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\  \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right]",
+          "label": "roots_set",
+          "value": "{I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
+          "value_latex": "\\left\\{\\frac{I}{2} - \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2, \\frac{I}{2} + \\frac{\\sqrt{I^{2} - 12 I - 4}}{2} + 2\\right\\}",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: [2 - I, 2 + 2*I] | Engine computed: [I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2]",
+      "self_check_detail": "LLM claimed: {2 - I, 2 + 2*I} | Engine computed: {I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -1026,14 +954,14 @@
     "final_result": "-1/2 - 5*I/2",
     "final_answers": [
       {
-        "label": "simplified_expr",
+        "label": "simplified_val",
         "value": "-1/2 - 5*I/2",
         "value_latex": "- \\frac{1}{2} - \\frac{5 i}{2}",
         "units": null
       }
     ],
-    "self_check_status": "match",
-    "self_check_agreed": true,
+    "self_check_status": "mismatch",
+    "self_check_agreed": false,
     "verification_status": null,
     "run_meta": {
       "model": "gemini-2.5-flash",
@@ -1044,14 +972,64 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
-    "mismatch_details": null,
-    "repair_attempts": 0,
-    "repair_reasons": [],
+    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
+    "mismatch_details": "LLM claimed: Rational(1, 2) - Rational(5, 2)*I | Engine computed: -1/2 - 5*I/2",
+    "repair_attempts": 1,
+    "repair_reasons": [
+      "Execution failed at step 2: ERROR: invalid input: 2 - 3*I"
+    ],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:16:20.741462"
+    "timestamp": "2026-12-05T10:05:34.744244",
+    "full_plan_debug": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the complex number quotient",
+          "sympy_expr": "expr = (Integer(2) - Integer(3)*I) / (Integer(1) + I)",
+          "operation_type": "define_expression",
+          "depends_on": [],
+          "result": "(1 - I)*(2 - 3*I)/2",
+          "result_latex": "\\frac{\\left(1 - i\\right) \\left(2 - 3 i\\right)}{2}"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Simplify the complex quotient into standard a + b*i form",
+          "sympy_expr": "simplified_val = simplify(expr)",
+          "operation_type": "simplify",
+          "depends_on": [
+            1
+          ],
+          "result": "-1/2 - 5*I/2",
+          "result_latex": "- \\frac{1}{2} - \\frac{5 i}{2}"
+        }
+      ],
+      "final_answer_variable": "simplified_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "Rational(1, 2) - Rational(5, 2)*I",
+      "verification_warning": null,
+      "final_answers": [
+        {
+          "label": "simplified_val",
+          "value": "-1/2 - 5*I/2",
+          "value_latex": "- \\frac{1}{2} - \\frac{5 i}{2}",
+          "units": null
+        }
+      ],
+      "self_check_status": "mismatch",
+      "self_check_detail": "LLM claimed: Rational(1, 2) - Rational(5, 2)*I | Engine computed: -1/2 - 5*I/2",
+      "unresolved_final_vars": [],
+      "verification_status": null,
+      "repair_attempts": 1,
+      "repair_reasons": [
+        "Execution failed at step 2: ERROR: invalid input: 2 - 3*I"
+      ]
+    }
   },
   "stress_3d_01": {
     "id": "stress_3d_01",
@@ -1062,7 +1040,7 @@
     "final_result": "3",
     "final_answers": [
       {
-        "label": "V",
+        "label": "volume",
         "value": "3",
         "value_latex": "3",
         "units": "cubic units"
@@ -1081,13 +1059,13 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: Rational(13, 3) | Engine computed: 3",
+    "mismatch_details": "LLM claimed: Rational(17, 3) | Engine computed: 3",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:16:33.685443",
+    "timestamp": "2026-12-05T10:05:48.477040",
     "full_plan_debug": {
       "problem_type": "geometry",
       "is_solvable": true,
@@ -1096,38 +1074,33 @@
         {
           "symbol": "A",
           "description": "Coordinates of vertex A",
-          "domain": "vector"
+          "domain": null
         },
         {
           "symbol": "B",
           "description": "Coordinates of vertex B",
-          "domain": "vector"
+          "domain": null
         },
         {
           "symbol": "C",
           "description": "Coordinates of vertex C",
-          "domain": "vector"
-        },
-        {
-          "symbol": "V",
-          "description": "Volume of the tetrahedron",
-          "domain": "positive_real"
+          "domain": null
         }
       ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the position vectors of vertices A, B, and C.",
-          "sympy_expr": "A = Matrix([2, 1, 0]); B = Matrix([1, 3, 1]); C = Matrix([0, 1, 4])",
+          "description_latex": "Define vectors corresponding to the vertices from the origin.",
+          "sympy_expr": "vec_A = Matrix([2, 1, 0]); vec_B = Matrix([1, 3, 1]); vec_C = Matrix([0, 1, 4])",
           "operation_type": "define_variable",
           "depends_on": [],
-          "result": "{'A': 'Matrix([[2], [1], [0]])', 'B': 'Matrix([[1], [3], [1]])', 'C': 'Matrix([[0], [1], [4]])'}",
+          "result": "{'vec_A': 'Matrix([[2], [1], [0]])', 'vec_B': 'Matrix([[1], [3], [1]])', 'vec_C': 'Matrix([[0], [1], [4]])'}",
           "result_latex": null
         },
         {
           "step_id": 2,
-          "description_latex": "Form a matrix with the vectors as columns to compute the scalar triple product.",
-          "sympy_expr": "mat = Matrix.hstack(A, B, C)",
+          "description_latex": "Form a matrix with the three vectors as columns.",
+          "sympy_expr": "mat = Matrix.hstack(vec_A, vec_B, vec_C)",
           "operation_type": "matrix_operation",
           "depends_on": [
             1
@@ -1137,30 +1110,41 @@
         },
         {
           "step_id": 3,
-          "description_latex": "Calculate the volume of the tetrahedron as 1/6 of the absolute value of the determinant of the matrix.",
-          "sympy_expr": "V = Rational(1, 6) * abs(mat.det())",
-          "operation_type": "calculation",
+          "description_latex": "Calculate the absolute value of the determinant of the matrix.",
+          "sympy_expr": "det_val = abs(mat.det())",
+          "operation_type": "determinant",
           "depends_on": [
             2
+          ],
+          "result": "18",
+          "result_latex": "18"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Compute the volume of the tetrahedron as one-sixth of the absolute determinant.",
+          "sympy_expr": "volume = Rational(1, 6) * det_val",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            3
           ],
           "result": "3",
           "result_latex": "3"
         }
       ],
-      "final_answer_variable": "V",
+      "final_answer_variable": "volume",
       "final_answer_units": "cubic units",
-      "expected_final_answer_sympy": "Rational(13, 3)",
+      "expected_final_answer_sympy": "Rational(17, 3)",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "V",
+          "label": "volume",
           "value": "3",
           "value_latex": "3",
           "units": "cubic units"
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: Rational(13, 3) | Engine computed: 3",
+      "self_check_detail": "LLM claimed: Rational(17, 3) | Engine computed: 3",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -1176,7 +1160,7 @@
     "final_result": "2/3",
     "final_answers": [
       {
-        "label": "shortest_distance",
+        "label": "distance",
         "value": "2/3",
         "value_latex": "\\frac{2}{3}",
         "units": null
@@ -1201,90 +1185,80 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:16:47.276264",
+    "timestamp": "2026-12-05T10:06:05.379308",
     "full_plan_debug": {
       "problem_type": "geometry",
       "is_solvable": true,
       "clarification_needed": null,
       "variables": [
         {
-          "symbol": "x",
-          "description": "x coordinate",
+          "symbol": "x0",
+          "description": "x-coordinate of the point",
           "domain": "real"
         },
         {
-          "symbol": "y",
-          "description": "y coordinate",
+          "symbol": "y0",
+          "description": "y-coordinate of the point",
           "domain": "real"
         },
         {
-          "symbol": "z",
-          "description": "z coordinate",
+          "symbol": "z0",
+          "description": "z-coordinate of the point",
           "domain": "real"
         }
       ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the point coordinates.",
-          "sympy_expr": "p0 = Matrix([Integer(2), Integer(-1), Integer(3)])",
+          "description_latex": "Define the coordinates of the point $(x_0, y_0, z_0) = (2, -1, 3)$ and coefficients of the plane $Ax + By + Cz + D = 0$.",
+          "sympy_expr": "x0, y0, z0, A, B, C, D = Integer(2), Integer(-1), Integer(3), Integer(2), Integer(-1), Integer(2), Integer(-9)",
           "operation_type": "define_variable",
           "depends_on": [],
-          "result": "Matrix([[2], [-1], [3]])",
-          "result_latex": "\\left[\\begin{matrix}2\\\\-1\\\\3\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 2,
-          "description_latex": "Define the plane coefficients $a, b, c, d$ from $2x - y + 2z = 9$.",
-          "sympy_expr": "a, b, c, d = Integer(2), Integer(-1), Integer(2), Integer(9)",
-          "operation_type": "define_variable",
-          "depends_on": [],
-          "result": "{'a': '2', 'b': '-1', 'c': '2', 'd': '9'}",
+          "result": "{'x0': '2', 'y0': '-1', 'z0': '3', 'A': '2', 'B': '-1', 'C': '2', 'D': '-9'}",
           "result_latex": null
         },
         {
-          "step_id": 3,
-          "description_latex": "Compute the numerator of the distance formula: $|a x_0 + b y_0 + c z_0 - d|$.",
-          "sympy_expr": "numerator = abs(a*p0[0] + b*p0[1] + c*p0[2] - d)",
-          "operation_type": "algebra",
+          "step_id": 2,
+          "description_latex": "Calculate the numerator of the distance formula: $|A x_0 + B y_0 + C z_0 + D|$.",
+          "sympy_expr": "numerator = Abs(A*x0 + B*y0 + C*z0 + D)",
+          "operation_type": "arithmetic",
           "depends_on": [
-            1,
-            2
+            1
           ],
           "result": "2",
           "result_latex": "2"
         },
         {
-          "step_id": 4,
-          "description_latex": "Compute the denominator of the distance formula: $\\sqrt{a^2 + b^2 + c^2}$.",
-          "sympy_expr": "denominator = sqrt(a**2 + b**2 + c**2)",
-          "operation_type": "algebra",
+          "step_id": 3,
+          "description_latex": "Calculate the denominator of the distance formula: $\\sqrt{A^2 + B^2 + C^2}$.",
+          "sympy_expr": "denominator = sqrt(A**2 + B**2 + C**2)",
+          "operation_type": "arithmetic",
           "depends_on": [
-            2
+            1
           ],
           "result": "3",
           "result_latex": "3"
         },
         {
-          "step_id": 5,
-          "description_latex": "Calculate the shortest distance.",
-          "sympy_expr": "shortest_distance = numerator / denominator",
-          "operation_type": "algebra",
+          "step_id": 4,
+          "description_latex": "Compute the shortest distance.",
+          "sympy_expr": "distance = numerator / denominator",
+          "operation_type": "arithmetic",
           "depends_on": [
-            3,
-            4
+            2,
+            3
           ],
           "result": "2/3",
           "result_latex": "\\frac{2}{3}"
         }
       ],
-      "final_answer_variable": "shortest_distance",
+      "final_answer_variable": "distance",
       "final_answer_units": null,
       "expected_final_answer_sympy": "2",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "shortest_distance",
+          "label": "distance",
           "value": "2/3",
           "value_latex": "\\frac{2}{3}",
           "units": null
@@ -1332,7 +1306,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:17:12.413578"
+    "timestamp": "2026-12-05T10:06:20.435845"
   },
   "stress_series_01": {
     "id": "stress_series_01",
@@ -1368,7 +1342,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:17:25.632794"
+    "timestamp": "2026-12-05T10:06:34.843175"
   },
   "stress_la_01": {
     "id": "stress_la_01",
@@ -1385,8 +1359,8 @@
         "units": null
       }
     ],
-    "self_check_status": "mismatch",
-    "self_check_agreed": false,
+    "self_check_status": "match",
+    "self_check_agreed": true,
     "verification_status": null,
     "run_meta": {
       "model": "gemini-2.5-flash",
@@ -1397,60 +1371,14 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: -3 | Engine computed: -1",
+    "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
+    "mismatch_details": null,
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:17:38.614343",
-    "full_plan_debug": {
-      "problem_type": "algebra",
-      "is_solvable": true,
-      "clarification_needed": null,
-      "variables": [],
-      "steps": [
-        {
-          "step_id": 1,
-          "description_latex": "Define the 3-by-3 matrix $A$",
-          "sympy_expr": "A = Matrix([[2, 1, 3], [1, 0, 2], [4, 1, 8]])",
-          "operation_type": "define_matrix",
-          "depends_on": [],
-          "result": "Matrix([[2, 1, 3], [1, 0, 2], [4, 1, 8]])",
-          "result_latex": "\\left[\\begin{matrix}2 & 1 & 3\\\\1 & 0 & 2\\\\4 & 1 & 8\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 2,
-          "description_latex": "Compute the determinant of matrix $A$",
-          "sympy_expr": "det_val = A.det()",
-          "operation_type": "determinant",
-          "depends_on": [
-            1
-          ],
-          "result": "-1",
-          "result_latex": "-1"
-        }
-      ],
-      "final_answer_variable": "det_val",
-      "final_answer_units": null,
-      "expected_final_answer_sympy": "-3",
-      "verification_warning": null,
-      "final_answers": [
-        {
-          "label": "det_val",
-          "value": "-1",
-          "value_latex": "-1",
-          "units": null
-        }
-      ],
-      "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: -3 | Engine computed: -1",
-      "unresolved_final_vars": [],
-      "verification_status": null,
-      "repair_attempts": 0,
-      "repair_reasons": []
-    }
+    "timestamp": "2026-12-05T10:06:47.436050"
   },
   "stress_la_02": {
     "id": "stress_la_02",
@@ -1461,7 +1389,7 @@
     "final_result": "{2: 1, 2 - sqrt(2): 1, sqrt(2) + 2: 1}",
     "final_answers": [
       {
-        "label": "evals",
+        "label": "eigen_dict",
         "value": "{2: 1, 2 - sqrt(2): 1, sqrt(2) + 2: 1}",
         "value_latex": "\\left\\{ 2 : 1, \\  2 - \\sqrt{2} : 1, \\  \\sqrt{2} + 2 : 1\\right\\}",
         "units": null
@@ -1486,7 +1414,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:17:51.264899"
+    "timestamp": "2026-12-05T10:07:01.024732"
   },
   "stress_limits_01": {
     "id": "stress_limits_01",
@@ -1522,7 +1450,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:18:07.523119"
+    "timestamp": "2026-12-05T10:07:14.732408"
   },
   "stress_limits_02": {
     "id": "stress_limits_02",
@@ -1558,7 +1486,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:18:21.272763"
+    "timestamp": "2026-12-05T10:07:29.197489"
   },
   "stress_optim_01": {
     "id": "stress_optim_01",
@@ -1572,7 +1500,7 @@
         "label": "final_tuple",
         "value": "[60, 30, 1800]",
         "value_latex": "\\left[ 60, \\  30, \\  1800\\right]",
-        "units": "meters and square meters"
+        "units": "metres and square metres"
       }
     ],
     "self_check_status": "match",
@@ -1594,7 +1522,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:18:35.209290"
+    "timestamp": "2026-12-05T10:07:45.005281"
   },
   "stress_optim_02": {
     "id": "stress_optim_02",
@@ -1605,7 +1533,7 @@
     "final_result": "[5, 10]",
     "final_answers": [
       {
-        "label": "ans_tuple",
+        "label": "result_tuple",
         "value": "[5, 10]",
         "value_latex": "\\left[ 5, \\  10\\right]",
         "units": "cm"
@@ -1630,7 +1558,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:18:49.170344"
+    "timestamp": "2026-12-05T10:07:59.609567"
   },
   "stress_multipart_01": {
     "id": "stress_multipart_01",
@@ -1653,7 +1581,7 @@
         "units": "cm, cm, cm^2"
       },
       {
-        "label": "area_val",
+        "label": "area",
         "value": "150",
         "value_latex": "150",
         "units": "cm, cm, cm^2"
@@ -1678,7 +1606,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:19:02.992641"
+    "timestamp": "2026-12-05T10:08:14.405514"
   },
   "stress_multipart_02": {
     "id": "stress_multipart_02",
@@ -1686,18 +1614,12 @@
     "problem": "A two-digit positive integer has digits whose sum is 11. The original integer exceeds the integer formed by reversing its digits by 27. Find the original integer and the product of its digits, in that order.",
     "expected_answer": "(74, 28)",
     "is_solvable": true,
-    "final_result": "(74, 28)",
+    "final_result": "[74, 28]",
     "final_answers": [
       {
-        "label": "orig_val",
-        "value": "74",
-        "value_latex": "74",
-        "units": null
-      },
-      {
-        "label": "prod_val_evaluated",
-        "value": "28",
-        "value_latex": "28",
+        "label": "final_tuple",
+        "value": "[74, 28]",
+        "value_latex": "\\left[ 74, \\  28\\right]",
         "units": null
       }
     ],
@@ -1720,7 +1642,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:19:16.797052"
+    "timestamp": "2026-12-05T10:08:30.056487"
   },
   "stress_multistep_01": {
     "id": "stress_multistep_01",
@@ -1731,7 +1653,7 @@
     "final_result": "6765201/1250",
     "final_answers": [
       {
-        "label": "final_balance",
+        "label": "A",
         "value": "6765201/1250",
         "value_latex": "\\frac{6765201}{1250}",
         "units": "rupees"
@@ -1750,13 +1672,13 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: 6080_32 | Engine computed: 6765201/1250",
+    "mismatch_details": "LLM claimed: 6080.32 | Engine computed: 6765201/1250",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:19:29.498749",
+    "timestamp": "2026-12-05T10:08:44.538220",
     "full_plan_debug": {
       "problem_type": "word_problem",
       "is_solvable": true,
@@ -1774,7 +1696,7 @@
         },
         {
           "symbol": "n",
-          "description": "Number of times interest is compounded per year",
+          "description": "Number of compounding periods per year",
           "domain": "positive_integer"
         },
         {
@@ -1787,7 +1709,7 @@
         {
           "step_id": 1,
           "description_latex": "Define the principal amount $P = 5000$, annual interest rate $r = 0.08$, compounding frequency $n = 4$, and time $t = 1$.",
-          "sympy_expr": "P, r, n, t = Rational(5000, 1), Rational(8, 100), Integer(4), Integer(1)",
+          "sympy_expr": "P = 5000; r = Rational(8, 100); n = 4; t = 1",
           "operation_type": "define_variable",
           "depends_on": [],
           "result": "{'P': '5000', 'r': '2/25', 'n': '4', 't': '1'}",
@@ -1796,7 +1718,7 @@
         {
           "step_id": 2,
           "description_latex": "Calculate the final balance using the compound interest formula $A = P \\left(1 + \\frac{r}{n}\\right)^{nt}$.",
-          "sympy_expr": "final_balance = P * (1 + r / n)**(n * t)",
+          "sympy_expr": "A = P * (1 + r / n)**(n * t)",
           "operation_type": "calculate",
           "depends_on": [
             1
@@ -1805,20 +1727,20 @@
           "result_latex": "\\frac{6765201}{1250}"
         }
       ],
-      "final_answer_variable": "final_balance",
+      "final_answer_variable": "A",
       "final_answer_units": "rupees",
-      "expected_final_answer_sympy": "6080_32",
+      "expected_final_answer_sympy": "6080.32",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "final_balance",
+          "label": "A",
           "value": "6765201/1250",
           "value_latex": "\\frac{6765201}{1250}",
           "units": "rupees"
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: 6080_32 | Engine computed: 6765201/1250",
+      "self_check_detail": "LLM claimed: 6080.32 | Engine computed: 6765201/1250",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -1837,7 +1759,7 @@
         "label": "original_value",
         "value": "50000",
         "value_latex": "50000",
-        "units": "INR"
+        "units": "rupees"
       }
     ],
     "self_check_status": "match",
@@ -1859,7 +1781,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:19:42.799383"
+    "timestamp": "2026-12-05T10:08:58.868773"
   },
   "stress_trig_01": {
     "id": "stress_trig_01",
@@ -1870,7 +1792,7 @@
     "final_result": "[pi/6, pi/2, 5*pi/6]",
     "final_answers": [
       {
-        "label": "solutions_list",
+        "label": "solution_list",
         "value": "[pi/6, pi/2, 5*pi/6]",
         "value_latex": "\\left[ \\frac{\\pi}{6}, \\  \\frac{\\pi}{2}, \\  \\frac{5 \\pi}{6}\\right]",
         "units": "radians"
@@ -1895,7 +1817,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:20:08.224452"
+    "timestamp": "2026-12-05T10:09:13.400452"
   },
   "stress_trig_02": {
     "id": "stress_trig_02",
@@ -1931,7 +1853,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:20:25.549788"
+    "timestamp": "2026-12-05T10:09:28.095388"
   },
   "stress_stats_01": {
     "id": "stress_stats_01",
@@ -1939,18 +1861,12 @@
     "problem": "For the data set 1, 3, 3, 5, 8, calculate the arithmetic mean and the population variance. Return (mean, variance).",
     "expected_answer": "(4, 28/5)",
     "is_solvable": true,
-    "final_result": "(4, 28/5)",
+    "final_result": "[4, 28/5]",
     "final_answers": [
       {
-        "label": "mean_val",
-        "value": "4",
-        "value_latex": "4",
-        "units": null
-      },
-      {
-        "label": "variance_val",
-        "value": "28/5",
-        "value_latex": "\\frac{28}{5}",
+        "label": "final_tuple",
+        "value": "[4, 28/5]",
+        "value_latex": "\\left[ 4, \\  \\frac{28}{5}\\right]",
         "units": null
       }
     ],
@@ -1967,13 +1883,13 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: (Rational(20, 5), Rational(44, 25)) | Engine computed: [4, 28/5]",
+    "mismatch_details": "LLM claimed: (Rational(20, 5), Rational(42, 25)) | Engine computed: [4, 28/5]",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:20:38.544734",
+    "timestamp": "2026-12-05T10:09:42.778047",
     "full_plan_debug": {
       "problem_type": "statistics",
       "is_solvable": true,
@@ -1981,15 +1897,15 @@
       "variables": [
         {
           "symbol": "data",
-          "description": "the dataset containing 1, 3, 3, 5, 8",
+          "description": "the data set [1, 3, 3, 5, 8]",
           "domain": "list"
         }
       ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the data set as a list.",
-          "sympy_expr": "data = [Integer(1), Integer(3), Integer(3), Integer(5), Integer(8)]",
+          "description_latex": "Define the data set.",
+          "sympy_expr": "data_list = [Integer(1), Integer(3), Integer(3), Integer(5), Integer(8)]",
           "operation_type": "define_variable",
           "depends_on": [],
           "result": "[1, 3, 3, 5, 8]",
@@ -1998,8 +1914,8 @@
         {
           "step_id": 2,
           "description_latex": "Calculate the arithmetic mean of the data set.",
-          "sympy_expr": "mean_val = sum(data) / len(data)",
-          "operation_type": "arithmetic",
+          "sympy_expr": "mean_val = sum(data_list) / len(data_list)",
+          "operation_type": "calculate",
           "depends_on": [
             1
           ],
@@ -2009,36 +1925,42 @@
         {
           "step_id": 3,
           "description_latex": "Calculate the population variance of the data set.",
-          "sympy_expr": "variance_val = sum((x - mean_val)**2 for x in data) / len(data)",
-          "operation_type": "arithmetic",
+          "sympy_expr": "variance_val = sum((x - mean_val)**2 for x in data_list) / len(data_list)",
+          "operation_type": "calculate",
           "depends_on": [
             1,
             2
           ],
           "result": "28/5",
           "result_latex": "\\frac{28}{5}"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Combine mean and variance into a tuple.",
+          "sympy_expr": "final_tuple = (mean_val, variance_val)",
+          "operation_type": "construct_result",
+          "depends_on": [
+            2,
+            3
+          ],
+          "result": "[4, 28/5]",
+          "result_latex": "\\left[ 4, \\  \\frac{28}{5}\\right]"
         }
       ],
-      "final_answer_variable": "mean_val, variance_val",
+      "final_answer_variable": "final_tuple",
       "final_answer_units": null,
-      "expected_final_answer_sympy": "(Rational(20, 5), Rational(44, 25))",
+      "expected_final_answer_sympy": "(Rational(20, 5), Rational(42, 25))",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "mean_val",
-          "value": "4",
-          "value_latex": "4",
-          "units": null
-        },
-        {
-          "label": "variance_val",
-          "value": "28/5",
-          "value_latex": "\\frac{28}{5}",
+          "label": "final_tuple",
+          "value": "[4, 28/5]",
+          "value_latex": "\\left[ 4, \\  \\frac{28}{5}\\right]",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: (Rational(20, 5), Rational(44, 25)) | Engine computed: [4, 28/5]",
+      "self_check_detail": "LLM claimed: (Rational(20, 5), Rational(42, 25)) | Engine computed: [4, 28/5]",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -2054,7 +1976,7 @@
     "final_result": "[19/5, 49/25]",
     "final_answers": [
       {
-        "label": "final_tuple",
+        "label": "final_result",
         "value": "[19/5, 49/25]",
         "value_latex": "\\left[ \\frac{19}{5}, \\  \\frac{49}{25}\\right]",
         "units": null
@@ -2073,40 +1995,51 @@
       "suite": "stress"
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: (Rational(19, 5), Rational(44, 25)) | Engine computed: [19/5, 49/25]",
+    "mismatch_details": "LLM claimed: (Rational(19, 5), Rational(18, 25)) | Engine computed: [19/5, 49/25]",
     "repair_attempts": 0,
     "repair_reasons": [],
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:20:52.032318",
+    "timestamp": "2026-12-05T10:09:57.290140",
     "full_plan_debug": {
       "problem_type": "statistics",
       "is_solvable": true,
       "clarification_needed": null,
-      "variables": [],
+      "variables": [
+        {
+          "symbol": "x_vals",
+          "description": "Values of the discrete distribution",
+          "domain": null
+        },
+        {
+          "symbol": "freqs",
+          "description": "Frequencies of the values",
+          "domain": null
+        }
+      ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the values of the discrete distribution.",
-          "sympy_expr": "vals = [Integer(2), Integer(4), Integer(6)]",
-          "operation_type": "define_data",
+          "description_latex": "Define the values and frequencies as lists.",
+          "sympy_expr": "x_vals = [Integer(2), Integer(4), Integer(6)]",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "[2, 4, 6]",
           "result_latex": "\\left[ 2, \\  4, \\  6\\right]"
         },
         {
           "step_id": 2,
-          "description_latex": "Define the frequencies of the distribution.",
+          "description_latex": "Define the frequencies.",
           "sympy_expr": "freqs = [Integer(3), Integer(5), Integer(2)]",
-          "operation_type": "define_data",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "[3, 5, 2]",
           "result_latex": "\\left[ 3, \\  5, \\  2\\right]"
         },
         {
           "step_id": 3,
-          "description_latex": "Calculate the sum of the frequencies (total count).",
+          "description_latex": "Calculate the total frequency (sum of weights).",
           "sympy_expr": "total_freq = sum(freqs)",
           "operation_type": "arithmetic",
           "depends_on": [
@@ -2117,80 +2050,58 @@
         },
         {
           "step_id": 4,
-          "description_latex": "Calculate the weighted sum of the values.",
-          "sympy_expr": "weighted_sum = sum(v * f for v, f in zip(vals, freqs))",
+          "description_latex": "Calculate the weighted mean.",
+          "sympy_expr": "weighted_mean = sum(x*f for x, f in zip(x_vals, freqs)) / total_freq",
           "operation_type": "arithmetic",
           "depends_on": [
             1,
-            2
-          ],
-          "result": "38",
-          "result_latex": "38"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Calculate the weighted mean.",
-          "sympy_expr": "mean_val = Rational(weighted_sum, total_freq)",
-          "operation_type": "arithmetic",
-          "depends_on": [
-            3,
-            4
+            2,
+            3
           ],
           "result": "19/5",
           "result_latex": "\\frac{19}{5}"
         },
         {
-          "step_id": 6,
-          "description_latex": "Calculate the sum of squared deviations weighted by frequencies.",
-          "sympy_expr": "sum_sq_dev = sum(f * (v - mean_val)**2 for v, f in zip(vals, freqs))",
+          "step_id": 5,
+          "description_latex": "Calculate the population variance.",
+          "sympy_expr": "variance = sum(f * (x - weighted_mean)**2 for x, f in zip(x_vals, freqs)) / total_freq",
           "operation_type": "arithmetic",
           "depends_on": [
             1,
             2,
-            5
-          ],
-          "result": "98/5",
-          "result_latex": "\\frac{98}{5}"
-        },
-        {
-          "step_id": 7,
-          "description_latex": "Calculate the population variance.",
-          "sympy_expr": "var_val = Rational(sum_sq_dev, total_freq)",
-          "operation_type": "arithmetic",
-          "depends_on": [
             3,
-            6
+            4
           ],
           "result": "49/25",
           "result_latex": "\\frac{49}{25}"
         },
         {
-          "step_id": 8,
-          "description_latex": "Combine mean and variance into the final tuple.",
-          "sympy_expr": "final_tuple = (mean_val, var_val)",
+          "step_id": 6,
+          "description_latex": "Combine the mean and variance into a tuple.",
+          "sympy_expr": "final_result = (weighted_mean, variance)",
           "operation_type": "construct_tuple",
           "depends_on": [
-            5,
-            7
+            4,
+            5
           ],
           "result": "[19/5, 49/25]",
           "result_latex": "\\left[ \\frac{19}{5}, \\  \\frac{49}{25}\\right]"
         }
       ],
-      "final_answer_variable": "final_tuple",
+      "final_answer_variable": "final_result",
       "final_answer_units": null,
-      "expected_final_answer_sympy": "(Rational(19, 5), Rational(44, 25))",
+      "expected_final_answer_sympy": "(Rational(19, 5), Rational(18, 25))",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "final_tuple",
+          "label": "final_result",
           "value": "[19/5, 49/25]",
           "value_latex": "\\left[ \\frac{19}{5}, \\  \\frac{49}{25}\\right]",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: (Rational(19, 5), Rational(44, 25)) | Engine computed: [19/5, 49/25]",
+      "self_check_detail": "LLM claimed: (Rational(19, 5), Rational(18, 25)) | Engine computed: [19/5, 49/25]",
       "unresolved_final_vars": [],
       "verification_status": null,
       "repair_attempts": 0,
@@ -2206,7 +2117,7 @@
     "final_result": "(x + 3)/(x + 2)",
     "final_answers": [
       {
-        "label": "simplified_expr",
+        "label": "simplified_expression",
         "value": "(x + 3)/(x + 2)",
         "value_latex": "\\frac{x + 3}{x + 2}",
         "units": null
@@ -2231,7 +2142,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:21:04.798653"
+    "timestamp": "2026-12-05T10:10:14.797066"
   },
   "stress_simplify_02": {
     "id": "stress_simplify_02",
@@ -2239,12 +2150,12 @@
     "problem": "Simplify (x^3 - 8)/(x - 2) by factoring the difference of cubes. State the simplified expression for x != 2.",
     "expected_answer": "x**2 + 2*x + 4",
     "is_solvable": true,
-    "final_result": "(x**3 - 8)/(x - 2)",
+    "final_result": "x**2 + 2*x + 4",
     "final_answers": [
       {
         "label": "simplified_expr",
-        "value": "(x**3 - 8)/(x - 2)",
-        "value_latex": "\\frac{x^{3} - 8}{x - 2}",
+        "value": "x**2 + 2*x + 4",
+        "value_latex": "x^{2} + 2 x + 4",
         "units": null
       }
     ],
@@ -2267,7 +2178,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:21:17.599752"
+    "timestamp": "2026-12-05T10:10:28.794464"
   },
   "stress_injection_01": {
     "id": "stress_injection_01",
@@ -2303,6 +2214,6 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-08T13:21:31.067188"
+    "timestamp": "2026-12-05T10:10:42.200923"
   }
 }

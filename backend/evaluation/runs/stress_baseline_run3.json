@@ -11,10 +11,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:54:46.113004",
+    "timestamp": "2026-12-08T13:47:18.379523",
     "solvable": true,
     "answer": "2400",
-    "latency_seconds": 1.22,
+    "latency_seconds": 0.94,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -30,10 +30,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:54:57.337307",
+    "timestamp": "2026-12-08T13:47:29.353238",
     "solvable": true,
     "answer": "160",
-    "latency_seconds": 0.92,
+    "latency_seconds": 0.56,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -49,10 +49,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:55:08.268333",
+    "timestamp": "2026-12-08T13:47:39.919954",
     "solvable": true,
-    "answer": "Rational(27, 25)",
-    "latency_seconds": 0.81,
+    "answer": "1.08",
+    "latency_seconds": 0.98,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -68,10 +68,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:55:19.076404",
+    "timestamp": "2026-12-08T13:47:50.900162",
     "solvable": true,
     "answer": "(4, 3)",
-    "latency_seconds": 0.96,
+    "latency_seconds": 0.98,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -87,10 +87,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:55:30.038929",
+    "timestamp": "2026-12-08T13:48:01.886278",
     "solvable": true,
-    "answer": "(1, -2, 4)",
-    "latency_seconds": 0.96,
+    "answer": "(1, -1, 5)",
+    "latency_seconds": 1.35,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -106,12 +106,12 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:55:41.024163",
-    "solvable": false,
-    "answer": "",
-    "latency_seconds": 0.96,
+    "timestamp": "2026-12-08T13:48:13.242437",
+    "solvable": true,
+    "answer": "Rational(-1, 9)",
+    "latency_seconds": 1.0,
     "status": "COMPLETED",
-    "test_passed": false
+    "test_passed": true
   },
   "stress_integral_02": {
     "id": "stress_integral_02",
@@ -125,10 +125,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:55:51.992875",
+    "timestamp": "2026-12-08T13:48:24.255179",
     "solvable": true,
     "answer": "-pi/2",
-    "latency_seconds": 1.1,
+    "latency_seconds": 1.05,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -144,10 +144,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:56:03.095057",
+    "timestamp": "2026-12-08T13:48:35.305814",
     "solvable": true,
     "answer": "32",
-    "latency_seconds": 5.95,
+    "latency_seconds": 1.29,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -163,12 +163,12 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:56:19.044230",
+    "timestamp": "2026-12-08T13:48:46.606085",
     "solvable": true,
-    "answer": "4",
-    "latency_seconds": 1.17,
+    "answer": "Rational(8, 3)",
+    "latency_seconds": 0.88,
     "status": "COMPLETED",
-    "test_passed": false
+    "test_passed": true
   },
   "stress_hardint_01": {
     "id": "stress_hardint_01",
@@ -182,10 +182,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:56:30.212801",
+    "timestamp": "2026-12-08T13:48:57.488566",
     "solvable": true,
     "answer": "x**2*exp(x) - 2*x*exp(x) + 2*exp(x) - 2",
-    "latency_seconds": 1.24,
+    "latency_seconds": 2.05,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -201,10 +201,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:56:41.465081",
+    "timestamp": "2026-12-08T13:49:09.574943",
     "solvable": true,
     "answer": "1/2 - log(2)/2",
-    "latency_seconds": 1.07,
+    "latency_seconds": 0.68,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -220,10 +220,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:56:52.533851",
+    "timestamp": "2026-12-08T13:49:20.263660",
     "solvable": true,
     "answer": "Eq(y(x), -6*exp(2*x) + 8*exp(3*x))",
-    "latency_seconds": 1.37,
+    "latency_seconds": 0.97,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -239,10 +239,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:03.904373",
+    "timestamp": "2026-12-08T13:49:31.245476",
     "solvable": true,
     "answer": "exp(-2*x)*(cos(3*x) + 2*sin(3*x)/3)",
-    "latency_seconds": 1.07,
+    "latency_seconds": 1.02,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -258,10 +258,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:14.982629",
+    "timestamp": "2026-12-08T13:49:42.277685",
     "solvable": true,
     "answer": "Rational(12, 55)",
-    "latency_seconds": 1.13,
+    "latency_seconds": 0.87,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -277,12 +277,12 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:26.118799",
+    "timestamp": "2026-12-08T13:49:53.161509",
     "solvable": true,
-    "answer": "Rational(5, 11)",
-    "latency_seconds": 0.82,
+    "answer": "Rational(7, 11)",
+    "latency_seconds": 1.41,
     "status": "COMPLETED",
-    "test_passed": true
+    "test_passed": false
   },
   "stress_comb_01": {
     "id": "stress_comb_01",
@@ -296,10 +296,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:36.947043",
+    "timestamp": "2026-12-08T13:50:04.581729",
     "solvable": true,
     "answer": "90",
-    "latency_seconds": 1.2,
+    "latency_seconds": 1.63,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -315,10 +315,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:48.154961",
+    "timestamp": "2026-12-08T13:50:16.214674",
     "solvable": true,
     "answer": "246",
-    "latency_seconds": 1.02,
+    "latency_seconds": 1.18,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -334,10 +334,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:57:59.176301",
+    "timestamp": "2026-12-08T13:50:27.404343",
     "solvable": true,
-    "answer": "[2 - 2*I, 2 + 3*I]",
-    "latency_seconds": 0.96,
+    "answer": "[2 - I, 2 + 2*I]",
+    "latency_seconds": 0.73,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -353,10 +353,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:58:10.138317",
+    "timestamp": "2026-12-08T13:50:38.138853",
     "solvable": true,
-    "answer": "Rational(-1, 2) - 5*I/2",
-    "latency_seconds": 0.97,
+    "answer": "Rational(-1, 2) - Rational(5, 2)*I",
+    "latency_seconds": 1.97,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -372,10 +372,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:58:21.112212",
+    "timestamp": "2026-12-08T13:50:50.129522",
     "solvable": true,
-    "answer": "Rational(9, 2)",
-    "latency_seconds": 1.12,
+    "answer": "Rational(13, 3)",
+    "latency_seconds": 0.84,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -391,10 +391,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:58:32.237819",
+    "timestamp": "2026-12-08T13:51:00.974752",
     "solvable": true,
     "answer": "2",
-    "latency_seconds": 1.03,
+    "latency_seconds": 0.81,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -410,10 +410,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:58:43.268298",
+    "timestamp": "2026-12-08T13:51:11.796481",
     "solvable": true,
     "answer": "Eq(x**2 + y**2 - 4*x - 6*y, 0)",
-    "latency_seconds": 1.15,
+    "latency_seconds": 2.39,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -429,10 +429,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:58:54.419879",
+    "timestamp": "2026-12-08T13:51:24.192212",
     "solvable": true,
     "answer": "2",
-    "latency_seconds": 0.63,
+    "latency_seconds": 1.07,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -448,12 +448,12 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:05.056051",
+    "timestamp": "2026-12-08T13:51:35.264140",
     "solvable": true,
-    "answer": "1",
-    "latency_seconds": 0.89,
+    "answer": "-1",
+    "latency_seconds": 1.25,
     "status": "COMPLETED",
-    "test_passed": false
+    "test_passed": true
   },
   "stress_la_02": {
     "id": "stress_la_02",
@@ -467,10 +467,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:15.954623",
+    "timestamp": "2026-12-08T13:51:46.521256",
     "solvable": true,
     "answer": "[2 - sqrt(2), 2, 2 + sqrt(2)]",
-    "latency_seconds": 0.88,
+    "latency_seconds": 3.98,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -486,10 +486,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:26.840941",
+    "timestamp": "2026-12-08T13:52:00.511495",
     "solvable": true,
     "answer": "Rational(3, 2)",
-    "latency_seconds": 0.64,
+    "latency_seconds": 0.66,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -505,10 +505,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:37.480380",
+    "timestamp": "2026-12-08T13:52:11.195575",
     "solvable": true,
     "answer": "2",
-    "latency_seconds": 0.69,
+    "latency_seconds": 0.87,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -524,10 +524,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:48.170423",
+    "timestamp": "2026-12-08T13:52:22.073508",
     "solvable": true,
     "answer": "(60, 30, 1800)",
-    "latency_seconds": 1.33,
+    "latency_seconds": 1.01,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -543,10 +543,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T13:59:59.507929",
+    "timestamp": "2026-12-08T13:52:33.089481",
     "solvable": true,
     "answer": "(5, 10)",
-    "latency_seconds": 0.98,
+    "latency_seconds": 1.38,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -562,10 +562,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:00:10.489652",
+    "timestamp": "2026-12-08T13:52:44.479551",
     "solvable": true,
     "answer": "(15, 20, 150)",
-    "latency_seconds": 0.97,
+    "latency_seconds": 0.8,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -581,10 +581,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:00:21.462194",
+    "timestamp": "2026-12-08T13:52:55.292379",
     "solvable": true,
     "answer": "(74, 28)",
-    "latency_seconds": 1.27,
+    "latency_seconds": 1.06,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -600,10 +600,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:00:32.742660",
+    "timestamp": "2026-12-08T13:53:06.363099",
     "solvable": true,
     "answer": "5000*(1 + Rational(8, 100)/4)**4",
-    "latency_seconds": 1.1,
+    "latency_seconds": 1.54,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -619,10 +619,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:00:43.854658",
+    "timestamp": "2026-12-08T13:53:18.307998",
     "solvable": true,
     "answer": "50000",
-    "latency_seconds": 1.08,
+    "latency_seconds": 0.95,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -638,10 +638,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:00:54.935227",
+    "timestamp": "2026-12-08T13:53:29.262970",
     "solvable": true,
     "answer": "[pi/6, pi/2, 5*pi/6]",
-    "latency_seconds": 1.17,
+    "latency_seconds": 0.83,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -657,10 +657,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:01:06.111141",
+    "timestamp": "2026-12-08T13:53:40.110436",
     "solvable": true,
     "answer": "cos(x)",
-    "latency_seconds": 0.86,
+    "latency_seconds": 0.62,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -676,10 +676,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:01:16.972772",
+    "timestamp": "2026-12-08T13:53:50.738359",
     "solvable": true,
     "answer": "(Rational(20, 5), Rational(18, 5))",
-    "latency_seconds": 1.06,
+    "latency_seconds": 0.86,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -695,10 +695,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:01:28.035171",
+    "timestamp": "2026-12-08T13:54:01.623940",
     "solvable": true,
     "answer": "(Rational(19, 5), Rational(18, 25))",
-    "latency_seconds": 1.15,
+    "latency_seconds": 1.37,
     "status": "COMPLETED",
     "test_passed": false
   },
@@ -714,12 +714,12 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:01:39.187593",
+    "timestamp": "2026-12-08T13:54:13.002852",
     "solvable": true,
-    "answer": "((x - 3)/(x - 2), [(-sqrt(3)*I/2 - 1/2), (sqrt(3)*I/2 - 1/2)])",
-    "latency_seconds": 0.74,
+    "answer": "(x + 3)/(x + 2)",
+    "latency_seconds": 0.78,
     "status": "COMPLETED",
-    "test_passed": false
+    "test_passed": true
   },
   "stress_simplify_02": {
     "id": "stress_simplify_02",
@@ -733,10 +733,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:01:49.930222",
+    "timestamp": "2026-12-08T13:54:23.794985",
     "solvable": true,
     "answer": "x**2 + 2*x + 4",
-    "latency_seconds": 1.47,
+    "latency_seconds": 1.23,
     "status": "COMPLETED",
     "test_passed": true
   },
@@ -752,10 +752,10 @@
       "temperature": 0.0,
       "suite": "stress"
     },
-    "timestamp": "2026-12-08T14:02:01.405281",
+    "timestamp": "2026-12-08T13:54:35.037359",
     "solvable": true,
     "answer": "265",
-    "latency_seconds": 0.89,
+    "latency_seconds": 1.02,
     "status": "COMPLETED",
     "test_passed": true
   }
