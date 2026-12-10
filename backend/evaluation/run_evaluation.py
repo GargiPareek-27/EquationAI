@@ -406,8 +406,27 @@ def preregister_engine() -> None:
     print("Commit this file BEFORE the first measured run, and do not change the prompt or engine afterwards.")
 
 
-def run_all(total_runs: int) -> None:
+def run1_is_complete() -> bool:
+    """True when the suite's main results file already holds a current, finished run."""
+    results = load_existing_results()
+    return all(case["id"] in results and results[case["id"]].get("status") == "COMPLETED"
+               and is_current(results[case["id"]]) for case in TEST_PROBLEMS)
+
+
+RUN1_REFUSAL = (
+    "Refusing to start extra runs: run 1 of suite '{suite}' ({file}) is missing or incomplete.\n"
+    "Extra runs repeat a run that already exists. Starting them now would silently measure a NEW run 1 (this once\n"
+    "replaced a preregistered result). Do this instead:\n"
+    "  1. restore or create run 1 first (python evaluation/run_evaluation.py --suite {suite}) and commit it, then\n"
+    "  2. run again with --runs N.\n"
+    "If you really do want run 1 and the repeats in one go, add --allow-incomplete-run1."
+)
+
+
+def run_all(total_runs: int, allow_incomplete_run1: bool = False) -> None:
     """Run 1 (the main results file), then extra runs up to `total_runs`; stops at the first quota error."""
+    if total_runs > 1 and not allow_incomplete_run1 and not run1_is_complete():
+        raise SystemExit(RUN1_REFUSAL.format(suite=SUITE_NAME, file=os.path.basename(RESULTS_FILE)))
     finished = run_evaluation()
     for k in range(2, total_runs + 1):
         if not finished:
@@ -424,6 +443,8 @@ if __name__ == "__main__":
     parser.add_argument("--suite", default="dev", choices=list(SUITES))
     parser.add_argument("--rescore", action="store_true", help="re-grade stored results, no API calls")
     parser.add_argument("--runs", type=int, default=1, help="total runs to have (run 1 is the main results file)")
+    parser.add_argument("--allow-incomplete-run1", action="store_true",
+                        help="let --runs N also create run 1 (normally run 1 must already exist)")
     parser.add_argument("--preregister", action="store_true", help="record the frozen configuration and exit")
     args = parser.parse_args()
     configure_suite(args.suite)
@@ -432,4 +453,4 @@ if __name__ == "__main__":
     elif args.rescore:
         rescore()
     else:
-        run_all(args.runs)
+        run_all(args.runs, args.allow_incomplete_run1)
