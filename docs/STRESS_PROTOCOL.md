@@ -50,10 +50,15 @@ One run is a sample: temperature 0 does not make the model deterministic (an ide
 passed and once missed the same problem). To measure that noise, repeat the run with the **same** configuration:
 
 ```powershell
-python evaluation\run_evaluation.py --suite stress --runs 3     # keeps run 1, adds runs 2 and 3
+python evaluation\run_evaluation.py --suite stress --runs 3     # needs run 1 to exist; adds runs 2 and 3
 python evaluation\run_baseline.py   --suite stress --runs 3
 python evaluation\runs.py           --suite stress              # writes docs/CONSISTENCY_STRESS.md
 ```
+
+**Run 1 comes first, and must be committed before you repeat.** `--runs N` refuses to start if run 1 is
+missing, incomplete, or from a different configuration, because otherwise it would silently measure a *new* run 1
+in place of the preregistered one (this happened once: the preregistered results were still on an unmerged branch).
+The override `--allow-incomplete-run1` exists for the case where you genuinely want run 1 and the repeats in one go.
 
 Run 1 is always the normal results file (the preregistered run) and is never overwritten; runs 2 and 3 are
 stored under `backend/evaluation/runs/`. The commands are resumable, and a quota error stops the chain so you
