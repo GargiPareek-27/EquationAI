@@ -36,8 +36,10 @@ from evaluation.run_evaluation import (
 _HERE = os.path.dirname(__file__)
 _DOCS = os.path.join(_HERE, "..", "..", "docs")
 BASELINE_FILES = {"dev": os.path.join(_HERE, "baseline_results.json"),
-                  "stress": os.path.join(_HERE, "baseline_results_stress.json")}
-REPORT_FILES = {"dev": os.path.join(_DOCS, "BASELINE.md"), "stress": os.path.join(_DOCS, "BASELINE_STRESS.md")}
+                  "stress": os.path.join(_HERE, "baseline_results_stress.json"),
+                  "stress-lite": os.path.join(_HERE, "baseline_results_stress_lite.json")}
+REPORT_FILES = {"dev": os.path.join(_DOCS, "BASELINE.md"), "stress": os.path.join(_DOCS, "BASELINE_STRESS.md"),
+                "stress-lite": os.path.join(_DOCS, "BASELINE_STRESS_LITE.md")}
 SUITE_NAME = "dev"
 BASELINE_FILE = BASELINE_FILES["dev"]
 REPORT_FILE = REPORT_FILES["dev"]
@@ -268,6 +270,8 @@ def write_report() -> None:
 
 def run_baseline(write_report_file: bool = True) -> bool:
     """Runs every unfinished baseline problem. Returns False if it stopped early on a quota error."""
+    prereg.assert_run_allowed(SUITE_NAME, SUITES[SUITE_NAME].get("model"), MODEL_NAME, "baseline", baseline_meta(),
+                              SUITES[SUITE_NAME].get("requires_preregistration", False))
     results = load_baseline()
     done = {k for k, v in results.items() if _usable(v)}
     remaining = [t for t in TEST_PROBLEMS if t["id"] not in done]

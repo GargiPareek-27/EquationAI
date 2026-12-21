@@ -207,3 +207,14 @@ def test_script_launches_the_way_users_launch_it():
                           cwd=backend, env={**os.environ, "GEMINI_API_KEY": "dummy-key-for-tests"},
                           capture_output=True, text=True, timeout=120)
     assert done.returncode != 0 and "ModuleNotFoundError" not in done.stderr
+
+
+def test_cascade_keeps_recall_and_clears_false_alarms_that_agreement_clears():
+    # run 2 is wrong AND claimed; run 1 is right but wrongly claimed (a false alarm of the claim only)
+    runs_ = [engine_run(flags={"a": "mismatch"}), engine_run({"b": "99"}, flags={"b": "mismatch"}), engine_run(), engine_run()]
+    recs = records(runs_)
+    report = aa.build_report("Suite", recs, records([baseline_run()] * 3, answer_of=aa.baseline_answer, claim=None), 4, 3)
+    assert "| **Cascade**: self-claim triggers, agreement confirms | 1 / 1 (100%" in report   # the wrong answer: both flags
+    assert "| Self-claim | 1 / 1 (100%, 95% interval 21 to 100%) | 1 / 15 " in report         # the claim alone false-alarmed once
+    assert "| **Cascade**: self-claim triggers, agreement confirms | 1 / 1 (100%, 95% interval 21 to 100%) | 0 / 15 " in report
+    assert "**2 of 16 (12%)**" in report                                                           # only claimed answers need extra runs

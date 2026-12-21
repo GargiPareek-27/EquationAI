@@ -63,7 +63,7 @@ def _run_worker(request: dict, timeout: float) -> tuple[list[dict], str | None]:
     return events, abort
 
 
-def execute_plan(plan: SolutionPlan, timeout: float | None = None) -> SolutionPlan:
+def execute_plan(plan: SolutionPlan, timeout: float | None = None, grading: bool = False) -> SolutionPlan:
     timeout = DEFAULT_TIMEOUT_SECONDS if timeout is None else timeout
 
     # reset everything the engine is responsible for
@@ -80,6 +80,7 @@ def execute_plan(plan: SolutionPlan, timeout: float | None = None) -> SolutionPl
         "steps": [{"code": s.sympy_expr} for s in plan.steps],
         "final_vars": parse_final_vars(plan.final_answer_variable),
         "expected": plan.expected_final_answer_sympy,
+        "grading": grading,
     }
     events, abort = _run_worker(request, timeout)
 
@@ -116,3 +117,19 @@ def answer_text(plan: SolutionPlan) -> str | None:
             return plan.final_answers[0].value
         return "(" + ", ".join(a.value for a in plan.final_answers) + ")"
     return plan.steps[-1].result if plan.steps else None
+
+
+def grade_plan(plan: SolutionPlan, truth_text: str, timeout: float | None = None) -> str:
+    """Grades the engine's actual answer OBJECT against a ground-truth expression.
+
+    The plan is re-executed in the sandbox and compared there, so nothing is lost by printing the answer and parsing
+    it again (a plan that used a plain symbol named `I` prints exactly like the imaginary unit). The ground truth is
+    evaluated in a fresh namespace, and symbol assumptions are ignored. Returns 'match', 'mismatch' or 'unavailable'
+    (the plan did not execute, or its declared answers do not exist)."""
+    candidate = plan.model_copy(deep=True)
+    candidate.expected_final_answer_sympy = truth_text
+    execute_plan(candidate, timeout=timeout, grading=True)
+    failed = any(s.result is not None and s.result.startswith("ERROR") for s in candidate.steps)
+    if failed or candidate.unresolved_final_vars or not candidate.steps:
+        return "unavailable"
+    return candidate.self_check_status or "unavailable"

@@ -55,3 +55,34 @@ def status_lines(suite: str, system: str, run_metas: list[dict]) -> list[str]:
     detail = f" Differing fields: {', '.join(differing)}." if differing else ""
     return [f"**Preregistration: DIFFERS.** The run does not match the configuration registered at "
             f"{reg['registered_at']}, so it must not be presented as a clean held-out result.{detail}", ""]
+
+
+def assert_run_allowed(suite: str, expected_model: str | None, model: str, system: str, meta: dict,
+                       require_registration: bool = False) -> None:
+    """Refuses to MEASURE under a configuration the suite was not defined for.
+
+    Three protections, all against silently overwriting or mixing results:
+      * a suite pinned to a model will not run under another one;
+      * a suite whose model is chosen at preregistration time (require_registration) will not run until it has
+        been preregistered, so the model is on record before anything is measured;
+      * once a suite is preregistered, a changed prompt / engine / model is a different study and needs a new suite."""
+    if expected_model and model != expected_model:
+        raise SystemExit(
+            f"Suite '{suite}' is defined for model '{expected_model}', but the current model is '{model}'.\n"
+            f"Use the suite meant for that model, or set GEMINI_MODEL_NAME={expected_model}. "
+            "Nothing was measured and nothing was overwritten."
+        )
+    reg = (load(suite) or {}).get("registered", {}).get(system)
+    if require_registration and not reg:
+        raise SystemExit(
+            f"Suite '{suite}' has no pinned model, so it must be preregistered before it is measured: "
+            f"set GEMINI_MODEL_NAME to the model you want, then run this script with --suite {suite} --preregister "
+            "and commit the file. Nothing was measured."
+        )
+    if reg and reg["meta"] != meta:
+        differing = sorted(k for k in set(meta) | set(reg["meta"]) if meta.get(k) != reg["meta"].get(k))
+        raise SystemExit(
+            f"The current {system} configuration differs from the preregistration for suite '{suite}' "
+            f"(fields: {', '.join(differing)}).\nPreregistered results are never overwritten. To study a changed "
+            "configuration, define a new suite name and preregister that. Nothing was measured."
+        )

@@ -76,3 +76,41 @@ No confidence interval is computed from pooled runs, because repeats of the same
   the stress test into a second development suite.
 - The 40 problems were supplied as a fixed set before any measured run (see `EVAL_NOTES.md` for their provenance).
   This is a controlled stress test, not an external benchmark.
+
+## Same problems, a different model (`stress-lite`)
+
+The 40 problems can also be run under a smaller model as a separate suite with its own results, reports and
+preregistration. A weaker model makes more mistakes, and wrong answers are what is needed to measure how well each
+error detector works: with three wrong answers in 160 runs, recall cannot be estimated.
+
+The model is **not hardcoded**, because model names get retired (`gemini-2.5-flash-lite` is already closed to new users).
+It is chosen when the suite is preregistered, recorded there, and locked: measuring refuses to start until the suite has
+been preregistered, and refuses again if the model, prompt or engine later differs from the registration.
+
+```powershell
+# 1. Check the model exists, and note how it behaves, BEFORE preregistering
+$env:GEMINI_MODEL_NAME = "<model>"                     # must be set in the same terminal for every command below
+cd backend
+python -c "from app.services.llm_parser import client, MODEL_NAME; print(MODEL_NAME, client.models.generate_content(model=MODEL_NAME, contents='Reply with the number 4').text)"
+
+# 2. Preregister, and commit the file before measuring
+python evaluation\run_evaluation.py --suite stress-lite --preregister
+python evaluation\run_baseline.py   --suite stress-lite --preregister
+
+# 3. Measure run 1, commit, then repeat
+python evaluation\run_evaluation.py --suite stress-lite
+python evaluation\run_baseline.py   --suite stress-lite
+python evaluation\run_evaluation.py --suite stress-lite --runs 4
+python evaluation\run_baseline.py   --suite stress-lite --runs 4
+python evaluation\runs.py              --suite stress-lite
+python evaluation\analyze_agreement.py --suite stress-lite
+```
+
+The prompt is the same frozen prompt; this measures "same system, different model", not a re-tuned system. A newer
+"lite" model is not necessarily weaker, so the result may show few errors; that would be a finding too.
+
+## Preregistered results are protected
+
+Every suite either pins the model it is defined for or must be preregistered first. Once a suite is preregistered,
+measuring refuses to start if the prompt, engine, model or any other recorded setting differs from the registration.
+Nothing is measured and nothing is overwritten; a changed configuration needs a new suite name and its own preregistration.

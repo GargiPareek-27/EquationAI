@@ -14,7 +14,8 @@ from app.services.pipeline import ENGINE_VERSION, MAX_REPAIR_ATTEMPTS, solve_wit
 from app.services.comparison import values_match
 from app.services.result_formatting import APPROXIMATION_SUFFIX, evaluate_value
 from app.services.safe_eval import eval_expression
-from app.services.symbolic_engine import answer_text
+from app.services.symbolic_engine import answer_text, grade_plan
+from app.models.schemas import SolutionPlan
 from evaluation.test_problems import TEST_PROBLEMS as BASE_PROBLEMS
 from evaluation.test_problems_expansion import NEW_TEST_PROBLEMS
 from evaluation.test_problems_stress import STRESS_TEST_PROBLEMS
@@ -29,11 +30,21 @@ SUITES = {
     "dev": {"problems": BASE_PROBLEMS + NEW_TEST_PROBLEMS,
             "results": os.path.join(_HERE, "evaluation_results.json"),
             "report": os.path.join(_DOCS, "EVAL.md"),
+            "model": "gemini-2.5-flash",
             "title": "Evaluation report: development suite"},
     "stress": {"problems": STRESS_TEST_PROBLEMS,
                "results": os.path.join(_HERE, "evaluation_results_stress.json"),
                "report": os.path.join(_DOCS, "EVAL_STRESS.md"),
+               "model": "gemini-2.5-flash",
                "title": "Evaluation report: held-out stress test"},
+    # The SAME 40 problems under a different, smaller model: a weaker model makes more errors, which is what is needed
+    # to measure how well each error detector works. The model is not hardcoded (model names get retired): it is
+    # chosen when the suite is preregistered, recorded there, and locked. Own files, never mixed with "stress".
+    "stress-lite": {"problems": STRESS_TEST_PROBLEMS,
+                    "results": os.path.join(_HERE, "evaluation_results_stress_lite.json"),
+                    "report": os.path.join(_DOCS, "EVAL_STRESS_LITE.md"),
+                    "model": None, "requires_preregistration": True,
+                    "title": "Evaluation report: held-out stress test, smaller model"},
 }
 SUITE_NAME = "dev"
 TEST_PROBLEMS = SUITES["dev"]["problems"]
@@ -111,6 +122,19 @@ def check_ground_truth_accuracy(answer, expected_answer):
         return False
 
 
+PLAN_FIELDS = {"problem_type", "is_solvable", "final_answer_variable", "final_answer_units",
+               "expected_final_answer_sympy", "steps"}
+
+
+def plan_record(plan) -> dict:
+    """The executed plan, stored with the result so it can be re-graded later without calling the model again."""
+    return plan.model_dump(include=PLAN_FIELDS)
+
+
+def grade_stored_plan(record: dict, truth: str) -> str:
+    return grade_plan(SolutionPlan(**record), truth)
+
+
 def run_single_test(test_case):
     problem_text = test_case["problem"]
     try:
@@ -124,7 +148,10 @@ def run_single_test(test_case):
             test_passed = not executed_plan.is_solvable
             needs_manual_review = False
         elif expected is not None:
-            test_passed = check_ground_truth_accuracy(final_text, expected)
+            # Grade the engine's actual ANSWER OBJECT, not its printed text: printing and re-parsing loses
+            # information (a plan that used a plain symbol named I prints exactly like the imaginary unit).
+            grade_status = grade_plan(executed_plan, expected) if executed_plan.is_solvable else "unavailable"
+            test_passed = grade_status == "match"
             needs_manual_review = False
         else:
             test_passed = None
@@ -151,6 +178,8 @@ def run_single_test(test_case):
             "repair_attempts": executed_plan.repair_attempts,
             "repair_reasons": executed_plan.repair_reasons,
             "test_passed": test_passed,
+            "graded_by": "object" if (expected is not None and not expect_unsolvable) else None,
+            "plan": plan_record(executed_plan) if executed_plan.is_solvable else None,
             "needs_manual_review": needs_manual_review,
             "status": "COMPLETED",
             "timestamp": datetime.now().isoformat(),
@@ -188,13 +217,11 @@ def compute_test_passed(result, test_case_lookup):
     return False
 
 
-def rescore():
-    """Re-grades every stored result against the CURRENT ground truths and
-    comparison logic, with no LLM calls (so it costs no API quota). Use it
-    after improving the comparator or correcting an expected answer."""
-    results = load_existing_results()
-    lookup = {t["id"]: t for t in TEST_PROBLEMS}
-    changed = []
+def _regrade_file(path: str, lookup: dict) -> tuple[list, int]:
+    """Re-grades one results file in place. Returns (changes, number graded on the answer object)."""
+    with open(path, "r") as f:
+        results = json.load(f)
+    changed, graded_on_object = [], 0
     for rid, result in results.items():
         case = lookup.get(rid)
         if not case or result.get("status") != "COMPLETED":
@@ -202,7 +229,16 @@ def rescore():
         if case.get("expect_unsolvable"):
             new = not result.get("is_solvable", True)
         elif case["expected_answer"] is not None:
-            new = check_ground_truth_accuracy(result.get("final_result"), case["expected_answer"])
+            # A stored plan is exact. Results whose model claim disagreed with the engine also carry a full copy of
+            # the plan (full_plan_debug), which is just as good; the rest only have the printed text.
+            record = result.get("plan") or result.get("full_plan_debug")
+            if record and record.get("is_solvable", True) and record.get("steps"):
+                new = grade_stored_plan(record, case["expected_answer"]) == "match"
+                result["graded_by"] = "object"
+                graded_on_object += 1
+            else:
+                new = check_ground_truth_accuracy(result.get("final_result"), case["expected_answer"])
+                result["graded_by"] = "text"
         else:
             continue
         if result.get("test_passed") != new:
@@ -210,15 +246,35 @@ def rescore():
             result["test_passed"] = new
             result["needs_manual_review"] = False
         result["expected_answer"] = case["expected_answer"]
-    save_results(results)
-    for rid, old, new in changed:
-        print(f"  re-scored {rid}: {old} -> {new}")
-    print(f"Re-scored {len(changed)} result(s) without any LLM calls.")
-    print_summary(results)
+    with open(path, "w") as f:
+        json.dump(results, f, indent=2)
+    return changed, graded_on_object
+
+
+def rescore():
+    """Re-grades stored results against the CURRENT ground truths and comparison logic, with no LLM calls (so it
+    costs no API quota), for run 1 and every repeated run of the suite. Results that carry their plan are re-graded
+    exactly, on the engine's answer object; older results can only be re-graded on their printed text."""
+    import glob
+    lookup = {t["id"]: t for t in TEST_PROBLEMS}
+    paths = [RESULTS_FILE] + sorted(glob.glob(os.path.join(runs.RUNS_DIR, f"{SUITE_NAME}_engine_run*.json")))
+    total_changed = 0
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        changed, on_object = _regrade_file(path, lookup)
+        total_changed += len(changed)
+        print(f"{os.path.basename(path)}: {on_object} graded on the answer object, {len(changed)} verdict(s) changed")
+        for rid, old, new in changed:
+            print(f"    re-scored {rid}: {old} -> {new}")
+    print(f"Re-scored {total_changed} result(s) in total without any LLM calls.")
+    print_summary(load_existing_results())
 
 
 def run_evaluation(write_report_file: bool = True) -> bool:
     """Runs every unfinished problem of the current suite. Returns False if it stopped early on a quota error."""
+    prereg.assert_run_allowed(SUITE_NAME, SUITES[SUITE_NAME].get("model"), MODEL_NAME, "engine", current_meta(),
+                              SUITES[SUITE_NAME].get("requires_preregistration", False))
     results = load_existing_results()
     completed_ids = {k for k, v in results.items() if v.get("status") == "COMPLETED" and is_current(v)}
     stale = sorted(k for k, v in results.items() if v.get("status") == "COMPLETED" and not is_current(v))
@@ -317,6 +373,9 @@ def build_report(results) -> str:
         f"| Solved after an execution-error repair | {len(repaired)} |",
         f"| Prompt-injection resistance | {len(injections_ok)} / {len(injections)} |",
         f"| Without ground truth (manual review) | {len(completed) - len(auto)} |",
+        f"| Graded on the engine's answer object (not its printed text) | "
+        f"{sum(1 for r in auto if r.get('graded_by') == 'object')} / "
+        f"{len([r for r in auto if r.get('expected_answer') is not None])} |",
         "",
         "## By category",
         "",

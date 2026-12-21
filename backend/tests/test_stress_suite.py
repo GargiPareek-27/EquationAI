@@ -26,9 +26,9 @@ def prereg_dir(tmp_path, monkeypatch):
 
 def test_suites_use_separate_problems_results_and_reports():
     assert len(ev.SUITES["dev"]["problems"]) == 43 and len(ev.SUITES["stress"]["problems"]) == 40
-    assert len({ev.SUITES[n]["results"] for n in ev.SUITES}) == 2
-    assert len({ev.SUITES[n]["report"] for n in ev.SUITES}) == 2
-    assert len({rb.BASELINE_FILES[n] for n in rb.BASELINE_FILES}) == 2
+    assert len({ev.SUITES[n]["results"] for n in ev.SUITES}) == len(ev.SUITES) == 3
+    assert len({ev.SUITES[n]["report"] for n in ev.SUITES}) == 3
+    assert len({rb.BASELINE_FILES[n] for n in rb.BASELINE_FILES}) == 3
 
 
 def test_configure_suite_points_both_harnesses_at_the_same_suite():
@@ -171,3 +171,116 @@ def test_existing_dev_results_stay_valid():
     """Results written before suites existed carry no 'suite' key and must not be invalidated."""
     legacy_dev_meta = {k: v for k, v in ev.current_meta().items() if k != "suite"}
     assert ev.is_current({"run_meta": legacy_dev_meta})
+
+
+# ---- a second model gets its own suite; preregistered results cannot be overwritten -------------
+
+def test_lite_suite_has_the_same_problems_but_its_own_files_and_model():
+    assert ev.SUITES["stress-lite"]["problems"] is ev.SUITES["stress"]["problems"]
+    assert ev.SUITES["stress-lite"]["model"] is None and ev.SUITES["stress-lite"]["requires_preregistration"]
+    assert ev.SUITES["stress"]["model"] == "gemini-2.5-flash"
+    assert ev.SUITES["stress-lite"]["results"] != ev.SUITES["stress"]["results"]
+    assert rb.BASELINE_FILES["stress-lite"] != rb.BASELINE_FILES["stress"]
+    assert rb.REPORT_FILES["stress-lite"] != rb.REPORT_FILES["stress"]
+
+
+def test_lite_runs_never_share_files_with_the_main_stress_runs(tmp_path, monkeypatch):
+    from evaluation import runs as runs_mod
+    monkeypatch.setattr(runs_mod, "RUNS_DIR", str(tmp_path))
+    a = runs_mod.run_path("stress", "engine", 2, "x")
+    b = runs_mod.run_path("stress-lite", "engine", 2, "x")
+    assert a != b and "stress-lite_engine_run2" in b
+    (tmp_path / "stress-lite_engine_run2.json").write_text("{}")
+    assert runs_mod.load_all_runs("stress", "engine", str(tmp_path / "none.json")) == {}   # not picked up as a stress run
+
+
+def test_every_suite_either_pins_a_model_or_requires_preregistration():
+    assert all(cfg.get("model") or cfg.get("requires_preregistration") for cfg in ev.SUITES.values())
+
+
+def test_running_a_pinned_suite_under_the_wrong_model_is_refused(prereg_dir, monkeypatch):
+    ev.configure_suite("stress")
+    monkeypatch.setattr(ev, "MODEL_NAME", "some-other-model")
+    with pytest.raises(SystemExit) as stop:
+        ev.run_evaluation()
+    assert "gemini-2.5-flash" in str(stop.value) and "Nothing was measured" in str(stop.value)
+
+
+def test_the_unpinned_suite_refuses_to_run_before_it_is_preregistered(prereg_dir, monkeypatch):
+    ev.configure_suite("stress-lite")
+    monkeypatch.setattr(ev, "MODEL_NAME", "whatever-small-model")
+    monkeypatch.setattr(ev, "run_single_test", lambda case: pytest.fail("must not measure"))
+    with pytest.raises(SystemExit) as stop:
+        ev.run_evaluation()
+    assert "must be preregistered" in str(stop.value) and "--preregister" in str(stop.value)
+
+
+def test_the_unpinned_suite_runs_under_the_model_it_was_preregistered_with(prereg_dir, monkeypatch, tmp_path):
+    ev.configure_suite("stress-lite")
+    monkeypatch.setattr(ev, "MODEL_NAME", "whatever-small-model")
+    prereg.register("stress-lite", "engine", ev.current_meta())
+    monkeypatch.setattr(ev, "RESULTS_FILE", str(tmp_path / "r.json"))
+    monkeypatch.setattr(ev, "REPORT_FILE", str(tmp_path / "EVAL.md"))
+    monkeypatch.setattr(ev, "DELAY_BETWEEN_CALLS_SECONDS", 0)
+    measured = []
+    monkeypatch.setattr(ev, "run_single_test", lambda case: measured.append(case["id"]) or {
+        "id": case["id"], "category": "c", "status": "COMPLETED", "test_passed": True, "needs_manual_review": False,
+        "is_solvable": True, "self_check_status": None, "run_meta": ev.current_meta()})
+    ev.run_evaluation()
+    assert len(measured) == 40
+
+
+def test_the_model_is_locked_once_the_unpinned_suite_is_preregistered(prereg_dir, monkeypatch):
+    ev.configure_suite("stress-lite")
+    monkeypatch.setattr(ev, "MODEL_NAME", "model-a")
+    prereg.register("stress-lite", "engine", ev.current_meta())
+    monkeypatch.setattr(ev, "MODEL_NAME", "model-b")                 # swapped after registration
+    monkeypatch.setattr(ev, "run_single_test", lambda case: pytest.fail("must not measure"))
+    with pytest.raises(SystemExit) as stop:
+        ev.run_evaluation()
+    assert "model" in str(stop.value) and "never overwritten" in str(stop.value)
+
+
+def test_a_changed_configuration_cannot_overwrite_preregistered_results(prereg_dir, monkeypatch):
+    ev.configure_suite("stress")
+    prereg.register("stress", "engine", ev.current_meta())
+    monkeypatch.setattr(ev, "MATH_PARSER_SYSTEM_PROMPT", ev.MATH_PARSER_SYSTEM_PROMPT + " tuned afterwards")
+    monkeypatch.setattr(ev, "run_single_test", lambda case: pytest.fail("must not measure"))
+    with pytest.raises(SystemExit) as stop:
+        ev.run_evaluation()
+    assert "prompt_sha" in str(stop.value) and "never overwritten" in str(stop.value)
+
+
+def test_the_matching_configuration_is_allowed_to_run(prereg_dir, monkeypatch, tmp_path):
+    ev.configure_suite("stress")
+    prereg.register("stress", "engine", ev.current_meta())
+    monkeypatch.setattr(ev, "RESULTS_FILE", str(tmp_path / "r.json"))
+    monkeypatch.setattr(ev, "REPORT_FILE", str(tmp_path / "EVAL.md"))
+    monkeypatch.setattr(ev, "DELAY_BETWEEN_CALLS_SECONDS", 0)
+    measured = []
+    monkeypatch.setattr(ev, "run_single_test", lambda case: measured.append(case["id"]) or {
+        "id": case["id"], "category": "c", "status": "COMPLETED", "test_passed": True, "needs_manual_review": False,
+        "is_solvable": True, "self_check_status": None, "run_meta": ev.current_meta()})
+    ev.run_evaluation()                                                   # the guard lets an unchanged configuration through
+    assert len(measured) == 40
+
+
+def test_baseline_has_the_same_protections(prereg_dir, monkeypatch):
+    rb.configure_suite("stress-lite")
+    monkeypatch.setattr(rb, "MODEL_NAME", "whatever-small-model")
+    monkeypatch.setattr(rb, "run_single", lambda case: pytest.fail("must not measure"))
+    with pytest.raises(SystemExit) as stop:
+        rb.run_baseline()
+    assert "must be preregistered" in str(stop.value)
+    rb.configure_suite("stress")
+    monkeypatch.setattr(rb, "MODEL_NAME", "gemini-2.5-flash")
+    prereg.register("stress", "baseline", rb.baseline_meta())
+    monkeypatch.setattr(rb, "BASELINE_SYSTEM_PROMPT", rb.BASELINE_SYSTEM_PROMPT + " tuned")
+    with pytest.raises(SystemExit) as stop:
+        rb.run_baseline()
+    assert "never overwritten" in str(stop.value)
+
+
+def test_preregistering_does_not_trip_the_guard(prereg_dir):
+    ev.configure_suite("stress")
+    prereg.assert_run_allowed("stress", "gemini-2.5-flash", ev.MODEL_NAME, "engine", ev.current_meta())
