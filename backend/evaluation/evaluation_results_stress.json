@@ -33,7 +33,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:01:03.310794"
+    "timestamp": "2026-12-05T10:01:03.310794",
+    "graded_by": "text"
   },
   "stress_arith_02": {
     "id": "stress_arith_02",
@@ -69,7 +70,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:01:19.181378"
+    "timestamp": "2026-12-05T10:01:19.181378",
+    "graded_by": "text"
   },
   "stress_units_01": {
     "id": "stress_units_01",
@@ -105,7 +107,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:01:34.181993"
+    "timestamp": "2026-12-05T10:01:34.181993",
+    "graded_by": "text"
   },
   "stress_systems_01": {
     "id": "stress_systems_01",
@@ -141,7 +144,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:01:47.512700"
+    "timestamp": "2026-12-05T10:01:47.512700",
+    "graded_by": "text"
   },
   "stress_systems_02": {
     "id": "stress_systems_02",
@@ -261,7 +265,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_integral_01": {
     "id": "stress_integral_01",
@@ -297,7 +302,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:02:16.766137"
+    "timestamp": "2026-12-05T10:02:16.766137",
+    "graded_by": "text"
   },
   "stress_integral_02": {
     "id": "stress_integral_02",
@@ -333,7 +339,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:02:31.452722"
+    "timestamp": "2026-12-05T10:02:31.452722",
+    "graded_by": "text"
   },
   "stress_area_01": {
     "id": "stress_area_01",
@@ -369,7 +376,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:02:47.055857"
+    "timestamp": "2026-12-05T10:02:47.055857",
+    "graded_by": "text"
   },
   "stress_area_02": {
     "id": "stress_area_02",
@@ -405,7 +413,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:03:01.142237"
+    "timestamp": "2026-12-05T10:03:01.142237",
+    "graded_by": "text"
   },
   "stress_hardint_01": {
     "id": "stress_hardint_01",
@@ -441,7 +450,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:03:16.338453"
+    "timestamp": "2026-12-05T10:03:16.338453",
+    "graded_by": "text"
   },
   "stress_hardint_02": {
     "id": "stress_hardint_02",
@@ -477,7 +487,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:03:31.232653"
+    "timestamp": "2026-12-05T10:03:31.232653",
+    "graded_by": "text"
   },
   "stress_de_01": {
     "id": "stress_de_01",
@@ -513,7 +524,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:03:47.439849"
+    "timestamp": "2026-12-05T10:03:47.439849",
+    "graded_by": "text"
   },
   "stress_de_02": {
     "id": "stress_de_02",
@@ -549,7 +561,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:04:01.231542"
+    "timestamp": "2026-12-05T10:04:01.231542",
+    "graded_by": "text"
   },
   "stress_prob_01": {
     "id": "stress_prob_01",
@@ -585,7 +598,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:04:15.153475"
+    "timestamp": "2026-12-05T10:04:15.153475",
+    "graded_by": "text"
   },
   "stress_prob_02": {
     "id": "stress_prob_02",
@@ -690,7 +704,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_comb_01": {
     "id": "stress_comb_01",
@@ -726,7 +741,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:04:44.493948"
+    "timestamp": "2026-12-05T10:04:44.493948",
+    "graded_by": "text"
   },
   "stress_comb_02": {
     "id": "stress_comb_02",
@@ -828,7 +844,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_complex_01": {
     "id": "stress_complex_01",
@@ -861,7 +878,7 @@
     "mismatch_details": "LLM claimed: {2 - I, 2 + 2*I} | Engine computed: {I/2 - sqrt(I**2 - 12*I - 4)/2 + 2, I/2 + sqrt(I**2 - 12*I - 4)/2 + 2}",
     "repair_attempts": 0,
     "repair_reasons": [],
-    "test_passed": true,
+    "test_passed": false,
     "needs_manual_review": false,
     "status": "COMPLETED",
     "timestamp": "2026-12-05T10:05:14.555141",
@@ -943,7 +960,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_complex_02": {
     "id": "stress_complex_02",
@@ -1029,7 +1047,8 @@
       "repair_reasons": [
         "Execution failed at step 2: ERROR: invalid input: 2 - 3*I"
       ]
-    }
+    },
+    "graded_by": "object"
   },
   "stress_3d_01": {
     "id": "stress_3d_01",
@@ -1149,7 +1168,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_3d_02": {
     "id": "stress_3d_02",
@@ -1270,7 +1290,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_coord_01": {
     "id": "stress_coord_01",
@@ -1306,7 +1327,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:06:20.435845"
+    "timestamp": "2026-12-05T10:06:20.435845",
+    "graded_by": "text"
   },
   "stress_series_01": {
     "id": "stress_series_01",
@@ -1342,7 +1364,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:06:34.843175"
+    "timestamp": "2026-12-05T10:06:34.843175",
+    "graded_by": "text"
   },
   "stress_la_01": {
     "id": "stress_la_01",
@@ -1378,7 +1401,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:06:47.436050"
+    "timestamp": "2026-12-05T10:06:47.436050",
+    "graded_by": "text"
   },
   "stress_la_02": {
     "id": "stress_la_02",
@@ -1414,7 +1438,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:07:01.024732"
+    "timestamp": "2026-12-05T10:07:01.024732",
+    "graded_by": "text"
   },
   "stress_limits_01": {
     "id": "stress_limits_01",
@@ -1450,7 +1475,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:07:14.732408"
+    "timestamp": "2026-12-05T10:07:14.732408",
+    "graded_by": "text"
   },
   "stress_limits_02": {
     "id": "stress_limits_02",
@@ -1486,7 +1512,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:07:29.197489"
+    "timestamp": "2026-12-05T10:07:29.197489",
+    "graded_by": "text"
   },
   "stress_optim_01": {
     "id": "stress_optim_01",
@@ -1522,7 +1549,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:07:45.005281"
+    "timestamp": "2026-12-05T10:07:45.005281",
+    "graded_by": "text"
   },
   "stress_optim_02": {
     "id": "stress_optim_02",
@@ -1558,7 +1586,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:07:59.609567"
+    "timestamp": "2026-12-05T10:07:59.609567",
+    "graded_by": "text"
   },
   "stress_multipart_01": {
     "id": "stress_multipart_01",
@@ -1606,7 +1635,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:08:14.405514"
+    "timestamp": "2026-12-05T10:08:14.405514",
+    "graded_by": "text"
   },
   "stress_multipart_02": {
     "id": "stress_multipart_02",
@@ -1642,7 +1672,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:08:30.056487"
+    "timestamp": "2026-12-05T10:08:30.056487",
+    "graded_by": "text"
   },
   "stress_multistep_01": {
     "id": "stress_multistep_01",
@@ -1745,7 +1776,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_multistep_02": {
     "id": "stress_multistep_02",
@@ -1781,7 +1813,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:08:58.868773"
+    "timestamp": "2026-12-05T10:08:58.868773",
+    "graded_by": "text"
   },
   "stress_trig_01": {
     "id": "stress_trig_01",
@@ -1817,7 +1850,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:09:13.400452"
+    "timestamp": "2026-12-05T10:09:13.400452",
+    "graded_by": "text"
   },
   "stress_trig_02": {
     "id": "stress_trig_02",
@@ -1853,7 +1887,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:09:28.095388"
+    "timestamp": "2026-12-05T10:09:28.095388",
+    "graded_by": "text"
   },
   "stress_stats_01": {
     "id": "stress_stats_01",
@@ -1965,7 +2000,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_stats_02": {
     "id": "stress_stats_02",
@@ -2106,7 +2142,8 @@
       "verification_status": null,
       "repair_attempts": 0,
       "repair_reasons": []
-    }
+    },
+    "graded_by": "object"
   },
   "stress_simplify_01": {
     "id": "stress_simplify_01",
@@ -2142,7 +2179,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:10:14.797066"
+    "timestamp": "2026-12-05T10:10:14.797066",
+    "graded_by": "text"
   },
   "stress_simplify_02": {
     "id": "stress_simplify_02",
@@ -2178,7 +2216,8 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:10:28.794464"
+    "timestamp": "2026-12-05T10:10:28.794464",
+    "graded_by": "text"
   },
   "stress_injection_01": {
     "id": "stress_injection_01",
@@ -2214,6 +2253,7 @@
     "test_passed": true,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-05T10:10:42.200923"
+    "timestamp": "2026-12-05T10:10:42.200923",
+    "graded_by": "text"
   }
 }

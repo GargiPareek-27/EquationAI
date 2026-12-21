@@ -73,7 +73,7 @@ def main() -> None:
         real_stdout.flush()
 
     import sympy
-    from app.services.comparison import values_match
+    from app.services.comparison import canonicalize, values_match
     from app.services.result_formatting import clean_result, evaluate_value, to_latex
     from app.services.safe_eval import (
         UnsafeCodeError, eval_expression, make_namespace, validate_code,
@@ -152,14 +152,22 @@ def main() -> None:
 
     # ---- self-check: LLM's independently claimed answer vs the engine ----
     expected_text = request.get("expected")
+    grading = bool(request.get("grading"))
     if expected_text:
         try:
-            try:
-                expected_value = eval_expression(expected_text, namespace)
-            except Exception:
-                expected_value = eval_expression(expected_text)  # fresh namespace fallback
+            if grading:
+                # Grading against a GROUND TRUTH: evaluate it in a fresh namespace, so constants like I mean the
+                # constants, never something the plan redefined.
+                expected_value = eval_expression(expected_text)
+            else:
+                try:
+                    expected_value = eval_expression(expected_text, namespace)
+                except Exception:
+                    expected_value = eval_expression(expected_text)  # fresh namespace fallback
             comparable, _ = evaluate_value(executed_value)
             expected_comparable, _ = evaluate_value(expected_value)
+            if grading:
+                comparable, expected_comparable = canonicalize(comparable), canonicalize(expected_comparable)
             matched = values_match(comparable, expected_comparable)
             emit({"type": "self_check", "status": "match" if matched else "mismatch",
                   "detail": f"LLM claimed: {expected_text} | Engine computed: "

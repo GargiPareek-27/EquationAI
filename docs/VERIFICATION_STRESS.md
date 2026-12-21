@@ -10,15 +10,21 @@ Runs analysed: EquationAI 4, plain model 4. 'Wrong' and 'right' mean the answer 
 
 | Detector | Flags a wrong answer (recall) | Flags a correct answer (false alarm) |
 |---|---|---|
-| Self-claim | 3 / 3 (100%, 95% interval 44 to 100%) | 36 / 157 (23%, 95% interval 17 to 30%) |
-| Cross-run agreement | 3 / 3 (100%, 95% interval 44 to 100%) | 0 / 157 (0%, 95% interval 0 to 2%) |
-| Either | 3 / 3 (100%, 95% interval 44 to 100%) | 36 / 157 (23%, 95% interval 17 to 30%) |
+| Self-claim | 6 / 6 (100%, 95% interval 61 to 100%) | 33 / 154 (21%, 95% interval 16 to 29%) |
+| Cross-run agreement | 3 / 6 (50%, 95% interval 19 to 81%) | 0 / 154 (0%, 95% interval 0 to 2%) |
+| Either | 6 / 6 (100%, 95% interval 61 to 100%) | 33 / 154 (21%, 95% interval 16 to 29%) |
+| **Cascade**: self-claim triggers, agreement confirms | 3 / 6 (50%, 95% interval 19 to 81%) | 0 / 154 (0%, 95% interval 0 to 2%) |
+
+In the cascade, extra runs are needed only for answers the model's own claim disputed: **39 of 160 (24%)**, against every answer if voting were always on.
 
 ### Every wrong EquationAI answer
 
 | Run | Problem | Self-claim flagged | Agreement flagged | Support from other runs |
 |---|---|---|---|---|
+| 1 | stress_complex_01 | yes | no | 67% |
+| 2 | stress_complex_01 | yes | no | 67% |
 | 2 | stress_prob_02 | yes | yes | 0% |
+| 3 | stress_complex_01 | yes | no | 67% |
 | 4 | stress_complex_01 | yes | yes | 0% |
 | 4 | stress_de_02 | yes | yes | 0% |
 

@@ -132,6 +132,13 @@ def build_report(title: str, engine_records: list, baseline_records: list, n_eng
     n_right = sum(1 for r in engine_records if r["passed"])
     either_right = sum(1 for r in engine_records if r["passed"] and (r["self_flag"] or r["agreement_flag"]))
     lines.append(f"| Either | {_fmt(either_wrong, len(wrong_e))} | {_fmt(either_right, n_right)} |")
+    both_wrong = sum(1 for r in wrong_e if r["self_flag"] and r["agreement_flag"])
+    both_right = sum(1 for r in engine_records if r["passed"] and r["self_flag"] and r["agreement_flag"])
+    lines.append(f"| **Cascade**: self-claim triggers, agreement confirms | {_fmt(both_wrong, len(wrong_e))} | {_fmt(both_right, n_right)} |")
+    triggered = sum(1 for r in engine_records if r["self_flag"])
+    lines += ["", f"In the cascade, extra runs are needed only for answers the model's own claim disputed: "
+                  f"**{triggered} of {len(engine_records)} ({100 * triggered / max(1, len(engine_records)):.0f}%)**, "
+                  "against every answer if voting were always on."]
 
     lines += ["", "### Every wrong EquationAI answer", ""]
     if wrong_e:

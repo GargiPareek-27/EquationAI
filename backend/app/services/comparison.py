@@ -162,3 +162,23 @@ def values_match(executed, expected) -> bool:
     if numeric is not None:
         return numeric
     return _symbolic_match(executed, expected)
+
+
+def canonicalize(value):
+    """Replaces every Symbol by an assumption-free Symbol with the same name, so `x` declared positive and a plain `x`
+    count as the same variable when GRADING an answer object against a ground truth.
+
+    A Symbol named `I` is NOT turned into the imaginary unit, and `i` is not turned into `I`: a plan that used a plain
+    symbol where the constant was meant must stay visibly different, which is exactly what text round-tripping hid."""
+    if isinstance(value, (list, tuple)):
+        return type(value)(canonicalize(v) for v in value)
+    if isinstance(value, (set, frozenset)):
+        return type(value)(canonicalize(v) for v in value)
+    if isinstance(value, dict):
+        return {canonicalize(k): canonicalize(v) for k, v in value.items()}
+    if isinstance(value, sympy.MatrixBase):      # a mutable Matrix is not a SymPy Basic, so handle it explicitly
+        return value.applyfunc(canonicalize)
+    if isinstance(value, sympy.Basic):
+        mapping = {s: sympy.Symbol(s.name) for s in value.free_symbols if isinstance(s, sympy.Symbol)}
+        return value.xreplace(mapping) if mapping else value
+    return value

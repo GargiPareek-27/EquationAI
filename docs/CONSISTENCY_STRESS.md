@@ -12,15 +12,15 @@ Plain model - **Preregistration:** matches the configuration registered at 2026-
 
 | Run | EquationAI | Plain model |
 |---|---|---|
-| 1 | 40 / 40 | 29 / 40 |
-| 2 | 39 / 40 | 29 / 40 |
-| 3 | 40 / 40 | 31 / 40 |
+| 1 | 39 / 40 | 29 / 40 |
+| 2 | 38 / 40 | 29 / 40 |
+| 3 | 39 / 40 | 31 / 40 |
 | 4 | 38 / 40 | 28 / 40 |
 
 | | EquationAI | Plain model |
 |---|---|---|
-| Across runs | mean 39.2 / 40, range 38 to 40 | mean 29.2 / 40, range 28 to 31 |
-| Gap (EquationAI minus plain model), same-numbered runs | +11, +10, +9, +10 | |
+| Across runs | mean 38.5 / 40, range 38 to 39 | mean 29.2 / 40, range 28 to 31 |
+| Gap (EquationAI minus plain model), same-numbered runs | +10, +9, +8, +10 | |
 
 ## Problems that were not solved every time
 
@@ -35,7 +35,7 @@ Plain model - **Preregistration:** matches the configuration registered at 2026-
 | stress_de_02 | differential_equations | 3 / 4 | 4 / 4 |
 | stress_prob_02 | probability | 3 / 4 | 2 / 4 |
 | stress_comb_02 | combinatorics | 4 / 4 | 0 / 4 |
-| stress_complex_01 | complex_numbers | 3 / 4 | 0 / 4 |
+| stress_complex_01 | complex_numbers | 0 / 4 | 0 / 4 |
 | stress_3d_01 | 3d_geometry | 4 / 4 | 0 / 4 |
 | stress_3d_02 | 3d_geometry | 4 / 4 | 0 / 4 |
 | stress_la_01 | linear_algebra | 4 / 4 | 3 / 4 |
@@ -45,6 +45,6 @@ Plain model - **Preregistration:** matches the configuration registered at 2026-
 
 ## Reading this
 
-- **Unstable** (right in some runs, wrong in others): EquationAI 3 problem(s), plain model 7 problem(s).
+- **Unstable** (right in some runs, wrong in others): EquationAI 2 problem(s), plain model 7 problem(s).
 - Runs repeat the same problems, so they are not independent samples: the ranges above are the honest summary, and no confidence interval is computed from pooled runs.
 - A small number of runs shows the size of the noise; it does not make the point estimate precise.
