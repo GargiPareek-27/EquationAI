@@ -61,11 +61,23 @@ MAX_ERROR_CHARS = 300
 RETRY_DELAYS_SECONDS = (2.0, 6.0)
 
 
+try:  # httpx ships with the Gemini SDK's dependencies, but never fail to import because of it
+    import httpx
+    _HTTPX_TRANSPORT_ERRORS: tuple = (httpx.TransportError,)
+except ImportError:  # pragma: no cover
+    _HTTPX_TRANSPORT_ERRORS = ()
+
+# Dropped connections ("[WinError 10054] An existing connection was forcibly closed"), resets and timeouts are
+# transient network faults, not answers: retry them like a 5xx. OSError covers ConnectionError, TimeoutError and the
+# `requests` library's exceptions. HTTP 4xx errors (bad request, quota) are NOT in this set and are never retried.
+TRANSIENT_ERRORS = (errors.ServerError, OSError, *_HTTPX_TRANSPORT_ERRORS)
+
+
 def _generate_with_retry(**kwargs):
     for attempt, delay in enumerate((*RETRY_DELAYS_SECONDS, None)):
         try:
             return client.models.generate_content(**kwargs)
-        except errors.ServerError:
+        except TRANSIENT_ERRORS:
             if delay is None:
                 raise
             time.sleep(delay)

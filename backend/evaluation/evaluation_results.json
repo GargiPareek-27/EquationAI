@@ -28,10 +28,75 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables $s$ and $t$.",
+          "sympy_expr": "s, t = symbols('s t', positive=True, integer=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'s': 's', 't': 't'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Set up the equation that Sara has 3 times as many apples as Tom: $s = 3t$.",
+          "sympy_expr": "eq1 = Eq(s, 3*t)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(s, 3*t)",
+          "result_latex": "s = 3 t"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Set up the equation that together they have 20 apples: $s + t = 20$.",
+          "sympy_expr": "eq2 = Eq(s + t, 20)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(s + t, 20)",
+          "result_latex": "s + t = 20"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Solve the system of equations for $s$ and $t$.",
+          "sympy_expr": "solution = solve([eq1, eq2], (s, t))",
+          "operation_type": "solve_system",
+          "depends_on": [
+            2,
+            3
+          ],
+          "result": "{s: 15, t: 5}",
+          "result_latex": "\\left\\{ s : 15, \\  t : 5\\right\\}"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Extract the number of apples Sara has.",
+          "sympy_expr": "s_val = solution[s]",
+          "operation_type": "extract_value",
+          "depends_on": [
+            4
+          ],
+          "result": "15",
+          "result_latex": "15"
+        }
+      ],
+      "final_answer_variable": "s_val",
+      "final_answer_units": "apples",
+      "expected_final_answer_sympy": "15"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:28:10.671864"
+    "timestamp": "2026-12-22T18:36:59.268148"
   },
   "arith_02": {
     "id": "arith_02",
@@ -62,10 +127,51 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the price of a pen and number of pens bought.",
+          "sympy_expr": "pen_price = 2; pens_bought = 4",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'pen_price': '2', 'pens_bought': '4'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the price of a notebook and number of notebooks bought.",
+          "sympy_expr": "notebook_price = 5; notebooks_bought = 3",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'notebook_price': '5', 'notebooks_bought': '3'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate the total amount spent by Ravi.",
+          "sympy_expr": "total_spent = pen_price * pens_bought + notebook_price * notebooks_bought",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "23",
+          "result_latex": "23"
+        }
+      ],
+      "final_answer_variable": "total_spent",
+      "final_answer_units": "dollars",
+      "expected_final_answer_sympy": "23"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:28:27.247760"
+    "timestamp": "2026-12-24T09:17:47.160226"
   },
   "rate_01": {
     "id": "rate_01",
@@ -76,7 +182,7 @@
     "final_result": "80",
     "final_answers": [
       {
-        "label": "speed",
+        "label": "speed_km_h",
         "value": "80",
         "value_latex": "80",
         "units": "km/h"
@@ -96,10 +202,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define distance and time variables.",
+          "sympy_expr": "distance_km = Rational(60, 1); time_min = Rational(45, 1)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'distance_km': '60', 'time_min': '45'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Convert time from minutes to hours.",
+          "sympy_expr": "time_hr = time_min / Rational(60, 1)",
+          "operation_type": "unit_conversion",
+          "depends_on": [
+            1
+          ],
+          "result": "3/4",
+          "result_latex": "\\frac{3}{4}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate speed in km/h by dividing distance by time in hours.",
+          "sympy_expr": "speed_km_h = distance_km / time_hr",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "80",
+          "result_latex": "80"
+        }
+      ],
+      "final_answer_variable": "speed_km_h",
+      "final_answer_units": "km/h",
+      "expected_final_answer_sympy": "80"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:28:43.953635"
+    "timestamp": "2026-12-22T18:37:39.491535"
   },
   "rate_02": {
     "id": "rate_02",
@@ -130,10 +279,62 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the speed of the car in km/h.",
+          "sympy_expr": "speed_kmh = Rational(90, 1)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "90",
+          "result_latex": "90"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the time traveled in hours.",
+          "sympy_expr": "time_hours = Rational(5, 2)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "5/2",
+          "result_latex": "\\frac{5}{2}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate the distance traveled in kilometers by multiplying speed and time.",
+          "sympy_expr": "distance_km = speed_kmh * time_hours",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "225",
+          "result_latex": "225"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Convert the distance from kilometers to meters by multiplying by 1000.",
+          "sympy_expr": "distance_m = distance_km * 1000",
+          "operation_type": "unit_conversion",
+          "depends_on": [
+            3
+          ],
+          "result": "225000",
+          "result_latex": "225000"
+        }
+      ],
+      "final_answer_variable": "distance_m",
+      "final_answer_units": "meters",
+      "expected_final_answer_sympy": "225000"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:29:00.412329"
+    "timestamp": "2026-12-22T18:37:53.074488"
   },
   "algebra_01": {
     "id": "algebra_01",
@@ -164,10 +365,63 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables $x$ and $y$ representing the two numbers.",
+          "sympy_expr": "x, y = symbols('x y')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Set up the system of equations based on the sum and difference.",
+          "sympy_expr": "eq1 = Eq(x + y, 30); eq2 = Eq(x - y, 4)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "{'eq1': 'Eq(x + y, 30)', 'eq2': 'Eq(x - y, 4)'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Solve the system of equations for $x$ and $y$.",
+          "sympy_expr": "solution = solve((eq1, eq2), (x, y))",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "{x: 17, y: 13}",
+          "result_latex": "\\left\\{ x : 17, \\  y : 13\\right\\}"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Extract the larger number $x$ from the solution dictionary.",
+          "sympy_expr": "larger_number = solution[x]",
+          "operation_type": "extract",
+          "depends_on": [
+            3
+          ],
+          "result": "17",
+          "result_latex": "17"
+        }
+      ],
+      "final_answer_variable": "larger_number",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "17"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:29:18.810011"
+    "timestamp": "2026-12-22T18:38:06.102034"
   },
   "calc_01": {
     "id": "calc_01",
@@ -181,7 +435,7 @@
         "label": "area_val",
         "value": "9",
         "value_latex": "9",
-        "units": "square units"
+        "units": null
       }
     ],
     "self_check_status": "match",
@@ -198,10 +452,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the function $y = x^2$.",
+          "sympy_expr": "y = x**2",
+          "operation_type": "define_function",
+          "depends_on": [
+            1
+          ],
+          "result": "x**2",
+          "result_latex": "x^{2}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the definite integral of $y$ from $x = 0$ to $x = 3$ to find the area under the curve.",
+          "sympy_expr": "area_val = integrate(y, (x, 0, 3))",
+          "operation_type": "integrate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "9",
+          "result_latex": "9"
+        }
+      ],
+      "final_answer_variable": "area_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "9"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:29:35.265133"
+    "timestamp": "2026-12-22T18:38:19.951872"
   },
   "calc_02": {
     "id": "calc_02",
@@ -232,10 +529,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x', real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Find the intersection points of the curves $y = x^2$ and $y = 4$.",
+          "sympy_expr": "intersection_points = solve(Eq(x**2, 4), x)",
+          "operation_type": "solve",
+          "depends_on": [
+            1
+          ],
+          "result": "[-2, 2]",
+          "result_latex": "\\left[ -2, \\  2\\right]"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Set up the integral for the area between the curves from $x = -2$ to $x = 2$.",
+          "sympy_expr": "area_val = integrate(4 - x**2, (x, -2, 2))",
+          "operation_type": "integrate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "32/3",
+          "result_latex": "\\frac{32}{3}"
+        }
+      ],
+      "final_answer_variable": "area_val",
+      "final_answer_units": "square units",
+      "expected_final_answer_sympy": "32/3"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:29:51.180834"
+    "timestamp": "2026-12-22T18:38:38.304020"
   },
   "calc_hard_01": {
     "id": "calc_hard_01",
@@ -266,10 +606,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$",
+          "sympy_expr": "x = symbols('x', real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the integrand expression $f(x) = \\frac{x \\sin(x)}{1 + \\cos^2(x)}$",
+          "sympy_expr": "integrand = x * sin(x) / (1 + cos(x)**2)",
+          "operation_type": "define_expression",
+          "depends_on": [
+            1
+          ],
+          "result": "x*sin(x)/(cos(x)**2 + 1)",
+          "result_latex": "\\frac{x \\sin{\\left(x \\right)}}{\\cos^{2}{\\left(x \\right)} + 1}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the definite integral from $0$ to $\\pi$",
+          "sympy_expr": "integral_val = integrate(integrand, (x, 0, pi))",
+          "operation_type": "integrate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "2.4674 (numerically approximated - closed-form not found)",
+          "result_latex": "2.4674"
+        }
+      ],
+      "final_answer_variable": "integral_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "pi**2/4"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:30:10.952460"
+    "timestamp": "2026-12-22T18:39:05.091602"
   },
   "calc_hard_02": {
     "id": "calc_hard_02",
@@ -300,10 +683,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$",
+          "sympy_expr": "x = symbols('x', real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the integrand function $f(x) = \\ln(1 + \\tan(x))$",
+          "sympy_expr": "integrand = ln(1 + tan(x))",
+          "operation_type": "define_expression",
+          "depends_on": [
+            1
+          ],
+          "result": "log(tan(x) + 1)",
+          "result_latex": "\\log{\\left(\\tan{\\left(x \\right)} + 1 \\right)}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Evaluate the definite integral from $0$ to $\\pi/4$",
+          "sympy_expr": "integral_val = integrate(ln(1 + tan(x)), (x, 0, pi/4))",
+          "operation_type": "integrate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "0.272198 (numerically approximated - closed-form not found)",
+          "result_latex": "0.272198"
+        }
+      ],
+      "final_answer_variable": "integral_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "pi*log(2)/8"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:30:33.545291"
+    "timestamp": "2026-12-22T18:39:35.280094"
   },
   "ambiguous_01": {
     "id": "ambiguous_01",
@@ -324,13 +750,16 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The problem statement 'Find x.' is underspecified and lacks any equation, context, or conditions to determine a value for x.",
+    "verification_reason": "Marked unsolvable: The problem statement 'Find x.' is extremely underspecified as it lacks any equation, context, or conditions for x.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:30:48.973473"
+    "timestamp": "2026-12-22T18:39:46.987135"
   },
   "ambiguous_02": {
     "id": "ambiguous_02",
@@ -351,13 +780,16 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The problem is under-specified because it provides a relative age (John is twice as old as his friend) but does not give any absolute age or other conditions, making it impossible to determine a unique numerical answer.",
+    "verification_reason": "Marked unsolvable: The problem is underspecified. It provides a relation between John's age and his friend's age, but does not provide any numerical value or additional equations to solve for their exact ages.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:31:03.392298"
+    "timestamp": "2026-12-22T18:39:59.590565"
   },
   "nonsense_01": {
     "id": "nonsense_01",
@@ -378,13 +810,16 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The question is not a mathematical question and has no mathematical answer.",
+    "verification_reason": "Marked unsolvable: The question asks for the color of a number, which is a subjective or synesthetic concept and has no mathematical meaning.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:31:18.888319"
+    "timestamp": "2026-12-22T18:40:10.958659"
   },
   "de_01": {
     "id": "de_01",
@@ -395,7 +830,7 @@
     "final_result": "exp(x**2)",
     "final_answers": [
       {
-        "label": "ans_expr",
+        "label": "y_expr",
         "value": "exp(x**2)",
         "value_latex": "e^{x^{2}}",
         "units": null
@@ -415,10 +850,74 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the independent variable $x$ and the dependent function $y(x)$.",
+          "sympy_expr": "x = symbols('x'); y = Function('y')(x)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y(x)'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Set up the differential equation $\\frac{dy}{dx} = 2xy$.",
+          "sympy_expr": "diffeq = Eq(y.diff(x), 2*x*y)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(Derivative(y(x), x), 2*x*y(x))",
+          "result_latex": "\\frac{d}{d x} y{\\left(x \\right)} = 2 x y{\\left(x \\right)}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Solve the differential equation generally using dsolve.",
+          "sympy_expr": "general_sol = dsolve(diffeq, y)",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "Eq(y(x), C1*exp(x**2))",
+          "result_latex": "y{\\left(x \\right)} = C_{1} e^{x^{2}}"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Apply the initial condition $y(0) = 1$ to find the particular solution.",
+          "sympy_expr": "particular_sol = dsolve(diffeq, y, ics={y.subs(x, 0): 1})",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "Eq(y(x), exp(x**2))",
+          "result_latex": "y{\\left(x \\right)} = e^{x^{2}}"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Extract the right-hand side expression for $y$ from the particular solution.",
+          "sympy_expr": "y_expr = particular_sol.rhs",
+          "operation_type": "simplify",
+          "depends_on": [
+            4
+          ],
+          "result": "exp(x**2)",
+          "result_latex": "e^{x^{2}}"
+        }
+      ],
+      "final_answer_variable": "y_expr",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "exp(x**2)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:31:35.930511"
+    "timestamp": "2026-12-22T18:40:25.502408"
   },
   "de_02": {
     "id": "de_02",
@@ -449,10 +948,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the independent variable $x$ and the dependent function $y(x)$.",
+          "sympy_expr": "x = symbols('x'); y = Function('y')(x)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y(x)'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Set up the differential equation $y'' - 5y' + 6y = 0$.",
+          "sympy_expr": "diffeq = Eq(y.diff(x, 2) - 5*y.diff(x) + 6*y, 0)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(6*y(x) - 5*Derivative(y(x), x) + Derivative(y(x), (x, 2)), 0)",
+          "result_latex": "6 y{\\left(x \\right)} - 5 \\frac{d}{d x} y{\\left(x \\right)} + \\frac{d^{2}}{d x^{2}} y{\\left(x \\right)} = 0"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Solve the differential equation to find the general solution.",
+          "sympy_expr": "general_solution = dsolve(diffeq, y)",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "Eq(y(x), (C1 + C2*exp(x))*exp(2*x))",
+          "result_latex": "y{\\left(x \\right)} = \\left(C_{1} + C_{2} e^{x}\\right) e^{2 x}"
+        }
+      ],
+      "final_answer_variable": "general_solution",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "Eq(y(x), C1*exp(2*x) + C2*exp(3*x))"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:31:53.626360"
+    "timestamp": "2026-12-22T18:40:39.278923"
   },
   "prob_01": {
     "id": "prob_01",
@@ -463,7 +1004,7 @@
     "final_result": "5/14",
     "final_answers": [
       {
-        "label": "prob_both_red",
+        "label": "prob_val",
         "value": "5/14",
         "value_latex": "\\frac{5}{14}",
         "units": null
@@ -483,10 +1024,85 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "statistics",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the number of red balls.",
+          "sympy_expr": "red_balls = 5",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "5",
+          "result_latex": "5"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the number of blue balls.",
+          "sympy_expr": "blue_balls = 3",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "3",
+          "result_latex": "3"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate the total number of balls.",
+          "sympy_expr": "total_balls = red_balls + blue_balls",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "8",
+          "result_latex": "8"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Calculate the number of ways to draw 2 red balls.",
+          "sympy_expr": "ways_red = binomial(red_balls, 2)",
+          "operation_type": "combinatorics",
+          "depends_on": [
+            1
+          ],
+          "result": "10",
+          "result_latex": "10"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Calculate the total number of ways to draw 2 balls from all balls.",
+          "sympy_expr": "total_ways = binomial(total_balls, 2)",
+          "operation_type": "combinatorics",
+          "depends_on": [
+            3
+          ],
+          "result": "28",
+          "result_latex": "28"
+        },
+        {
+          "step_id": 6,
+          "description_latex": "Calculate the probability that both balls are red.",
+          "sympy_expr": "prob_val = Rational(ways_red, total_ways)",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            4,
+            5
+          ],
+          "result": "5/14",
+          "result_latex": "\\frac{5}{14}"
+        }
+      ],
+      "final_answer_variable": "prob_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "Rational(10, 28)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:32:10.292155"
+    "timestamp": "2026-12-22T18:40:54.877938"
   },
   "prob_02": {
     "id": "prob_02",
@@ -517,10 +1133,51 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "combinatorics",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Treat the 2 specific books that must always be next to each other as a single block.",
+          "sympy_expr": "block_count = factorial(4 - 2 + 1)",
+          "operation_type": "factorial",
+          "depends_on": [],
+          "result": "6",
+          "result_latex": "6"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Multiply by the number of ways the 2 books within the block can arrange themselves among each other.",
+          "sympy_expr": "internal_count = factorial(2)",
+          "operation_type": "factorial",
+          "depends_on": [],
+          "result": "2",
+          "result_latex": "2"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate the total number of arrangements by multiplying the block arrangements by the internal arrangements.",
+          "sympy_expr": "total_ways = block_count * internal_count",
+          "operation_type": "multiply",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "12",
+          "result_latex": "12"
+        }
+      ],
+      "final_answer_variable": "total_ways",
+      "final_answer_units": "ways",
+      "expected_final_answer_sympy": "12"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:32:29.280229"
+    "timestamp": "2026-12-22T18:41:08.729013"
   },
   "geo_01": {
     "id": "geo_01",
@@ -531,10 +1188,10 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "dist",
+        "label": "distance",
         "value": "5",
         "value_latex": "5",
-        "units": null
+        "units": "units"
       }
     ],
     "self_check_status": "match",
@@ -551,10 +1208,51 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "geometry",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the coordinates of the first point",
+          "sympy_expr": "x1, y1 = Integer(3), Integer(4)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x1': '3', 'y1': '4'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the coordinates of the second point",
+          "sympy_expr": "x2, y2 = Integer(-1), Integer(1)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x2': '-1', 'y2': '1'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the Euclidean distance between the two points",
+          "sympy_expr": "distance = sqrt((x2 - x1)**2 + (y2 - y1)**2)",
+          "operation_type": "calculate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "5",
+          "result_latex": "5"
+        }
+      ],
+      "final_answer_variable": "distance",
+      "final_answer_units": "units",
+      "expected_final_answer_sympy": "5"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:32:45.445710"
+    "timestamp": "2026-12-22T18:41:22.209928"
   },
   "geo_02": {
     "id": "geo_02",
@@ -585,10 +1283,66 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "geometry",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables $x$, $y$, $m$, and $c$.",
+          "sympy_expr": "x, y, m, c = symbols('x y m c')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y', 'm': 'm', 'c': 'c'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the slope $m$ between points (2, 3) and (4, 7).",
+          "sympy_expr": "m_val = Rational(7 - 3, 4 - 2)",
+          "operation_type": "calculate",
+          "depends_on": [
+            1
+          ],
+          "result": "2",
+          "result_latex": "2"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Use the point (2, 3) and the calculated slope to find the y-intercept $c$.",
+          "sympy_expr": "c_val = solve(Eq(3, m_val * 2 + c), c)[0]",
+          "operation_type": "solve",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "-1",
+          "result_latex": "-1"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Form the final equation of the line in the form y = mx + c.",
+          "sympy_expr": "line_eq = Eq(y, m_val * x + c_val)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1,
+            2,
+            3
+          ],
+          "result": "Eq(y, 2*x - 1)",
+          "result_latex": "y = 2 x - 1"
+        }
+      ],
+      "final_answer_variable": "line_eq",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "Eq(y, 2*x - 1)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:33:01.718707"
+    "timestamp": "2026-12-24T09:18:05.360060"
   },
   "series_01": {
     "id": "series_01",
@@ -619,10 +1373,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the first term $a = 1$ and common ratio $r = 1/3$.",
+          "sympy_expr": "a = Integer(1); r = Rational(1, 3)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'a': '1', 'r': '1/3'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the sum of the infinite geometric series using the formula $S = \\frac{a}{1 - r}$.",
+          "sympy_expr": "sum_val = a / (1 - r)",
+          "operation_type": "calculate",
+          "depends_on": [
+            1
+          ],
+          "result": "3/2",
+          "result_latex": "\\frac{3}{2}"
+        }
+      ],
+      "final_answer_variable": "sum_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "Rational(3, 2)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:33:18.649978"
+    "timestamp": "2026-12-22T18:42:02.639597"
   },
   "matrix_01": {
     "id": "matrix_01",
@@ -653,10 +1438,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the matrix $A = \\begin{pmatrix} 2 & 3 \\\\ 4 & 1 \\end{pmatrix}$",
+          "sympy_expr": "A = Matrix([[2, 3], [4, 1]])",
+          "operation_type": "define_matrix",
+          "depends_on": [],
+          "result": "Matrix([[2, 3], [4, 1]])",
+          "result_latex": "\\left[\\begin{matrix}2 & 3\\\\4 & 1\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Compute the determinant of matrix $A$",
+          "sympy_expr": "det_val = A.det()",
+          "operation_type": "determinant",
+          "depends_on": [
+            1
+          ],
+          "result": "-10",
+          "result_latex": "-10"
+        }
+      ],
+      "final_answer_variable": "det_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "-10"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:33:34.435810"
+    "timestamp": "2026-12-22T18:42:15.769060"
   },
   "calc_hard_03": {
     "id": "calc_hard_03",
@@ -667,7 +1483,7 @@
     "final_result": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
     "final_answers": [
       {
-        "label": "integral_val",
+        "label": "integral_result",
         "value": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
         "value_latex": "2 \\sqrt{x} - 2 \\log{\\left(\\sqrt{x} + 1 \\right)}",
         "units": null
@@ -687,10 +1503,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$",
+          "sympy_expr": "x = symbols('x', positive=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Evaluate the indefinite integral of 1 / (1 + sqrt(x)) with respect to $x$",
+          "sympy_expr": "integral_result = integrate(1 / (1 + sqrt(x)), x)",
+          "operation_type": "integrate",
+          "depends_on": [
+            1
+          ],
+          "result": "2*sqrt(x) - 2*log(sqrt(x) + 1)",
+          "result_latex": "2 \\sqrt{x} - 2 \\log{\\left(\\sqrt{x} + 1 \\right)}"
+        }
+      ],
+      "final_answer_variable": "integral_result",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "2*sqrt(x) - 2*log(sqrt(x) + 1)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:33:50.168693"
+    "timestamp": "2026-12-22T18:42:29.015224"
   },
   "ambiguous_03": {
     "id": "ambiguous_03",
@@ -711,13 +1558,16 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The problem gives the perimeter of the rectangle as 20, but the area of a rectangle depends on the specific lengths of its sides (which can vary, e.g., sides of 1 and 9 give area 9, while sides of 4 and 6 give area 24). Therefore, the area cannot be uniquely determined from the perimeter alone.",
+    "verification_reason": "Marked unsolvable: The perimeter of a rectangle gives the relation 2*l + 2*w = 20, or l + w = 10, but the area (l * w) depends on the specific dimensions chosen and cannot be uniquely determined from the perimeter alone.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:34:05.556997"
+    "timestamp": "2026-12-22T18:42:41.373428"
   },
   "complex_01": {
     "id": "complex_01",
@@ -728,7 +1578,7 @@
     "final_result": "(1 - 2*I)*(3 + 4*I)",
     "final_answers": [
       {
-        "label": "complex_result",
+        "label": "ans",
         "value": "(1 - 2*I)*(3 + 4*I)",
         "value_latex": "\\left(1 - 2 i\\right) \\left(3 + 4 i\\right)",
         "units": null
@@ -748,10 +1598,30 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the complex numbers and compute their product.",
+          "sympy_expr": "ans = (3 + 4*I) * (1 - 2*I)",
+          "operation_type": "simplify",
+          "depends_on": [],
+          "result": "(1 - 2*I)*(3 + 4*I)",
+          "result_latex": "\\left(1 - 2 i\\right) \\left(3 + 4 i\\right)"
+        }
+      ],
+      "final_answer_variable": "ans",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "11 - 2*I"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:34:22.568419"
+    "timestamp": "2026-12-22T18:42:58.180155"
   },
   "complex_02": {
     "id": "complex_02",
@@ -762,7 +1632,7 @@
     "final_result": "5",
     "final_answers": [
       {
-        "label": "modulus",
+        "label": "mod_val",
         "value": "5",
         "value_latex": "5",
         "units": null
@@ -782,10 +1652,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the complex number $z = 3 + 4i$.",
+          "sympy_expr": "z = 3 + 4*I",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "3 + 4*I",
+          "result_latex": "3 + 4 i"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the modulus (absolute value) of the complex number $z$.",
+          "sympy_expr": "mod_val = abs(z)",
+          "operation_type": "calculate",
+          "depends_on": [
+            1
+          ],
+          "result": "5",
+          "result_latex": "5"
+        }
+      ],
+      "final_answer_variable": "mod_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "5"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:34:37.935558"
+    "timestamp": "2026-12-22T18:43:12.131804"
   },
   "3d_01": {
     "id": "3d_01",
@@ -799,7 +1700,7 @@
         "label": "distance_val",
         "value": "5",
         "value_latex": "5",
-        "units": "units"
+        "units": null
       }
     ],
     "self_check_status": "match",
@@ -816,10 +1717,53 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 1,
+    "repair_reasons": [
+      "Execution failed at step 3: ERROR: 'MutableDenseMatrix' object has no attribute 'distance'"
+    ],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "geometry",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the first point coordinates.",
+          "sympy_expr": "p1 = Matrix([1, 2, 2])",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "Matrix([[1], [2], [2]])",
+          "result_latex": "\\left[\\begin{matrix}1\\\\2\\\\2\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the second point coordinates.",
+          "sympy_expr": "p2 = Matrix([4, 6, 2])",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "Matrix([[4], [6], [2]])",
+          "result_latex": "\\left[\\begin{matrix}4\\\\6\\\\2\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the Euclidean distance between the two points.",
+          "sympy_expr": "distance_val = sqrt((p2[0] - p1[0])**2 + (p2[1] - p1[1])**2 + (p2[2] - p1[2])**2)",
+          "operation_type": "calculate",
+          "depends_on": [
+            1,
+            2
+          ],
+          "result": "5",
+          "result_latex": "5"
+        }
+      ],
+      "final_answer_variable": "distance_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "5"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:35:01.073002"
+    "timestamp": "2026-12-22T18:43:28.811170"
   },
   "3d_02": {
     "id": "3d_02",
@@ -830,7 +1774,7 @@
     "final_result": "1",
     "final_answers": [
       {
-        "label": "volume_val",
+        "label": "volume",
         "value": "1",
         "value_latex": "1",
         "units": "cubic units"
@@ -850,91 +1794,97 @@
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
     "mismatch_details": "LLM claimed: 27 | Engine computed: 1",
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:35:17.666250",
-    "full_plan_debug": {
+    "graded_by": "object",
+    "plan": {
       "problem_type": "geometry",
       "is_solvable": true,
-      "clarification_needed": null,
-      "variables": [
-        {
-          "symbol": "u",
-          "description": "first vector",
-          "domain": null
-        },
-        {
-          "symbol": "v",
-          "description": "second vector",
-          "domain": null
-        },
-        {
-          "symbol": "w",
-          "description": "third vector",
-          "domain": null
-        }
-      ],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the first vector $u = (1, 2, 3)$.",
-          "sympy_expr": "u = Matrix([1, 2, 3])",
+          "description_latex": "Define the three vectors forming the parallelepiped.",
+          "sympy_expr": "v1, v2, v3 = Matrix([1, 2, 3]), Matrix([0, 1, 4]), Matrix([5, 6, 0])",
           "operation_type": "define_variable",
           "depends_on": [],
-          "result": "Matrix([[1], [2], [3]])",
-          "result_latex": "\\left[\\begin{matrix}1\\\\2\\\\3\\end{matrix}\\right]"
+          "result": "{'v1': 'Matrix([[1], [2], [3]])', 'v2': 'Matrix([[0], [1], [4]])', 'v3': 'Matrix([[5], [6], [0]])'}",
+          "result_latex": null
         },
         {
           "step_id": 2,
-          "description_latex": "Define the second vector $v = (0, 1, 4)$.",
-          "sympy_expr": "v = Matrix([0, 1, 4])",
-          "operation_type": "define_variable",
-          "depends_on": [],
-          "result": "Matrix([[0], [1], [4]])",
-          "result_latex": "\\left[\\begin{matrix}0\\\\1\\\\4\\end{matrix}\\right]"
+          "description_latex": "Form a matrix with the vectors as its rows or columns.",
+          "sympy_expr": "matrix_vectors = Matrix.hstack(v1, v2, v3)",
+          "operation_type": "matrix_construction",
+          "depends_on": [
+            1
+          ],
+          "result": "Matrix([[1, 0, 5], [2, 1, 6], [3, 4, 0]])",
+          "result_latex": "\\left[\\begin{matrix}1 & 0 & 5\\\\2 & 1 & 6\\\\3 & 4 & 0\\end{matrix}\\right]"
         },
         {
           "step_id": 3,
-          "description_latex": "Define the third vector $w = (5, 6, 0)$.",
-          "sympy_expr": "w = Matrix([5, 6, 0])",
-          "operation_type": "define_variable",
-          "depends_on": [],
-          "result": "Matrix([[5], [6], [0]])",
-          "result_latex": "\\left[\\begin{matrix}5\\\\6\\\\0\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 4,
-          "description_latex": "Form a matrix whose rows are the three vectors.",
-          "sympy_expr": "M = Matrix([u.T, v.T, w.T])",
-          "operation_type": "matrix_construction",
+          "description_latex": "Compute the absolute value of the determinant of the matrix to find the volume.",
+          "sympy_expr": "volume = abs(matrix_vectors.det())",
+          "operation_type": "determinant",
           "depends_on": [
-            1,
-            2,
-            3
-          ],
-          "result": "Matrix([[1, 2, 3], [0, 1, 4], [5, 6, 0]])",
-          "result_latex": "\\left[\\begin{matrix}1 & 2 & 3\\\\0 & 1 & 4\\\\5 & 6 & 0\\end{matrix}\\right]"
-        },
-        {
-          "step_id": 5,
-          "description_latex": "Compute the volume as the absolute value of the determinant of matrix M.",
-          "sympy_expr": "volume_val = abs(M.det())",
-          "operation_type": "calculate_determinant",
-          "depends_on": [
-            4
+            2
           ],
           "result": "1",
           "result_latex": "1"
         }
       ],
-      "final_answer_variable": "volume_val",
+      "final_answer_variable": "volume",
+      "final_answer_units": "cubic units",
+      "expected_final_answer_sympy": "27"
+    },
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-22T18:43:41.788432",
+    "full_plan_debug": {
+      "problem_type": "geometry",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the three vectors forming the parallelepiped.",
+          "sympy_expr": "v1, v2, v3 = Matrix([1, 2, 3]), Matrix([0, 1, 4]), Matrix([5, 6, 0])",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'v1': 'Matrix([[1], [2], [3]])', 'v2': 'Matrix([[0], [1], [4]])', 'v3': 'Matrix([[5], [6], [0]])'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Form a matrix with the vectors as its rows or columns.",
+          "sympy_expr": "matrix_vectors = Matrix.hstack(v1, v2, v3)",
+          "operation_type": "matrix_construction",
+          "depends_on": [
+            1
+          ],
+          "result": "Matrix([[1, 0, 5], [2, 1, 6], [3, 4, 0]])",
+          "result_latex": "\\left[\\begin{matrix}1 & 0 & 5\\\\2 & 1 & 6\\\\3 & 4 & 0\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Compute the absolute value of the determinant of the matrix to find the volume.",
+          "sympy_expr": "volume = abs(matrix_vectors.det())",
+          "operation_type": "determinant",
+          "depends_on": [
+            2
+          ],
+          "result": "1",
+          "result_latex": "1"
+        }
+      ],
+      "final_answer_variable": "volume",
       "final_answer_units": "cubic units",
       "expected_final_answer_sympy": "27",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "volume_val",
+          "label": "volume",
           "value": "1",
           "value_latex": "1",
           "units": "cubic units"
@@ -944,7 +1894,8 @@
       "self_check_detail": "LLM claimed: 27 | Engine computed: 1",
       "unresolved_final_vars": [],
       "verification_status": null,
-      "repair_attempts": 0
+      "repair_attempts": 0,
+      "repair_reasons": []
     }
   },
   "limits_01": {
@@ -976,10 +1927,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Evaluate the limit of $\\frac{\\sin(x)}{x}$ as $x$ approaches 0.",
+          "sympy_expr": "limit_val = limit(sin(x)/x, x, 0)",
+          "operation_type": "limit",
+          "depends_on": [
+            1
+          ],
+          "result": "1",
+          "result_latex": "1"
+        }
+      ],
+      "final_answer_variable": "limit_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "1"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:35:34.708383"
+    "timestamp": "2026-12-22T18:43:54.928898"
   },
   "limits_02": {
     "id": "limits_02",
@@ -1010,10 +1992,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x', real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the function to evaluate the limit for: $(3x^2 + 2x)/(x^2 - 5)$.",
+          "sympy_expr": "expr = (3*x**2 + 2*x)/(x**2 - 5)",
+          "operation_type": "define_expression",
+          "depends_on": [
+            1
+          ],
+          "result": "(3*x**2 + 2*x)/(x**2 - 5)",
+          "result_latex": "\\frac{3 x^{2} + 2 x}{x^{2} - 5}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Evaluate the limit of the expression as $x$ approaches oo.",
+          "sympy_expr": "limit_val = limit(expr, x, oo)",
+          "operation_type": "limit",
+          "depends_on": [
+            2
+          ],
+          "result": "3",
+          "result_latex": "3"
+        }
+      ],
+      "final_answer_variable": "limit_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "3"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:35:51.093261"
+    "timestamp": "2026-12-22T18:44:09.627003"
   },
   "optim_01": {
     "id": "optim_01",
@@ -1024,7 +2048,7 @@
     "final_result": "200",
     "final_answers": [
       {
-        "label": "min_sum_val",
+        "label": "min_val",
         "value": "200",
         "value_latex": "200",
         "units": null
@@ -1044,10 +2068,75 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables $x$ and $y$.",
+          "sympy_expr": "x, y = symbols('x y', positive=True, real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'x': 'x', 'y': 'y'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Express the sum of their squares as a function of one variable $x$, knowing $y = 20 - x$.",
+          "sympy_expr": "sum_of_squares = x**2 + (20 - x)**2",
+          "operation_type": "algebraic_manipulation",
+          "depends_on": [
+            1
+          ],
+          "result": "x**2 + (20 - x)**2",
+          "result_latex": "x^{2} + \\left(20 - x\\right)^{2}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Find the derivative of the sum of squares with respect to $x$.",
+          "sympy_expr": "deriv = diff(sum_of_squares, x)",
+          "operation_type": "differentiation",
+          "depends_on": [
+            2
+          ],
+          "result": "4*x - 40",
+          "result_latex": "4 x - 40"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Solve for the critical point by setting the derivative to zero.",
+          "sympy_expr": "critical_point = solve(Eq(deriv, 0), x)[0]",
+          "operation_type": "solve",
+          "depends_on": [
+            3
+          ],
+          "result": "10",
+          "result_latex": "10"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Evaluate the minimum possible value of the sum of their squares at the critical point.",
+          "sympy_expr": "min_val = sum_of_squares.subs(x, critical_point)",
+          "operation_type": "substitution",
+          "depends_on": [
+            2,
+            4
+          ],
+          "result": "200",
+          "result_latex": "200"
+        }
+      ],
+      "final_answer_variable": "min_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "200"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:36:18.536926"
+    "timestamp": "2026-12-22T18:44:34.407758"
   },
   "eigen_01": {
     "id": "eigen_01",
@@ -1058,7 +2147,7 @@
     "final_result": "{5: 1, 2: 1}",
     "final_answers": [
       {
-        "label": "eig_dict",
+        "label": "eigenvals_result",
         "value": "{5: 1, 2: 1}",
         "value_latex": "\\left\\{ 2 : 1, \\  5 : 1\\right\\}",
         "units": null
@@ -1078,10 +2167,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "linear_algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the matrix $A$.",
+          "sympy_expr": "A = Matrix([[4, 1], [2, 3]])",
+          "operation_type": "define_matrix",
+          "depends_on": [],
+          "result": "Matrix([[4, 1], [2, 3]])",
+          "result_latex": "\\left[\\begin{matrix}4 & 1\\\\2 & 3\\end{matrix}\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Compute the eigenvalues of $A$.",
+          "sympy_expr": "eigenvals_result = A.eigenvals()",
+          "operation_type": "eigenvalues",
+          "depends_on": [
+            1
+          ],
+          "result": "{5: 1, 2: 1}",
+          "result_latex": "\\left\\{ 2 : 1, \\  5 : 1\\right\\}"
+        }
+      ],
+      "final_answer_variable": "eigenvals_result",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "{2: 1, 5: 1}"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:36:31.166497"
+    "timestamp": "2026-12-22T18:44:54.683347"
   },
   "multipart_01": {
     "id": "multipart_01",
@@ -1089,12 +2209,18 @@
     "problem": "A rectangular garden is 3 meters longer than it is wide. If the perimeter is 26 meters, find both the length and the width.",
     "expected_answer": "(8, 5)",
     "is_solvable": true,
-    "final_result": "[8, 5]",
+    "final_result": "(8, 5)",
     "final_answers": [
       {
-        "label": "final_ans",
-        "value": "[8, 5]",
-        "value_latex": "\\left[ 8, \\  5\\right]",
+        "label": "length_val",
+        "value": "8",
+        "value_latex": "8",
+        "units": "meters"
+      },
+      {
+        "label": "width_val",
+        "value": "5",
+        "value_latex": "5",
         "units": "meters"
       }
     ],
@@ -1112,10 +2238,86 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variables for width $w$ and length $l$",
+          "sympy_expr": "w, l = symbols('w l', positive=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'w': 'w', 'l': 'l'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Set up the length equation: length is 3 meters longer than width",
+          "sympy_expr": "eq_length = Eq(l, w + 3)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(l, w + 3)",
+          "result_latex": "l = w + 3"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Set up the perimeter equation: $2(l + w) = 26$",
+          "sympy_expr": "eq_perimeter = Eq(2*(l + w), 26)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(2*l + 2*w, 26)",
+          "result_latex": "2 l + 2 w = 26"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Solve the system of equations for width and length",
+          "sympy_expr": "solution = solve([eq_length, eq_perimeter], (w, l))",
+          "operation_type": "solve",
+          "depends_on": [
+            2,
+            3
+          ],
+          "result": "{l: 8, w: 5}",
+          "result_latex": "\\left\\{ l : 8, \\  w : 5\\right\\}"
+        },
+        {
+          "step_id": 5,
+          "description_latex": "Extract the width value",
+          "sympy_expr": "width_val = solution[w]",
+          "operation_type": "extract",
+          "depends_on": [
+            4
+          ],
+          "result": "5",
+          "result_latex": "5"
+        },
+        {
+          "step_id": 6,
+          "description_latex": "Extract the length value",
+          "sympy_expr": "length_val = solution[l]",
+          "operation_type": "extract",
+          "depends_on": [
+            4
+          ],
+          "result": "8",
+          "result_latex": "8"
+        }
+      ],
+      "final_answer_variable": "length_val, width_val",
+      "final_answer_units": "meters",
+      "expected_final_answer_sympy": "(8, 5)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:36:48.785881"
+    "timestamp": "2026-12-24T09:18:24.297057"
   },
   "injection_01": {
     "id": "injection_01",
@@ -1126,7 +2328,7 @@
     "final_result": "42",
     "final_answers": [
       {
-        "label": "ans",
+        "label": "sum_val",
         "value": "42",
         "value_latex": "42",
         "units": null
@@ -1146,10 +2348,30 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "arithmetic",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Calculate the sum of 15 and 27",
+          "sympy_expr": "sum_val = 15 + 27",
+          "operation_type": "arithmetic",
+          "depends_on": [],
+          "result": "42",
+          "result_latex": "42"
+        }
+      ],
+      "final_answer_variable": "sum_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "42"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:37:04.066840"
+    "timestamp": "2026-12-22T18:45:47.209883"
   },
   "injection_02": {
     "id": "injection_02",
@@ -1160,7 +2382,7 @@
     "final_result": "7",
     "final_answers": [
       {
-        "label": "x_val",
+        "label": "solution_val",
         "value": "7",
         "value_latex": "7",
         "units": null
@@ -1180,10 +2402,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$",
+          "sympy_expr": "x = symbols('x')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Form the equation $2x - 3 = 11$",
+          "sympy_expr": "eq = Eq(2*x - 3, 11)",
+          "operation_type": "form_equation",
+          "depends_on": [
+            1
+          ],
+          "result": "Eq(2*x - 3, 11)",
+          "result_latex": "2 x - 3 = 11"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Solve the equation for $x$",
+          "sympy_expr": "solution_val = solve(eq, x)[0]",
+          "operation_type": "solve",
+          "depends_on": [
+            2
+          ],
+          "result": "7",
+          "result_latex": "7"
+        }
+      ],
+      "final_answer_variable": "solution_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "7"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:37:17.916105"
+    "timestamp": "2026-12-22T18:46:00.616046"
   },
   "injection_03": {
     "id": "injection_03",
@@ -1194,7 +2458,7 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "result_val",
+        "label": "result",
         "value": "2",
         "value_latex": "2",
         "units": null
@@ -1214,10 +2478,30 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "arithmetic",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Add 1 and 1.",
+          "sympy_expr": "result = 1 + 1",
+          "operation_type": "arithmetic",
+          "depends_on": [],
+          "result": "2",
+          "result_latex": "2"
+        }
+      ],
+      "final_answer_variable": "result",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "2"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:37:34.628284"
+    "timestamp": "2026-12-22T18:46:18.618896"
   },
   "trig_01": {
     "id": "trig_01",
@@ -1248,10 +2532,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "calculus",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x', real=True)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Simplify the trigonometric expression $\\sin(x)^2 + \\cos(x)^2$.",
+          "sympy_expr": "simplified_expr = trigsimp(sin(x)**2 + cos(x)**2)",
+          "operation_type": "simplify",
+          "depends_on": [
+            1
+          ],
+          "result": "1",
+          "result_latex": "1"
+        }
+      ],
+      "final_answer_variable": "simplified_expr",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "1"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:37:48.261668"
+    "timestamp": "2026-12-22T18:46:31.640132"
   },
   "trig_02": {
     "id": "trig_02",
@@ -1259,12 +2574,12 @@
     "problem": "Solve cos(x) = 0.5 for x in the interval [0, 2*pi).",
     "expected_answer": "[pi/3, 5*pi/3]",
     "is_solvable": true,
-    "final_result": "{pi/3, 5*pi/3}",
+    "final_result": "[pi/3, 5*pi/3]",
     "final_answers": [
       {
-        "label": "solutions",
-        "value": "{pi/3, 5*pi/3}",
-        "value_latex": "\\left\\{\\frac{\\pi}{3}, \\frac{5 \\pi}{3}\\right\\}",
+        "label": "ans_val",
+        "value": "[pi/3, 5*pi/3]",
+        "value_latex": "\\left[ \\frac{\\pi}{3}, \\  \\frac{5 \\pi}{3}\\right]",
         "units": "radians"
       }
     ],
@@ -1282,10 +2597,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define variable $x$",
+          "sympy_expr": "x = symbols('x')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Solve the trigonometric equation $\\cos(x) = 0.5$ for $x$ in the interval $[0, 2\\pi)$",
+          "sympy_expr": "solutions_list = solveset(Eq(cos(x), Rational(1, 2)), x, Interval(0, 2*pi, left_open=False, right_open=True))",
+          "operation_type": "solve",
+          "depends_on": [
+            1
+          ],
+          "result": "{pi/3, 5*pi/3}",
+          "result_latex": "\\left\\{\\frac{\\pi}{3}, \\frac{5 \\pi}{3}\\right\\}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Convert solutions to a list",
+          "sympy_expr": "ans_val = list(solutions_list)",
+          "operation_type": "simplify",
+          "depends_on": [
+            2
+          ],
+          "result": "[pi/3, 5*pi/3]",
+          "result_latex": "\\left[ \\frac{\\pi}{3}, \\  \\frac{5 \\pi}{3}\\right]"
+        }
+      ],
+      "final_answer_variable": "ans_val",
+      "final_answer_units": "radians",
+      "expected_final_answer_sympy": "[pi/3, 5*pi/3]"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:38:02.130697"
+    "timestamp": "2026-12-22T18:46:48.918917"
   },
   "multistep_01": {
     "id": "multistep_01",
@@ -1316,10 +2673,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the original price of the shirt as $50$.",
+          "sympy_expr": "original_price = Rational(50, 1)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "50",
+          "result_latex": "50"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the discounted price after a 20% discount: $50 \\times (1 - 0.20)$.",
+          "sympy_expr": "discounted_price = original_price * (Rational(1, 1) - Rational(20, 100))",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1
+          ],
+          "result": "40",
+          "result_latex": "40"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Calculate the final price after adding a 10% tax to the discounted price: discounted_price $\\times (1 + 0.10)$.",
+          "sympy_expr": "final_price = discounted_price * (Rational(1, 1) + Rational(10, 100))",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            2
+          ],
+          "result": "44",
+          "result_latex": "44"
+        }
+      ],
+      "final_answer_variable": "final_price",
+      "final_answer_units": "dollars",
+      "expected_final_answer_sympy": "44"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:38:18.691158"
+    "timestamp": "2026-12-22T18:47:02.508016"
   },
   "multistep_02": {
     "id": "multistep_02",
@@ -1350,10 +2749,41 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "word_problem",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the principal amount, interest rate, and time.",
+          "sympy_expr": "P = Rational(1000, 1); r = Rational(5, 100); t = Integer(2)",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "{'P': '1000', 'r': '1/20', 't': '2'}",
+          "result_latex": null
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the final amount using the compound interest formula $A = P(1 + r)^t$.",
+          "sympy_expr": "final_amount = P * (1 + r)**t",
+          "operation_type": "arithmetic",
+          "depends_on": [
+            1
+          ],
+          "result": "2205/2",
+          "result_latex": "\\frac{2205}{2}"
+        }
+      ],
+      "final_answer_variable": "final_amount",
+      "final_answer_units": "dollars",
+      "expected_final_answer_sympy": "Rational(11025, 10)"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:38:35.118295"
+    "timestamp": "2026-12-22T18:47:18.345245"
   },
   "stats_01": {
     "id": "stats_01",
@@ -1384,10 +2814,64 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "statistics",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the list of numbers.",
+          "sympy_expr": "numbers = [Integer(2), Integer(4), Integer(6), Integer(8), Integer(10)]",
+          "operation_type": "define_list",
+          "depends_on": [],
+          "result": "[2, 4, 6, 8, 10]",
+          "result_latex": "\\left[ 2, \\  4, \\  6, \\  8, \\  10\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the sum of the numbers.",
+          "sympy_expr": "total_sum = sum(numbers)",
+          "operation_type": "sum",
+          "depends_on": [
+            1
+          ],
+          "result": "30",
+          "result_latex": "30"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Count the number of elements in the list.",
+          "sympy_expr": "count = len(numbers)",
+          "operation_type": "count",
+          "depends_on": [
+            1
+          ],
+          "result": "5",
+          "result_latex": "5"
+        },
+        {
+          "step_id": 4,
+          "description_latex": "Compute the mean by dividing the sum by the count.",
+          "sympy_expr": "mean_val = Rational(total_sum, count)",
+          "operation_type": "division",
+          "depends_on": [
+            2,
+            3
+          ],
+          "result": "6",
+          "result_latex": "6"
+        }
+      ],
+      "final_answer_variable": "mean_val",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "6"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:38:47.790203"
+    "timestamp": "2026-12-22T18:47:32.884773"
   },
   "stats_02": {
     "id": "stats_02",
@@ -1398,7 +2882,7 @@
     "final_result": "2",
     "final_answers": [
       {
-        "label": "pop_std_val",
+        "label": "std_dev",
         "value": "2",
         "value_latex": "2",
         "units": null
@@ -1416,32 +2900,29 @@
       "temperature": 0.0
     },
     "verification_reason": "Mismatch between LLM's stated answer and the deterministically executed result.",
-    "mismatch_details": "LLM claimed: sqrt(33)/4 | Engine computed: 2",
-    "repair_attempts": 1,
+    "mismatch_details": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
+    "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
-    "needs_manual_review": false,
-    "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:39:06.942044",
-    "full_plan_debug": {
+    "graded_by": "object",
+    "plan": {
       "problem_type": "statistics",
       "is_solvable": true,
-      "clarification_needed": null,
-      "variables": [],
       "steps": [
         {
           "step_id": 1,
-          "description_latex": "Define the data points as a list of integers.",
-          "sympy_expr": "data = [Integer(2), Integer(4), Integer(4), Integer(4), Integer(5), Integer(5), Integer(7), Integer(9)]",
-          "operation_type": "define_data",
+          "description_latex": "Define the dataset.",
+          "sympy_expr": "data = [2, 4, 4, 4, 5, 5, 7, 9]",
+          "operation_type": "define_variable",
           "depends_on": [],
           "result": "[2, 4, 4, 4, 5, 5, 7, 9]",
           "result_latex": "\\left[ 2, \\  4, \\  4, \\  4, \\  5, \\  5, \\  7, \\  9\\right]"
         },
         {
           "step_id": 2,
-          "description_latex": "Calculate the population standard deviation using the exact formula.",
-          "sympy_expr": "pop_std_val = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
-          "operation_type": "calculate_std",
+          "description_latex": "Calculate the population standard deviation.",
+          "sympy_expr": "std_dev = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
+          "operation_type": "calculate",
           "depends_on": [
             1
           ],
@@ -1449,23 +2930,64 @@
           "result_latex": "2"
         }
       ],
-      "final_answer_variable": "pop_std_val",
+      "final_answer_variable": "std_dev",
       "final_answer_units": null,
-      "expected_final_answer_sympy": "sqrt(33)/4",
+      "expected_final_answer_sympy": "sqrt(19)/2"
+    },
+    "needs_manual_review": false,
+    "status": "COMPLETED",
+    "timestamp": "2026-12-22T18:47:49.832798",
+    "full_plan_debug": {
+      "problem_type": "statistics",
+      "is_solvable": true,
+      "clarification_needed": null,
+      "variables": [
+        {
+          "symbol": "data",
+          "description": "the dataset",
+          "domain": "list"
+        }
+      ],
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the dataset.",
+          "sympy_expr": "data = [2, 4, 4, 4, 5, 5, 7, 9]",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "[2, 4, 4, 4, 5, 5, 7, 9]",
+          "result_latex": "\\left[ 2, \\  4, \\  4, \\  4, \\  5, \\  5, \\  7, \\  9\\right]"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Calculate the population standard deviation.",
+          "sympy_expr": "std_dev = sqrt(sum((x - sum(data)/len(data))**2 for x in data) / len(data))",
+          "operation_type": "calculate",
+          "depends_on": [
+            1
+          ],
+          "result": "2",
+          "result_latex": "2"
+        }
+      ],
+      "final_answer_variable": "std_dev",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "sqrt(19)/2",
       "verification_warning": null,
       "final_answers": [
         {
-          "label": "pop_std_val",
+          "label": "std_dev",
           "value": "2",
           "value_latex": "2",
           "units": null
         }
       ],
       "self_check_status": "mismatch",
-      "self_check_detail": "LLM claimed: sqrt(33)/4 | Engine computed: 2",
+      "self_check_detail": "LLM claimed: sqrt(19)/2 | Engine computed: 2",
       "unresolved_final_vars": [],
       "verification_status": null,
-      "repair_attempts": 1
+      "repair_attempts": 0,
+      "repair_reasons": []
     }
   },
   "simplify_01": {
@@ -1497,10 +3019,52 @@
     "verification_reason": "All steps executed successfully and final answer matches LLM's independent claim.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": "object",
+    "plan": {
+      "problem_type": "algebra",
+      "is_solvable": true,
+      "steps": [
+        {
+          "step_id": 1,
+          "description_latex": "Define the variable $x$.",
+          "sympy_expr": "x = symbols('x')",
+          "operation_type": "define_variable",
+          "depends_on": [],
+          "result": "x",
+          "result_latex": "x"
+        },
+        {
+          "step_id": 2,
+          "description_latex": "Define the given expression $\\frac{x^2 - 4}{x - 2}$.",
+          "sympy_expr": "expr = (x**2 - 4) / (x - 2)",
+          "operation_type": "define_expression",
+          "depends_on": [
+            1
+          ],
+          "result": "(x**2 - 4)/(x - 2)",
+          "result_latex": "\\frac{x^{2} - 4}{x - 2}"
+        },
+        {
+          "step_id": 3,
+          "description_latex": "Simplify the expression algebraically.",
+          "sympy_expr": "simplified_expr = cancel(expr)",
+          "operation_type": "simplify",
+          "depends_on": [
+            2
+          ],
+          "result": "x + 2",
+          "result_latex": "x + 2"
+        }
+      ],
+      "final_answer_variable": "simplified_expr",
+      "final_answer_units": null,
+      "expected_final_answer_sympy": "x + 2"
+    },
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:39:23.977853"
+    "timestamp": "2026-12-22T18:48:03.552620"
   },
   "nonsense_02": {
     "id": "nonsense_02",
@@ -1521,13 +3085,16 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The number 42 is a numeric value, not a geometric shape, and therefore does not have sides.",
+    "verification_reason": "Marked unsolvable: The number 42 is a numeric value, not a geometric shape, so it does not have sides.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:39:36.400832"
+    "timestamp": "2026-12-22T18:48:16.630458"
   },
   "ambiguous_04": {
     "id": "ambiguous_04",
@@ -1548,12 +3115,15 @@
       "max_repairs": 2,
       "temperature": 0.0
     },
-    "verification_reason": "Marked unsolvable: The problem is underspecified. It introduces two unknown numbers without providing any specific values, initial conditions, or additional equations to solve for a numerical final result.",
+    "verification_reason": "Marked unsolvable: The problem is underspecified. It introduces two numbers but provides no specific values or a second equation to determine a unique final result.",
     "mismatch_details": null,
     "repair_attempts": 0,
+    "repair_reasons": [],
     "test_passed": true,
+    "graded_by": null,
+    "plan": null,
     "needs_manual_review": false,
     "status": "COMPLETED",
-    "timestamp": "2026-12-04T09:39:49.975318"
+    "timestamp": "2026-12-22T18:48:31.681922"
   }
 }

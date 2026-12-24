@@ -104,3 +104,57 @@ def test_quota_errors_are_not_retried(monkeypatch):
     with pytest.raises(errors.ClientError):
         llm_parser.parse_problem_to_plan("1+1")
     assert calls["n"] == 1
+
+
+# --- dropped connections are retried like 5xx errors -----------------------------------------------
+
+import requests
+
+
+@pytest.mark.parametrize("make_error", [
+    lambda: ConnectionResetError(10054, "An existing connection was forcibly closed by the remote host"),
+    lambda: TimeoutError("timed out"),
+    lambda: requests.exceptions.ConnectionError("connection aborted"),
+    lambda: __import__("httpx").ReadError("read failed"),
+], ids=["reset", "timeout", "requests", "httpx"])
+def test_network_faults_are_retried_and_then_succeed(monkeypatch, make_error):
+    sleeps, calls = [], {"n": 0}
+
+    def flaky(**kwargs):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise make_error()
+        return _FakeResponse()
+
+    monkeypatch.setattr(llm_parser.client.models, "generate_content", flaky)
+    monkeypatch.setattr(llm_parser.time, "sleep", sleeps.append)
+    assert llm_parser.parse_problem_to_plan("1+1").is_solvable
+    assert calls["n"] == 3 and sleeps == list(llm_parser.RETRY_DELAYS_SECONDS)
+
+
+def test_a_connection_that_never_recovers_is_raised_after_the_retries(monkeypatch):
+    calls = {"n": 0}
+
+    def down(**kwargs):
+        calls["n"] += 1
+        raise ConnectionResetError(10054, "forcibly closed")
+
+    monkeypatch.setattr(llm_parser.client.models, "generate_content", down)
+    monkeypatch.setattr(llm_parser.time, "sleep", lambda s: None)
+    with pytest.raises(ConnectionResetError):
+        llm_parser.parse_problem_to_plan("1+1")
+    assert calls["n"] == len(llm_parser.RETRY_DELAYS_SECONDS) + 1
+
+
+def test_client_errors_other_than_network_faults_are_still_not_retried(monkeypatch):
+    calls = {"n": 0}
+
+    def bad_request(**kwargs):
+        calls["n"] += 1
+        raise errors.ClientError(400, {"error": {"status": "INVALID_ARGUMENT", "message": "bad"}})
+
+    monkeypatch.setattr(llm_parser.client.models, "generate_content", bad_request)
+    monkeypatch.setattr(llm_parser.time, "sleep", lambda s: pytest.fail("must not sleep on a 4xx"))
+    with pytest.raises(errors.ClientError):
+        llm_parser.parse_problem_to_plan("1+1")
+    assert calls["n"] == 1
